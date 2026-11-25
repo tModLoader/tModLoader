@@ -1250,7 +1250,7 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	/// <param name="item">The WorldItem instance of this item.</param>
 	/// <param name="player">The local player.</param>
 	/// <returns></returns>
-	public virtual bool OnPickup(WorldItem item, Player player)
+	public virtual bool PrePickup(WorldItem item, Player player)
 	{
 		return true;
 	}

@@ -1985,19 +1985,19 @@ public static class ItemLoader
 		return item.ModItem?.CanPickup(item, player) ?? true;
 	}
 
-	private static HookList HookOnPickup = AddHook<Func<WorldItem, Player, bool>>(g => g.OnPickup);
+	private static HookList HookPrePickup = AddHook<Func<WorldItem, Player, bool>>(g => g.PrePickup);
 
 	/// <summary>
-	/// Calls all GlobalItem.OnPickup hooks then ModItem.OnPickup, until one of the returns false. Returns true if all of the hooks return true.
+	/// Calls all GlobalItem.PrePickup hooks then ModItem.PrePickup, until one of the returns false. Returns true if all of the hooks return true.
 	/// </summary>
-	public static bool OnPickup(WorldItem item, Player player)
+	public static bool PrePickup(WorldItem item, Player player)
 	{
-		foreach (var g in HookOnPickup.Enumerate(item.inner)) {
-			if (!g.OnPickup(item, player))
+		foreach (var g in HookPrePickup.Enumerate(item.inner)) {
+			if (!g.PrePickup(item, player))
 				return false;
 		}
 
-		return item.ModItem?.OnPickup(item, player) ?? true;
+		return item.ModItem?.PrePickup(item, player) ?? true;
 	}
 
 	private static HookList HookItemSpace = AddHook<Func<Item, Player, bool>>(g => g.ItemSpace);

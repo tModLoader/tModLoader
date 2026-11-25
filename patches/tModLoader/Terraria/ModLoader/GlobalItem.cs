@@ -1027,8 +1027,8 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 		return true;
 	}
 
-	/// <inheritdoc cref="ModItem.OnPickup(WorldItem, Player)"/>
-	public virtual bool OnPickup(WorldItem item, Player player)
+	/// <inheritdoc cref="ModItem.PrePickup"/>
+	public virtual bool PrePickup(WorldItem item, Player player)
 	{
 		return true;
 	}

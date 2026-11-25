@@ -5380,7 +5380,7 @@
  
  	private void PickupItem(WorldItem itemToPickUp)
  	{
-+		if (!CombinedHooks.OnPickup(itemToPickUp, this)) {
++		if (!CombinedHooks.PrePickup(itemToPickUp, this)) {
 +			itemToPickUp.TurnToAir();
 +		} else
  		if (ItemID.Sets.NebulaPickup[itemToPickUp.type]) {

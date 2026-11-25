@@ -1515,12 +1515,12 @@ public static class PlayerLoader
 		}
 	}
 
-	private static HookList HookOnPickup = AddHook<Func<WorldItem, bool>>(p => p.OnPickup);
+	private static HookList HookPrePickup = AddHook<Func<WorldItem, bool>>(p => p.PrePickup);
 
-	public static bool OnPickup(Player player, WorldItem item)
+	public static bool PrePickup(Player player, WorldItem item)
 	{
-		foreach (var modPlayer in HookOnPickup.Enumerate(player)) {
-			if (!modPlayer.OnPickup(item)) {
+		foreach (var modPlayer in HookPrePickup.Enumerate(player)) {
+			if (!modPlayer.PrePickup(item)) {
 				return false;
 			}
 		}
