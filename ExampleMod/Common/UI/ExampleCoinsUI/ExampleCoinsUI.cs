@@ -153,10 +153,9 @@ namespace ExampleMod.Common.UI.ExampleCoinsUI
 			return item.type >= ItemID.CopperCoin && item.type <= ItemID.PlatinumCoin;
 		}
 
-		public override bool PrePickup(WorldItem item, Player player) {
+		public override void OnPickup(Item item, Player player, int numTransferred) {
 			// If we have picked up coins of any type, then we will update the values in exampleCoinsUI
-			ModContent.GetInstance<ExampleCoinsUISystem>().exampleCoinsUI.UpdateValue(item.stack * (item.value / 5));
-			return base.PrePickup(item, player);
+			ModContent.GetInstance<ExampleCoinsUISystem>().exampleCoinsUI.UpdateValue(numTransferred * (item.value / 5));
 		}
 	}
 }

@@ -2000,6 +2000,20 @@ public static class ItemLoader
 		return item.ModItem?.PrePickup(item, player) ?? true;
 	}
 
+	private static HookList HookOnPickup = AddHook<Action<Item, Player, int>>(g => g.OnPickup);
+
+	/// <summary>
+	/// Calls ModItem.OnPickup then all GlobalItem.OnPickup hooks
+	/// </summary>
+	public static void OnPickup(Item item, Player player, int numTransferred)
+	{
+		item.ModItem?.OnPickup(player, numTransferred);
+
+		foreach (var g in HookOnPickup.Enumerate(item)) {
+			g.OnPickup(item, player, numTransferred);
+		}
+	}
+
 	private static HookList HookItemSpace = AddHook<Func<Item, Player, bool>>(g => g.ItemSpace);
 
 	public static bool ItemSpace(Item item, Player player)

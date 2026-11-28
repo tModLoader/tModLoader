@@ -1256,6 +1256,18 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	}
 
 	/// <summary>
+	/// Allows you to make special things happen after the player picks up this item into their inventory or Void Bag. Can be called multiple times on one pick-up instance if the item did not fit into an occupied inventory slot.
+	/// <br/> For example, if the player has 9998 of one item, a free slot, and picks up 10 more, this hook will be called twice: with <paramref name="numTransferred"/> 1 and then 9.
+	/// <br/> Will be called on coins <b>before</b> they transform into the higher tier.
+	/// <para/> Called on the local client only.
+	/// </summary>
+	/// <param name="player">The local player.</param>
+	/// <param name="numTransferred">The quantity of the item that entered the inventory</param>
+	public virtual void OnPickup(Player player, int numTransferred)
+	{
+	}
+
+	/// <summary>
 	/// Return true to specify that the item can be picked up despite not having enough room in inventory. Useful for something like hearts or experience items. Use in conjunction with OnPickup to actually consume the item and handle it.
 	/// <para/> Called on local, server, and remote clients.
 	/// </summary>

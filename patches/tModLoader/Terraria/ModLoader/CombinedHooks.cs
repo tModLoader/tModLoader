@@ -317,6 +317,13 @@ public static class CombinedHooks
 		return ItemLoader.PrePickup(item, player) && PlayerLoader.PrePickup(player, item);
 	}
 
+	// Note: Has to be called before DoCoins in order to get correct item type and stack values
+	public static void OnPickup(Item item, Player player, int numTransferred)
+	{
+		ItemLoader.OnPickup(item, player, numTransferred);
+		PlayerLoader.OnPickup(player, item, numTransferred);
+	}
+
 	public static bool CanBeTeleportedTo(Player player, Vector2 teleportPosition, int i, int j, string context)
 	{
 		return PlayerLoader.CanBeTeleportedTo(player, teleportPosition, context) && WallLoader.CanBeTeleportedTo(i, j, Main.tile[i, j].WallType, player, context);

@@ -1528,6 +1528,15 @@ public static class PlayerLoader
 		return true;
 	}
 
+	private static HookList HookOnPickup = AddHook<Action<Item, int>>(p => p.OnPickup);
+
+	public static void OnPickup(Player player, Item item, int numTransferred)
+	{
+		foreach (var modPlayer in HookOnPickup.Enumerate(player)) {
+			modPlayer.OnPickup(item, numTransferred);
+		}
+	}
+
 	private static HookList HookArmorSetBonusActivated = AddHook<Action>(p => p.ArmorSetBonusActivated);
 
 	public static void ArmorSetBonusActivated(Player player)

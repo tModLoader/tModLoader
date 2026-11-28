@@ -1033,6 +1033,11 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 		return true;
 	}
 
+	/// <inheritdoc cref="ModItem.OnPickup"/>
+	public virtual void OnPickup(Item item, Player player, int numTransferred)
+	{
+	}
+
 	/// <summary>
 	/// Return true to specify that the item can be picked up despite not having enough room in inventory. Useful for something like hearts or experience items. Use in conjunction with OnPickup to actually consume the item and handle it.
 	/// <para/> Called on local, server, and remote clients.

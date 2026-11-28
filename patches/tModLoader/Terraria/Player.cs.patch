@@ -5376,16 +5376,31 @@
  				if (manaMagnet && flag2) {
  					PullItem_Pickup(worldItem, 12f, 5);
  				}
-@@ -28884,6 +_,9 @@
+@@ -28884,6 +_,10 @@
  
  	private void PickupItem(WorldItem itemToPickUp)
  	{
++		int stack = itemToPickUp.stack;
 +		if (!CombinedHooks.PrePickup(itemToPickUp, this)) {
 +			itemToPickUp.TurnToAir();
 +		} else
  		if (ItemID.Sets.NebulaPickup[itemToPickUp.type]) {
  			SoundEngine.PlaySound(7, (int)position.X, (int)position.Y);
  			int num = itemToPickUp.inner.buffType;
+@@ -28930,8 +_,13 @@
+ 
+ 			itemToPickUp.TurnToAir();
+ 		}
++		// TML: Flow changed to avoid duplicate code. Preceding vanilla code always calls TurnToAir
++		// stack assignment moved to top of PickupItem to detect changes within PrePickup
++		/*
+ 		else {
+ 			int stack = itemToPickUp.stack;
++		*/
++		if (!itemToPickUp.IsAir) {
+ 			Item item = GetItem(itemToPickUp.inner, GetItemSettings.PickupItemFromWorld);
+ 			itemToPickUp.ReplaceWith(item);
+ 			if (item.stack == stack)
 @@ -28941,6 +_,10 @@
  		itemToPickUp.SyncItem();
  	}
@@ -6292,7 +6307,7 @@
  			if (newItem.stack + inventory[i].stack <= inventory[i].maxStack) {
  				inventory[i].stack += newItem.stack;
  				GetItemLogger.Add(inventory, i, 2, newItem.stack);
-@@ -32525,6 +_,17 @@
+@@ -32525,6 +_,18 @@
  				DoCoins(i);
  
  			settings.HandlePostAction(inventory[i]);
@@ -6301,6 +6316,7 @@
 +			if (!settings.NoText)
 +				PopupText.NewText(PopupTextContext.RegularItemPickup, newItem, base.Center, numTransfered);
 +
++			CombinedHooks.OnPickup(inventory[i], this, numTransfered);
 +			DoCoins(i);
 +
 +			settings.HandlePostAction(inventory[i]);
@@ -6310,6 +6326,14 @@
  		}
  
  		if (newItem.CanFillEmptyAmmoSlot()) {
+@@ -32535,6 +_,7 @@
+ 					if (!settings.NoText)
+ 						PopupText.NewText(PopupTextContext.RegularItemPickup, newItem, base.Center, newItem.stack);
+ 
++					CombinedHooks.OnPickup(inventory[j], this, newItem.stack);
+ 					if (!settings.NoCoinMerge)
+ 						DoCoins(j);
+ 
 @@ -32548,6 +_,15 @@
  		return newItem;
  	}
@@ -6340,7 +6364,7 @@
  			if (returnItem.stack + inv[i].stack <= inv[i].maxStack) {
  				inv[i].stack += returnItem.stack;
  				GetItemLogger.Add(inv, i, 32, returnItem.stack);
-@@ -32659,6 +_,16 @@
+@@ -32659,6 +_,17 @@
  
  			inv[i].stack = inv[i].maxStack;
  			settings.HandlePostAction(inv[i]);
@@ -6349,6 +6373,7 @@
 +			if (!settings.NoText)
 +				PopupText.NewText(PopupTextContext.ItemPickupToVoidContainer, newItem, base.Center, numTransfered, noStack: false, settings.LongText);
 +
++			CombinedHooks.OnPickup(inv[i], this, numTransfered);
 +			AchievementsHelper.NotifyItemPickup(this, returnItem);
 +			settings.HandlePostAction(inv[i]);
 +
@@ -6373,7 +6398,7 @@
  				inventory[i].stack += returnItem.stack;
  				GetItemLogger.Add(inventory, i, GetFittingItemSlotContext(i), returnItem.stack);
  				if (!settings.NoText)
-@@ -32706,6 +_,17 @@
+@@ -32706,6 +_,18 @@
  				DoCoins(i);
  
  			settings.HandlePostAction(inventory[i]);
@@ -6382,6 +6407,7 @@
 +			if (!settings.NoText)
 +				PopupText.NewText(PopupTextContext.RegularItemPickup, newItem, base.Center, numTransfered, noStack: false, settings.LongText);
 +
++			CombinedHooks.OnPickup(inventory[i], this, numTransfered);
 +			DoCoins(i);
 +
 +			AchievementsHelper.NotifyItemPickup(this, returnItem);
@@ -6391,6 +6417,22 @@
  		}
  
  		return false;
+@@ -32724,6 +_,7 @@
+ 		if (!settings.NoText)
+ 			PopupText.NewText(PopupTextContext.ItemPickupToVoidContainer, newItem, base.Center, newItem.stack, noStack: false, settings.LongText);
+ 
++		CombinedHooks.OnPickup(inv[i], this, newItem.stack);
+ 		if (!settings.NoCoinMerge)
+ 			DoCoins(i);
+ 
+@@ -32745,6 +_,7 @@
+ 		if (!settings.NoText)
+ 			PopupText.NewText(PopupTextContext.RegularItemPickup, newItem, base.Center, newItem.stack, noStack: false, settings.LongText);
+ 
++		CombinedHooks.OnPickup(inventory[i], this, newItem.stack);
+ 		if (!settings.NoCoinMerge)
+ 			DoCoins(i);
+ 
 @@ -32784,6 +_,8 @@
  			return;
  

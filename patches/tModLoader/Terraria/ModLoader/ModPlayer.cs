@@ -1421,6 +1421,18 @@ public abstract class ModPlayer : ModType<Player, ModPlayer>, IIndexed
 	}
 
 	/// <summary>
+	/// Allows you to make special things happen after the player picks up this item into their inventory or Void Bag. Can be called multiple times on one pick-up instance if the item did not fit into an occupied inventory slot.
+	/// <br/> For example, if the player has 9998 of one item, a free slot, and picks up 10 more, this hook will be called twice: with <paramref name="numTransferred"/> 1 and then 9.
+	/// <br/> Will be called on coins <b>before</b> they transform into the higher tier.
+	/// <para/> Called on the local client only.
+	/// </summary>
+	/// <param name="item">The item.</param>
+	/// <param name="numTransferred">The quantity of the item that entered the inventory</param>
+	public virtual void OnPickup(Item item, int numTransferred)
+	{
+	}
+
+	/// <summary>
 	/// Whether or not the player can be teleported to the given coordinates with methods such as Teleportation Potions or the Rod of Discord.
 	/// <para/> The coordinates correspond to the top left corner of the player position after teleporting.
 	/// <para/> This gets called in <see cref="Utils.CheckForGoodTeleportationSpot(ref bool, int, int, int, int, Utils.RandomTeleportationAttemptSettings)"/> and <see cref="Player.ItemCheck_UseTeleportRod(Item)"/>. The <paramref name="context"/> will have a value of "CheckForGoodTeleportationSpot" or "TeleportRod" respectively indicating which type of teleport is being attempted.
