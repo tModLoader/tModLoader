@@ -630,10 +630,10 @@ public static partial class Config
 
 		RenameMethod("Terraria.Player", "ChooseAmmo", "PickAmmo_PickAmmoItem");
 
-		RenameMethod("Terraria.ModLoader.GlobalProjectile", from: "Kill", to: "OnKill");
-		RenameMethod("Terraria.ModLoader.GlobalItem", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride("Note: Concider using the new OnPickup hook if you don't need to modify item pickup"));
-		RenameMethod("Terraria.ModLoader.ModItem", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride("Note: Concider using the new OnPickup hook if you don't need to modify item pickup"));
-		RenameMethod("Terraria.ModLoader.ModPlayer", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride("Note: Concider using the new OnPickup hook if you don't need to modify item pickup"));
+		const string OnPickupHint = "Note: Concider using the new OnPickup hook if you don't need to modify item pickup";
+		RenameMethod("Terraria.ModLoader.GlobalItem", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride(OnPickupHint));
+		RenameMethod("Terraria.ModLoader.ModItem", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride(OnPickupHint));
+		RenameMethod("Terraria.ModLoader.ModPlayer", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride(OnPickupHint));
 
 		RenameType(from: "Terraria.ModLoader.NPCSpawnInfo", to: "Terraria.NPC+Spawner");
 
