@@ -387,12 +387,6 @@ public partial class Item : TagSerializable, IEntityWithGlobals<GlobalItem>
 	/// </summary>
 	public void DefaultToVoiceOverrideAccessory()
 	{
-		useStyle = 4;
-		UseSound = null;
-		useTurn = false;
-		useAnimation = 17;
-		useTime = 17;
-		accessory = true;
-		vanity = true;
+		Item.DefaultToVoiceOverrideAccessory(PlayerVoiceOverrideID.NoOverride);
 	}
 }

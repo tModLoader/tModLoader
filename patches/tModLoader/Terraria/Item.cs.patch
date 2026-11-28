@@ -518,7 +518,7 @@
 +	/// The slot ID for voice accessories. When this item is equipped, the <seealso cref="Player.voiceOverride"/> field will be set to this value.
 +	/// <br/><br/>For <see cref="ModItem"/>, this is set automatically using <see cref="AutoloadEquip"/> with the corresponding <see cref="EquipType"/> value.
 +	/// <br/> After adding the <c>[AutoloadEquip(EquipType.Voice)]</c> attribute, use the overrides <seealso cref="ModItem.VoiceItemHurtSoundOverride(Entity, Vector2)"/> and/or <seealso cref="ModItem.VoiceItemDeathSoundOverride(Entity)"/> to play the sounds.
-+	/// <br/><br/> Defaults to 0, indicating that this item does not have a specific voice ID for slot.
++	/// <br/><br/> Defaults to <see cref="PlayerVoiceOverrideID.NoOverride"/>, indicating that this item does not have a specific voice ID for slot.
 +	/// </summary>
 +	public int voiceSlot = PlayerVoiceOverrideID.NoOverride;
  	public int stringColor;
