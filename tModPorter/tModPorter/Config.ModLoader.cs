@@ -592,6 +592,7 @@ public static partial class Config
 		ChangeHookSignature("Terraria.ModLoader.GlobalItem", "PostDrawInWorld");
 		ChangeHookSignature("Terraria.ModLoader.GlobalItem", "UpdateArmorSet");
 		ChangeHookSignature("Terraria.ModLoader.ModPlayer", "ModifyZoom").RenameParameter("zoom", "panFactor");
+		ChangeHookSignature("Terraria.ModLoader.ModPlayer", "OnPickup");
 		const string ProjectileDrawPlayerHint = "Replace 'Main.player[Projectile.owner]' with 'player'.";
 		ChangeHookSignature("Terraria.ModLoader.ModProjectile", "PreDrawExtras", ProjectileDrawPlayerHint);
 		ChangeHookSignature("Terraria.ModLoader.ModProjectile", "PreDraw", ProjectileDrawPlayerHint);
@@ -628,7 +629,12 @@ public static partial class Config
 		RenameStaticField("Terraria.ID.ArmorIDs.Head.Sets", from: "DrawHead", to: "HidesHead").FollowBy(InvertAssignedBool);
 
 		RenameMethod("Terraria.Player", "ChooseAmmo", "PickAmmo_PickAmmoItem");
-		
+
+		RenameMethod("Terraria.ModLoader.GlobalProjectile", from: "Kill", to: "OnKill");
+		RenameMethod("Terraria.ModLoader.GlobalItem", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride("Note: Concider using the new OnPickup hook if you don't need to modify item pickup"));
+		RenameMethod("Terraria.ModLoader.ModItem", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride("Note: Concider using the new OnPickup hook if you don't need to modify item pickup"));
+		RenameMethod("Terraria.ModLoader.ModPlayer", from: "OnPickup", to: "PrePickup").FollowBy(AddCommentToOverride("Note: Concider using the new OnPickup hook if you don't need to modify item pickup"));
+
 		RenameType(from: "Terraria.ModLoader.NPCSpawnInfo", to: "Terraria.NPC+Spawner");
 
 		RefactorStaticMember("Terraria.ID.ProjectileID.Sets", "PlayerHurtDamageIgnoresDifficultyScaling", Removed("Damage dealt to a player by their own projectile, or by another player, is never scaled by difficulty. For hostile projectiles, assign Projectile.hostileDamageScaling in SetDefaults instead"));
