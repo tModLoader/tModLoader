@@ -1,3 +1,3 @@
-en-US, 810/810, 100%, missing 0
-ru-RU, 6/810, 1%, missing 804
-zh-Hans, 2/810, 0%, missing 808
+en-US, 811/811, 100%, missing 0
+ru-RU, 6/811, 1%, missing 805
+zh-Hans, 2/811, 0%, missing 809

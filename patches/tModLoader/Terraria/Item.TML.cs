@@ -387,6 +387,13 @@ public partial class Item : TagSerializable, IEntityWithGlobals<GlobalItem>
 	/// </summary>
 	public void DefaultToVoiceOverrideAccessory()
 	{
-		Item.DefaultToVoiceOverrideAccessory(PlayerVoiceOverrideID.NoOverride);
+		// Values taken from Item.DefaultToVoiceOverrideAccessory() but without assigning voiceSlot. That is assigned by the attribute.
+		useStyle = 4;
+		UseSound = null;
+		useTurn = false;
+		useAnimation = 17;
+		useTime = 17;
+		accessory = true;
+		vanity = true;
 	}
 }

@@ -40,6 +40,7 @@ public static class EquipLoader
 		slotToId[EquipType.Head] = new Dictionary<int, int>();
 		slotToId[EquipType.Body] = new Dictionary<int, int>();
 		slotToId[EquipType.Legs] = new Dictionary<int, int>();
+		slotToId[EquipType.Voice] = new Dictionary<int, int>();
 	}
 
 	internal static int ReserveEquipID(EquipType type)
@@ -341,6 +342,7 @@ public static class EquipLoader
 				idToSlot[item.Type] = slots = new Dictionary<EquipType, int>();
 
 			slots[EquipType.Voice] = slot;
+			slotToId[EquipType.Voice][slot] = item.Type;
 		}
 
 		return slot;

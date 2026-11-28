@@ -1631,7 +1631,7 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	}
 
 	/// <summary>
-	/// If set with <c><see cref="Item.voiceSlot"/> <see langword="="/> <see cref="Type"/></c>, then the sound the player makes when taking damage can be overridden.
+	/// If set with <c>[AutoloadEquip(EquipType.Voice)]</c>, then the sound the player makes when taking damage can be overridden.
 	/// <br/> Return <see langword="false"/> to prevent other hurt sounds from playing.
 	/// <br/><br/> For a more generic hook, use <seealso cref="ModPlayer.PlayerHurtSound"/>.
 	/// <para> This method is not instanced.</para>
@@ -1649,7 +1649,7 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	}
 
 	/// <summary>
-	/// If set with <c><see cref="Item.voiceSlot"/> <see langword="="/> <see cref="Type"/></c>, then the sound the player makes when dying can be overridden.
+	/// If set with <c>[AutoloadEquip(EquipType.Voice)]</c>, then the sound the player makes when dying can be overridden.
 	/// <br/> Return <see langword="false"/> to prevent other hurt sounds from playing.
 	/// <br/><br/> For a more generic hook, use <seealso cref="ModPlayer.PlayerDeathSound"/>.
 	/// <para> This method is not instanced.</para>
