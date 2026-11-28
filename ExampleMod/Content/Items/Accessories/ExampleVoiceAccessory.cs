@@ -51,6 +51,17 @@ namespace ExampleMod.Content.Items.Accessories
 				SoundEngine.PlaySound(ExampleVoiceAccessoryHurtSound, soundPosition);
 			}
 
+			// This hook runs on both players who are wearing this accessory and for slimes that are carrying this item.
+			// If the Player or NPC is needed, use pattern matching to check the type.
+			/*
+			if (entity is Player player) {
+				// Do something here for players.
+			}
+			if (entity is NPC npc) {
+				// Do something here for NPCs.
+			}
+			*/
+
 			return false; // Return false to prevent vanilla from playing other sounds.
 		}
 

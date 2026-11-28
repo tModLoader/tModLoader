@@ -329,13 +329,10 @@ public static class EquipLoader
 		return slot;
 	}
 
-	public static int AddVoiceSlot(Mod mod, ModItem item = null)
+	public static int AddVoiceSlot(Mod mod, ModItem item)
 	{
 		if (!mod.loading)
 			throw new Exception(Language.GetTextValue("tModLoader.LoadErrorNotLoading"));
-
-		if (item == null)
-			throw new Exception(Language.GetTextValue("tModLoader.LoadErrorEquipTextureMissingParameters"));
 
 		int slot = ReserveEquipID(EquipType.Voice);
 

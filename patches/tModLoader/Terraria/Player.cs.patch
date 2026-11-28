@@ -6167,11 +6167,10 @@
  	}
  
  	public void PlayHurtSound()
-@@ -31957,6 +_,15 @@
+@@ -31957,6 +_,14 @@
  				return;
  		}
  
-+		// Run ModItem.VoiceItemHurtSoundOverride to override the hurt sound if voiceOverride == ModItem.Type. VoiceItemHurtSoundOverride returning false will return.
 +		if (voiceOverride >= PlayerVoiceOverrideID.Count && !ItemLoader.VoiceItemHurtSoundOverride(this, vector, voiceOverride)) {
 +			return;
 +		}
@@ -6183,11 +6182,10 @@
  		if (mount.Active) {
  			if (mount.Type == 52) {
  				SoundEngine.PlaySound(3, vector, 6);
-@@ -32043,6 +_,15 @@
+@@ -32043,6 +_,14 @@
  				return;
  		}
  
-+		// Run ModItem.VoiceItemDeathSoundOverride to override the hurt sound if voiceOverride == ModItem.Type. VoiceItemDeathSoundOverride returning false will return.
 +		if (voiceOverride >= PlayerVoiceOverrideID.Count && !ItemLoader.VoiceItemDeathSoundOverride(this, voiceOverride)) {
 +			return;
 +		}
