@@ -1019,9 +1019,12 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	}
 
 	/// <summary>
-	/// Allows you to determine whether or not the item can be picked up
+	/// Allows you to determine whether or not the item can be picked up.
+	/// <br/> If returning false, also prevents the pull movement towards the player.
 	/// <para/> Called on local, server, and remote clients.
 	/// </summary>
+	/// <param name="item">The WorldItem instance of this item.</param>
+	/// <param name="player">The player.</param>
 	public virtual bool CanPickup(WorldItem item, Player player)
 	{
 		return true;

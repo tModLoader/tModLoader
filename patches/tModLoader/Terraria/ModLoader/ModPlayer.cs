@@ -1408,12 +1408,15 @@ public abstract class ModPlayer : ModType<Player, ModPlayer>, IIndexed
 	}
 
 	/// <summary>
-	/// Allows you to make special things happen when this player picks up an item. This is typically used for resource pickups, such as <see cref="ItemID.Heart"/>, <see cref="ItemID.Star"/>, or <see cref="ItemID.NebulaPickup1"/>.
-	/// <para/> Return false to stop the item from being added to the player's inventory. The world item will still be despawned.
+	/// Allows you to make special things happen when the player is about to pick up this item. This is typically used for resource pickups, such as <see cref="ItemID.Heart"/>, <see cref="ItemID.Star"/>, or <see cref="ItemID.NebulaPickup1"/>.
+	/// <br/> Return false to despawn the item before it enters the player's inventory.
+	/// <br/> Can be used to handle item transfer into other inventories: If the entire item transferred, return false to make the item despawn, else, to leave the remaining item in the world or let it be picked up into the inventory afterwards, return true.
+	/// <br/> If actually entering the inventory is required, use <see cref="OnPickup"/> instead.
+	/// <para/> Will be called each tick if the inventory is full.
 	/// <para/> Called on the local client only.
 	/// <para/> Returns true by default.
 	/// </summary>
-	/// <param name="item">The item being picked up</param>
+	/// <param name="item">The WorldItem instance of this item.</param>
 	/// <returns></returns>
 	public virtual bool PrePickup(WorldItem item)
 	{
@@ -1424,10 +1427,11 @@ public abstract class ModPlayer : ModType<Player, ModPlayer>, IIndexed
 	/// Allows you to make special things happen after the player picks up this item into their inventory or Void Bag. Can be called multiple times on one pick-up instance if the item did not fit into an occupied inventory slot.
 	/// <br/> For example, if the player has 9998 of one item, a free slot, and picks up 10 more, this hook will be called twice: with <paramref name="numTransferred"/> 1 and then 9.
 	/// <br/> Will be called on coins <b>before</b> they transform into the higher tier.
+	/// <br/> Resource pickups should use <see cref="PrePickup"/> instead.
 	/// <para/> Called on the local client only.
 	/// </summary>
 	/// <param name="item">The item.</param>
-	/// <param name="numTransferred">The quantity of the item that entered the inventory</param>
+	/// <param name="numTransferred">The quantity of the item that entered the inventory.</param>
 	public virtual void OnPickup(Item item, int numTransferred)
 	{
 	}
