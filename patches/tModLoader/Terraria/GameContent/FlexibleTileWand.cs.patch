@@ -1,5 +1,17 @@
 --- src/TerrariaNetCore/Terraria/GameContent/FlexibleTileWand.cs
 +++ src/tModLoader/Terraria/GameContent/FlexibleTileWand.cs
+@@ -3,6 +_,11 @@
+ 
+ namespace Terraria.GameContent;
+ 
++/// <summary>
++/// Used to implement tile placing items that allow the player to select the placement style by pressing up or down to cycle through the available styles. Some consume other tiles as "ammo", while others do not.
++/// <para/> Some examples include the Rubblemaker items (<see cref="RubblePlacementSmall"/>, <see cref="RubblePlacementMedium"/>, <see cref="RubblePlacementLarge"/>), <see cref="SandCastleBucket"/>, and <see cref="Coral"/>.
++/// <para/> Modded items are not currently supported, but adding modded tiles to existing wands is supported (Demonstrated in <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Tiles/Example1x1Rubble.cs">Example1x1Rubble.cs</see>)
++/// </summary>
+ public class FlexibleTileWand
+ {
+ 	private class OptionBucket
 @@ -32,8 +_,11 @@
  		public int TileStyleToPlace;
  	}
