@@ -577,6 +577,7 @@ Japanese ("ja-JP"), Korean ("ko-KR"), and Traditional Chinese ("zh-Hant") have b
 	* Many Example Mod held projectiles were updated to showcase the new hook.
 	* As mentioned in the Projectile Draw Changes section, PreDraw/Draw/PostDraw code needs to be updated to use the new `player` parameter instead of using `Main.player[Projectile.owner]`.
 	* `Projectile.drawLayer = ProjectileDrawLayerID.HeldProj` will likely need to be added to `SetDefaults` for the projectile to draw on the correct layer.
+* Since mannequins can visually hold items, double check anything using `(ModItem|GlobalItem).UseStyle/HoldStyle/HoldItem` to see if logic should apply to mannequins. Use `player.isDisplayDollOrInanimate` to check for mannequins.
 * `Condition.DownedEarlygameBoss` now includes King Slime and Deerclops
 * Workarounds to get the correct mouse position for projectiles that draw during other draw layers are no longer required and should be removed for correct behavior. See the ExampleInteractableProjectile.cs changes.
 * Projectile identity approach has changed
@@ -591,6 +592,7 @@ Japanese ("ja-JP"), Korean ("ko-KR"), and Traditional Chinese ("zh-Hant") have b
 * An ammo cycling (given by Chaos Cylinder) feature has been added.
 * Pylons no longer require happiness to be sold
 * `LegacyAudioSystem.SetPlayCallback` can be used to run logic when a music track starts or repeats. This can be used for dynamic music selection logic. Vanilla uses this to play `RainbowBoulderStart` once before looping `RainbowBoulderLoop`. This behavior is already supported in tModLoader using loop points in .OGG files, but this new method allows the same for other audio file formats or for even more advanced music selection logic.
+* Adjacent ModTile crafting properties are now initialized in SetupRecipes() via ModTile.AdjTiles applying Recipe.AddTileCountsAs instead of populated dynamically during game time. The TileLoader.AdjTiles hook now only runs the dynamic GlobalTile hook to make fine adjustments during game time.
 
 ### Example Mod
 
@@ -798,6 +800,9 @@ All classes are in the `Terraria.ModLoader` or `Terraria` namespaces unless othe
 * ⚙️: `ModPlayer.ModifyZoom` now has a `needsMouseRight` parameter. This is used to bypass the "Forward Zoom" toggle for effects that should always zoom regardless of the player's setting, like Binoculars. Remove all checks for the right mouse being held down to correctly support the new "Forward Zoom" control options.
 * 🤖: `(ModItem|GlobalItem).PickAmmo` now has a `ref StatModifier weaponDamage` parameter, and `damage` has been renamed to `ammoDamage`. Weapon damage is no longer included in `ammoDamage.Flat`. Use `weaponDamage` to modify it, and modify both to scale the total projectile damage.
 * 💀: `ModConfig` are no longer ordered by `DisplayName` on the config list menu, but by internal name. This change is to support the manual ordering feature and preserve consistent ordering between languages. `Config.SortConfigAttribute` mentioned below can be used to adjust the order manually to restore an intended order.
+* 💀: `(ModItem|GlobalItem|ModPlayer).CanUseItem` will now be called in more situations, such as even if the item is not being used. Double check that your logic in `CanUseItem` methods do not have any side effects. If you used `ExampleSandRod` as a template, use the new code since it was affected by this change.
+* 💀: Both `icon.png` and `icon_small.png` are now required files for mods to load.
+
 
 ## Bugfixes
 
@@ -813,7 +818,8 @@ In addition to changes to existing features and adapting to vanilla changes, 1.4
 * `Projectile.GetDefaultDrawData` helper method for calculating the default projectile draw parameters.
 * `ModSky` is an alternative to `CustomSky` that handles common boilerplate, making custom skies easier to implement and use.
 * `(Mod|Global)(Tile|Wall).(CanDoWireStuffHere|CanShowWireStuffHere)` hooks allow customizing wire interaction and visibility. One example is how wires in the Jungle Temple are hidden and can't be removed until Golem is defeated.
-* `(Mod|Global)Liquid` is a net new feature class added in 1.4.5 to support new use cases. This addition comes with the caveat it is runtime breaking; all mods using ModWall or ModTile must be compiled on 1.4.5 to adapt to intertwined backend class hierachy changes to facilitate this.   
+* `(Mod|Global)Liquid` is a net new feature class added in 1.4.5 to support new use cases. This addition comes with the caveat it is runtime breaking; all mods using ModWall or ModTile must be compiled on 1.4.5 to adapt to intertwined backend class hierarchy changes to facilitate this.   
+  * TODO: More information needed here as liquid support is finalized.
 * `Config.SortConfigAttribute` added to sort configs in the config list menu, allowing specific ordering of `ModConfig`s.
 * New `ModMount` features:
   * `MountID.Sets.HoverIgnoresFatigue` to allow for infinite flight.
@@ -842,3 +848,4 @@ In addition to changes to existing features and adapting to vanilla changes, 1.4
 In addition to changes adapting to vanilla changes listed in the "Other Changes" section above, 1.4.5 ExampleMod also contains several new examples.
 
 * `ExampleFlyingTransformation` and `ExampleBeastTransformation` are examples of transformation mounts similar to the Pixie and Velociraptor transformations.
+* `ExampleLiquid` showcases the new `ModLiquid` feature. `ExampleLiquidBucket`, `ExampleBottomlessBucket`, and `ExampleLiquidSponge` demonstrate corresponding custom liquid tools.
