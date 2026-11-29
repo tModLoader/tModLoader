@@ -261,7 +261,8 @@ public partial class Main
 		}
 	}
 
-	public static void BuilderTogglePageHandler(int startY, int activeToggles, out bool moveDownForButton, out int startIndex, out int endIndex) {
+	public static void BuilderTogglePageHandler(int startY, int activeToggles, out bool moveDownForButton, out int startIndex, out int endIndex)
+	{
 		startIndex = 0;
 		endIndex = activeToggles;
 		moveDownForButton = false;
@@ -505,7 +506,6 @@ public partial class Main
 			}
 		}
 
-
 		if (!Directory.Exists(vanillaContentFolder)) {
 			ErrorReporting.FatalExit(Language.GetTextValue("tModLoader.ContentFolderNotFound"));
 		}
@@ -522,6 +522,7 @@ public partial class Main
 			ErrorReporting.FatalExit(Language.GetTextValue("tModLoader.TerrariaOutOfDateMessage"));
 		}
 
+		TMLContentManager.TryFixFileCasingsForVanillaAssets(vanillaContentFolder);
 
 		TMLContentManager localOverrideContentManager = null;
 		if (Directory.Exists(Path.Combine("Content", "Images")))
@@ -544,7 +545,8 @@ public partial class Main
 	private static PosixSignalRegistration SIGTERMHandler;
 	public static void AddSignalTraps()
 	{
-		static void Handle(PosixSignalContext ctx) {
+		static void Handle(PosixSignalContext ctx)
+		{
 			ctx.Cancel = true;
 			Logging.tML.Info($"Signal {ctx.Signal}, Closing Server...");
 			Netplay.Disconnect = true;
@@ -623,7 +625,7 @@ public partial class Main
 			}
 		}
 
-		if(ConfigManager.AnyModNeedsReloadCheckOnly(out List<Mod> modsWithChangedConfigs)) {
+		if (ConfigManager.AnyModNeedsReloadCheckOnly(out List<Mod> modsWithChangedConfigs)) {
 			needsReload = true;
 			foreach (var mod in modsWithChangedConfigs) {
 				var localMod = normalModsToLoad.First(localMod => localMod.Name == mod.Name);
@@ -660,5 +662,5 @@ public partial class Main
 	/// <see langword="null"/> if referenced before FilterManager.EndCapture or if the screen was not captured this frame. <para/>
 	/// Use <see cref="ModSystem.RequiresScreenTarget"/> to force this target to be populated.
 	/// </summary>
-	[CanBeNull]	public static RenderTarget2D finalScreenTarget;
+	[CanBeNull] public static RenderTarget2D finalScreenTarget;
 }
