@@ -1322,16 +1322,23 @@
  				break;
  			case 6153:
  				SetShopValues(ItemRarityColor.Blue1, sellPrice(0, 0, 40));
-@@ -47258,7 +_,7 @@
+@@ -47258,7 +_,10 @@
  		noMelee = true;
  	}
  
 -	public void DefaultToVoiceOverrideAccessory(sbyte voiceOverrideID)
-+	private void DefaultToVoiceOverrideAccessory(sbyte voiceOverrideID) // TML: Made private. Public version without voiceSlot in Item.TML.cs
++	/// <summary>
++	/// Add the attribute <c>[AutoloadEquip(EquipType.Voice)]</c> to automatically assign <see cref="Item.voiceSlot"/>.
++	/// </summary>
++	public void DefaultToVoiceOverrideAccessory(int voiceOverrideID = -1) // TML: sbyte -> int. Added default parameter.
  	{
  		useStyle = 4;
  		UseSound = null;
-@@ -47272,6 +_,17 @@
+@@ -47269,9 +_,21 @@
+ 		height = 24;
+ 		accessory = true;
+ 		vanity = true;
++		if (voiceOverrideID > -1) // TML: don't assign the voiceSlot because SetDefaults runs after EquipLoader.SetStats.
  		voiceSlot = voiceOverrideID;
  	}
  
