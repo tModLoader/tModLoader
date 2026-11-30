@@ -633,9 +633,11 @@ public abstract class ModTile : ModTileOrWall
 
 	/// <summary>
 	/// Whether or not this tile creates dust when the player walks on it. Returns false by default.
-	/// <para/> Customize the dust spawned using <see cref="WalkDust(ref int, ref bool, ref Color)"/>. The default dust is <see cref="DustID.Snow"/> otherwise.
+	/// <para/> Customize the dust spawned using <see cref="WalkDust(int, int, ref int, ref bool, ref Color)"/>. The default dust is <see cref="DustID.Snow"/> otherwise.
 	/// </summary>
-	public virtual bool HasWalkDust()
+	/// <param name="frameX">The X frame coordinate of the floor tile.</param>
+	/// <param name="frameY">The Y frame coordinate of the floor tile.</param>
+	public virtual bool HasWalkDust(int frameX, int frameY)
 	{
 		return false;
 	}
@@ -644,10 +646,12 @@ public abstract class ModTile : ModTileOrWall
 	/// Allows you to modify the dust created when the player walks on this tile. The makeDust parameter is whether or not to make dust; you can randomly set this to false to reduce the amount of dust produced.
 	/// <para/> The default dust (<paramref name="dustType"/>) is <see cref="DustID.Snow"/>
 	/// </summary>
+	/// <param name="frameX">The X frame coordinate of the floor tile.</param>
+	/// <param name="frameY">The Y frame coordinate of the floor tile.</param>
 	/// <param name="dustType"></param>
 	/// <param name="makeDust"></param>
 	/// <param name="color"></param>
-	public virtual void WalkDust(ref int dustType, ref bool makeDust, ref Color color)
+	public virtual void WalkDust(int frameX, int frameY, ref int dustType, ref bool makeDust, ref Color color)
 	{
 	}
 
