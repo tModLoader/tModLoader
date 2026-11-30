@@ -82,6 +82,24 @@ public class ModTileTest : ModTile
 
 	public override void RandomUpdate(int i, int j) { /* Empty */ }
 
+	public override bool HasWalkDust() {
+		return base.HasWalkDust();
+	}
+
+	public override void WalkDust(ref int dustType, ref bool makeDust, ref Color color) {
+		base.WalkDust(ref dustType, ref makeDust, ref color);
+		dustType = DustID.Sand;
+	}
+
+	void WalkDustCalls() {
+		int dustType = DustID.Sand;
+		bool makeDust = true;
+		Color color = Color.White;
+
+		TileLoader.HasWalkDust(Type);
+		TileLoader.WalkDust(Type, ref dustType, ref makeDust, ref color);
+	}
+	
 	public override void DropCritterChance(int i, int j, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance) {
 		wormChance = 10;
 		grassHopperChance = 20;

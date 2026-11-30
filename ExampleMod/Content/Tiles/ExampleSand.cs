@@ -35,11 +35,11 @@ namespace ExampleMod.Content.Tiles
 			AddMapEntry(new Color(150, 150, 150));
 		}
 
-		public override bool HasWalkDust() {
+		public override bool HasWalkDust(int frameX, int frameY) {
 			return Main.rand.NextBool(3);
 		}
 
-		public override void WalkDust(ref int dustType, ref bool makeDust, ref Color color) {
+		public override void WalkDust(int frameX, int frameY, ref int dustType, ref bool makeDust, ref Color color) {
 			dustType = DustID.Sand;
 		}
 		// This code is called when the game attempts to convert our example tile into a new biome

@@ -177,6 +177,8 @@ public static partial class Config
 		ChangeHookSignature("Terraria.ModLoader.ModPlayer",			"OnRespawn");
 		ChangeHookSignature("Terraria.ModLoader.ModTile",			"SetDrawPositions");
 		ChangeHookSignature("Terraria.ModLoader.ModTile",			"HasSmartInteract");
+		ChangeHookSignature("Terraria.ModLoader.ModTile",			"HasWalkDust");
+		ChangeHookSignature("Terraria.ModLoader.ModTile",			"WalkDust");
 		ChangeHookSignature("Terraria.ModLoader.ModTile",			"DrawEffects");
 		ChangeHookSignature("Terraria.ModLoader.GlobalTile",		"DrawEffects");
 		ChangeHookSignature("Terraria.ModLoader.GlobalTile",		"IsTileDangerous", comment: "Suggestion: Return null instead of false");
@@ -519,6 +521,8 @@ public static partial class Config
 		RefactorInstanceMember("Terraria.ModLoader.ModTile", "ContainerName", Removed("Override DefaultContainerName instead"));
 		RenameMethod("Terraria.ModLoader.TileLoader", "ContainerName", "DefaultContainerName");
 		RefactorStaticMethodCall("Terraria.ModLoader.TileLoader", "DefaultContainerName", Comment("Note: new method takes in FrameX and FrameY"));
+		RefactorStaticMethodCall("Terraria.ModLoader.TileLoader", "HasWalkDust", Comment("Note: Supply frameX and frameY from the relevant tile"));
+		RefactorStaticMethodCall("Terraria.ModLoader.TileLoader", "WalkDust", Comment("Note: Supply frameX and frameY from the relevant tile"));
 
 		RenameMethod("Terraria.ModLoader.ModBuff", from: "ModifyBuffTip", to: "ModifyBuffText");
 		RenameMethod("Terraria.ModLoader.GlobalBuff", from: "ModifyBuffTip", to: "ModifyBuffText");
