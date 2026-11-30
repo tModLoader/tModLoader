@@ -99,6 +99,12 @@ public class ModTileTest : ModTile
 		TileLoader.HasWalkDust(Type);
 		TileLoader.WalkDust(Type, ref dustType, ref makeDust, ref color);
 	}
+	
+	public override void DropCritterChance(int i, int j, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance) {
+		wormChance = 10;
+		grassHopperChance = 20;
+		jungleGrubChance = 30;
+	}
 }
 
 public static class TileHelpers
