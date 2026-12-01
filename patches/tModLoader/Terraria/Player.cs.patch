@@ -6734,15 +6734,20 @@
  					if (Main.tile[num, num2].active())
  						array[i, j] = Main.tile[num, num2].type;
  					else
-@@ -31185,15 +_,23 @@
+@@ -31185,15 +_,28 @@
  		}
  	}
  
-+	/*
++	[OriginalOverload]
++	[Obsolete("Use PlaceThing_Tiles_PlaceIt_KillGrassForSolids(int) instead")]
  	private void PlaceThing_Tiles_PlaceIt_KillGrassForSolids()
  	{
++		PlaceThing_Tiles_PlaceIt_KillGrassForSolids(inventory[selectedItem].createTile);
++		/*
  		if (!Main.tileSolid[inventory[selectedItem].createTile])
-+	*/
++		*/
++	}
++
 +	private void PlaceThing_Tiles_PlaceIt_KillGrassForSolids(int tileToCreate) // TML: Add tileToCreate param to fix bug with seeds that place multiple grass options.
 +	{
 +		if (!Main.tileSolid[tileToCreate])
@@ -6800,13 +6805,19 @@
  					if (inventory[num7].stack <= 0)
  						inventory[num7].SetDefaults();
  				}
-@@ -31610,13 +_,14 @@
+@@ -31610,13 +_,21 @@
  		return placed;
  	}
  
--	private bool PlaceThing_Tiles_BlockPlacementForAssortedThings(bool canPlace)
-+	private bool PlaceThing_Tiles_BlockPlacementForAssortedThings(bool canPlace, int tileToCreate) // TML: add tileToCreate parameter to support grass seed items placing on many dirts.
++	[OriginalOverload]
++	[Obsolete("Use PlaceThing_Tiles_BlockPlacementForAssortedThings(bool, int) instead")]
+ 	private bool PlaceThing_Tiles_BlockPlacementForAssortedThings(bool canPlace)
  	{
++		return PlaceThing_Tiles_BlockPlacementForAssortedThings(canPlace, 0);
++	}
++
++	private bool PlaceThing_Tiles_BlockPlacementForAssortedThings(bool canPlace, int tileToCreate) // TML: add tileToCreate parameter to support grass seed items placing on many dirts.
++	{
  		bool flag = inventory[selectedItem].type == 213 || inventory[selectedItem].type == 5295;
  		if (flag) {
  			if (Main.tile[tileTargetX, tileTargetY].type == 0 || Main.tile[tileTargetX, tileTargetY].type == 1 || Main.tile[tileTargetX, tileTargetY].type == 38)
