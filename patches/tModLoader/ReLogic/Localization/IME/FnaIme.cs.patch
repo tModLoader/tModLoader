@@ -1,0 +1,55 @@
+--- src/TerrariaNetCore/ReLogic/Localization/IME/FnaIme.cs
++++ src/tModLoader/ReLogic/Localization/IME/FnaIme.cs
+@@ -7,10 +_,11 @@
+ internal class FnaIme : PlatformIme
+ {
+ 	private bool _disposedValue;
++	private string _composition = string.Empty;
+ 
+ 	public override uint CandidateCount => 0u;
+ 
+-	public override string CompositionString => string.Empty;
++	public override string CompositionString => _composition;
+ 
+ 	public override bool IsCandidateListVisible => false;
+ 
+@@ -20,13 +_,22 @@
+ 	public FnaIme()
+ 	{
+ 		TextInputEXT.TextInput += OnCharCallback;
++		TextInputEXT.TextEditing += OnTextEditing;
++	}
++
++	private void OnTextEditing(string text, int start, int length)
++	{
++		if (IsEnabled)
++			_composition = text ?? string.Empty;
+ 	}
+ #endif
+ 
+ 	private void OnCharCallback(char key)
+ 	{
+-		if (base.IsEnabled)
++		if (base.IsEnabled) {
++			_composition = string.Empty;
+ 			OnKeyPress(key);
++		}
+ 	}
+ 
+ 	public override string GetCandidate(uint index) => string.Empty;
+@@ -40,6 +_,7 @@
+ 
+ 	protected override void OnDisable()
+ 	{
++		_composition = string.Empty;
+ #if FNA
+ 		TextInputEXT.StopTextInput();
+ #endif
+@@ -51,6 +_,7 @@
+ #if FNA
+ 			if (disposing) {
+ 				TextInputEXT.TextInput -= OnCharCallback;
++				TextInputEXT.TextEditing -= OnTextEditing;
+ 				TextInputEXT.StopTextInput();
+ 			}
+ #endif

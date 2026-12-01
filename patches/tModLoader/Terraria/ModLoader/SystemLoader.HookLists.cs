@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq.Expressions;
+using Terraria.GameInput;
 using Terraria.Graphics;
 using Terraria.IO;
 using Terraria.Localization;
@@ -132,6 +133,7 @@ partial class SystemLoader
 	private static HookList HookPostDrawInterface = AddHook<Action<SpriteBatch>>(s => s.PostDrawInterface);
 
 	private static HookList HookPostUpdateInput = AddHook<Action>(s => s.PostUpdateInput);
+	private static HookList HookHandleAndroidTouch = AddHook<Func<AndroidTouchEvent, bool>>(s => s.HandleAndroidTouch);
 
 	private static HookList HookPreSaveAndQuit = AddHook<Action>(s => s.PreSaveAndQuit);
 

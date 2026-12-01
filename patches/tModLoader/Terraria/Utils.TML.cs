@@ -6,6 +6,8 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using Microsoft.Xna.Framework;
+using ReLogic.OS;
+using ReLogic.OS.Android;
 using Terraria.Chat;
 using Terraria.DataStructures;
 using Terraria.Localization;
@@ -181,6 +183,11 @@ partial class Utils
 
 	public static void OpenToURL(string url)
 	{
+		if (AndroidEnvironment.IsAndroid) {
+			Platform.Get<IPathService>().OpenURL(url);
+			return;
+		}
+
 		// Do not attempt to shorten this, no universal works-everywhere call exists.
 		if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows)) {
 			// Windows

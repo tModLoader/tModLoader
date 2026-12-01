@@ -1,0 +1,38 @@
+--- src/TerrariaNetCore/ReLogic/OS/Linux/PathService.cs
++++ src/tModLoader/ReLogic/OS/Linux/PathService.cs
+@@ -1,6 +_,7 @@
+ using System;
+ using System.Diagnostics;
+ using System.IO;
++using ReLogic.OS.Android;
+ using ReLogic.OS.Base;
+ 
+ namespace ReLogic.OS.Linux;
+@@ -12,10 +_,9 @@
+ 		string text = Environment.GetEnvironmentVariable("XDG_DATA_HOME");
+ 		if (string.IsNullOrEmpty(text)) {
+ 			text = Environment.GetEnvironmentVariable("HOME");
+-			if (string.IsNullOrEmpty(text))
+-				return ".";
+-
+-			text += "/.local/share";
++			text = string.IsNullOrEmpty(text) ? "." : Path.Combine(text, ".local", "share");
++			if (AndroidEnvironment.IsAndroid && !Directory.Exists(Path.Combine(text, "Terraria")))
++				return AndroidEnvironment.FilesDirectory;
+ 		}
+ 
+ 		return text;
+@@ -23,6 +_,13 @@
+ 
+ 	public override void OpenURL(string url)
+ 	{
++		if (AndroidEnvironment.IsAndroid) {
++			bool opened = AndroidEnvironment.UseSdl2 ? SDL2.SDL.SDL_OpenURL(url) == 0 : SDL3.SDL.SDL_OpenURL(url);
++			if (!opened)
++				throw new InvalidOperationException(AndroidEnvironment.UseSdl2 ? SDL2.SDL.SDL_GetError() : SDL3.SDL.SDL_GetError());
++			return;
++		}
++
+ 		Process.Start("xdg-open", "\"" + url + "\"");
+ 	}
+ 

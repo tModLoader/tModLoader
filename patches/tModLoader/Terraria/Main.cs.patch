@@ -2057,6 +2057,14 @@
  		vanityPet[40] = true;
  		vanityPet[41] = true;
  		vanityPet[42] = true;
+@@ -9830,6 +_,7 @@
+ 		clientUUID = Guid.NewGuid().ToString();
+ 		_ = Terraria.Graphics.Effects.Filters.Scene;
+ 		Platform.Current.InitializeClientServices(base.Window.Handle);
++		AndroidInput.Initialize(this);
+ 		Platform.Get<IImeService>().AddKeyListener(delegate (char keyStroke) {
+ 			if (keyCount < keyInt.Length) {
+ 				keyInt[keyCount] = keyStroke;
 @@ -9927,8 +_,10 @@
  	{
  	}
@@ -5121,6 +5129,18 @@
  	public static void DoNPCPortraitHop()
  	{
  		npcChatPortraitFrameCounter = 0;
+@@ -36449,8 +_,9 @@
+ 
+ 	public void HandleIME()
+ 	{
+-		if (_imeToggle != PlayerInput.WritingText) {
+-			_imeToggle = PlayerInput.WritingText;
++		bool writingText = PlayerInput.WritingText && (!AndroidInput.IsAvailable || (IsActive && !AndroidInput.IsInBackground));
++		if (_imeToggle != writingText) {
++			_imeToggle = writingText;
+ 			if (_imeToggle)
+ 				Platform.Get<IImeService>().Enable();
+ 			else
 @@ -36562,8 +_,12 @@
  			}
  		}

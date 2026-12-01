@@ -60,10 +60,12 @@
  		Dictionary<string, PlayerInputProfile> dictionary = new Dictionary<string, PlayerInputProfile>();
  		string currentValue = null;
  		Main.InputProfiles.Get("Selected Profile", ref currentValue);
-@@ -838,6 +_,10 @@
+@@ -838,6 +_,12 @@
  
  	public static void UpdateInput()
  	{
++		AndroidInput.Update();
++
 +		// Added by TML.
 +		if (reinitialize)
 +			ReInitialize();
@@ -95,6 +97,15 @@
  		bool flag6 = ItemID.Sets.GamepadWholeScreenUseRange[player.inventory[player.selectedItem].type] || flag5;
  		Item item = player.inventory[player.selectedItem];
  		bool flag7 = false;
+@@ -1298,7 +_,7 @@
+ 			return;
+ 		}
+ 
+-		MouseInfo = Mouse.GetState();
++		MouseInfo = AndroidInput.ApplyTapToMouse(Mouse.GetState());
+ 		ScrollWheelValue += MouseInfo.ScrollWheelValue;
+ 		if (DebugOptions.ForceGamepad)
+ 			return;
 @@ -1425,6 +_,10 @@
  
  	private static void FixDerpedRebinds()

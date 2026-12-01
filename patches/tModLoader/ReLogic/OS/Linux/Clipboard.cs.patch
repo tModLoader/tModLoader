@@ -1,0 +1,32 @@
+--- src/TerrariaNetCore/ReLogic/OS/Linux/Clipboard.cs
++++ src/tModLoader/ReLogic/OS/Linux/Clipboard.cs
+@@ -1,4 +_,5 @@
+ using System;
++using ReLogic.OS.Android;
+ using ReLogic.OS.Base;
+ #if FNA
+ using SDL3;
+@@ -11,7 +_,10 @@
+ 	protected override string GetClipboard()
+ 	{
+ #if FNA
+-		return SDL.SDL_GetClipboardText();
++		if (AndroidEnvironment.IsAndroid && AndroidEnvironment.UseSdl2)
++			return SDL2.SDL.SDL_GetClipboardText() ?? string.Empty;
++
++		return SDL.SDL_GetClipboardText() ?? string.Empty;
+ #else
+ 		throw new PlatformNotSupportedException();
+ #endif
+@@ -20,7 +_,10 @@
+ 	protected override void SetClipboard(string text)
+ 	{
+ #if FNA
++		if (AndroidEnvironment.IsAndroid && AndroidEnvironment.UseSdl2)
++			SDL2.SDL.SDL_SetClipboardText(text);
++		else
+-		SDL.SDL_SetClipboardText(text);
++			SDL.SDL_SetClipboardText(text);
+ #endif
+ 	}
+ }

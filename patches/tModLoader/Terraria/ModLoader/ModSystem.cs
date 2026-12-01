@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using Terraria.GameInput;
 using Terraria.Graphics;
 using Terraria.ID;
 using Terraria.IO;
@@ -295,6 +296,8 @@ public abstract partial class ModSystem : ModType
 	/// <para/> Called on all clients.
 	/// </summary>
 	public virtual void PostUpdateInput() { }
+
+	public virtual bool HandleAndroidTouch(AndroidTouchEvent touch) => false;
 
 	/// <summary>
 	/// Called when the Save and Quit button is pressed. One use for this hook is clearing out custom UI slots to return items to the player.

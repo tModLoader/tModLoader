@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 using Terraria.DataStructures;
+using Terraria.GameInput;
 using Terraria.Graphics;
 using Terraria.IO;
 using Terraria.Localization;
@@ -39,6 +40,7 @@ public static partial class SystemLoader
 
 	internal static void Unload()
 	{
+		AndroidInput.RequestTouchReset();
 		Systems.Clear();
 		SystemsByMod.Clear();
 	}
@@ -462,6 +464,16 @@ public static partial class SystemLoader
 		foreach (var system in HookPostUpdateInput.Enumerate()) {
 			system.PostUpdateInput();
 		}
+	}
+
+	internal static ModSystem DispatchAndroidTouch(AndroidTouchEvent touch)
+	{
+		foreach (var system in HookHandleAndroidTouch.Enumerate()) {
+			if (system.HandleAndroidTouch(touch) && touch.Phase == AndroidTouchPhase.Pressed)
+				return system;
+		}
+
+		return null;
 	}
 
 	public static void PreSaveAndQuit()
