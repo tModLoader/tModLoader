@@ -1,7 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace ExampleMod.Content.Tiles
@@ -23,8 +22,8 @@ namespace ExampleMod.Content.Tiles
 		};
 
 		public override void SetStaticDefaults() {
-			// Makes Example Palm Tree grow on Gold Ore
-			GrowsOnTileId = [TileID.Gold];
+			// Makes Example Palm Tree grow on Example Sand
+			GrowsOnTileId = [ModContent.TileType<ExampleSand>()];
 			texture = ModContent.Request<Texture2D>("ExampleMod/Content/Tiles/Plants/ExamplePalmTree");
 			oasisTopsTexture = ModContent.Request<Texture2D>("ExampleMod/Content/Tiles/Plants/ExamplePalmOasisTree_Tops");
 			topsTexture = ModContent.Request<Texture2D>("ExampleMod/Content/Tiles/Plants/ExamplePalmTree_Tops");
