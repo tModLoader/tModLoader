@@ -308,12 +308,12 @@ public partial class Item : TagSerializable, IEntityWithGlobals<GlobalItem>
 	{
 		// #2351
 		// Compensate for the change of itemAnimation getting reset at 0 instead of vanilla's 1.
-		// all items with autoReuse in vanilla are affected, but the animation only has a physical effect for !noMelee items
+		// all items with autoReuse in vanilla are affected, but the animation only has a physical effect for !noMelee and shootsEveryUse items
 		// for those items, we want the faster animation as that governs reuse time as dps is determined by swing speed.
 		// for the others like ranged weapons, it's fine to keep the animation matching the use time, as dps is determined by item use speed
 		currentUseAnimationCompensation = 0;
 
-		if (type < ItemID.Count && autoReuse && !noMelee) {
+		if (type < ItemID.Count && autoReuse && (!noMelee || shootsEveryUse)) {
 			useAnimation--;
 			currentUseAnimationCompensation--;
 		}
