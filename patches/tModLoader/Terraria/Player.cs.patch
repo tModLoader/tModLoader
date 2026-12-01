@@ -6517,6 +6517,17 @@
  			}
  		}
  
+@@ -33137,6 +_,10 @@
+ 			WorldGen.KillTile_GetItemDrops(tileTargetX, tileTargetY, tile, out var dropItem, out var _, out var _, out var _, out var _);
+ 			if (dropItem == HeldItem.type)
+ 				return false;
++
++			var itemDrops = TileLoader.GetItemDrops(tileTargetX, tileTargetY, tile);
++			if (itemDrops?.Any(x => x.type == HeldItem.type) == true)
++				return false;
+ 		}
+ 
+ 		if (!WorldGen.WouldTileReplacementWork((ushort)type, tileTargetX, tileTargetY))
 @@ -33204,7 +_,8 @@
  		if (!newObjectType)
  			style = PlaceThing_Tiles_PlaceIt_GetLegacyTileStyle(style);

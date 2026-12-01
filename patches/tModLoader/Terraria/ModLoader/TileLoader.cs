@@ -589,11 +589,11 @@ public static class TileLoader
 		return true;
 	}
 
-	public static void GetItemDrops(int x, int y, Tile tileCache, bool includeLargeObjectDrops = false, bool includeAllModdedLargeObjectDrops = false)
+	public static IEnumerable<Item> GetItemDrops(int x, int y, Tile tileCache, bool includeLargeObjectDrops = false, bool includeAllModdedLargeObjectDrops = false)
 	{
 		ModTile modTile = GetTile(tileCache.TileType);
 		if (modTile == null)
-			return;
+			return null;
 
 		// Various call sites to WorldGen.KillTile_DropItems expect different sets of tile drops to be retrieved:
 		// KillTile: All 1x1 tiles
@@ -617,10 +617,15 @@ public static class TileLoader
 			}
 		}
 		if (!needDrops) {
-			return;
+			return null;
 		}
 
 		var itemDrops = modTile.GetItemDrops(x, y);
+		return itemDrops;
+	}
+
+	public static void DropItemDrops(int x, int y, IEnumerable<Item> itemDrops)
+	{
 		if (itemDrops != null) {
 			foreach (var item in itemDrops) {
 				item.Prefix(-1); // Assign a random prefix, as expected

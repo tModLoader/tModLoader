@@ -2650,7 +2650,7 @@
  			if (Main.tileMoss[tile.type])
  				tile.type = 1;
  
-@@ -53936,11 +_,23 @@
+@@ -53936,11 +_,24 @@
  		}
  	}
  
@@ -2670,7 +2670,8 @@
 +
  		KillTile_GetItemDrops(x, y, tileCache, out var dropItem, out var dropItemStack, out var secondaryItem, out var secondaryItemStack, out var noPrefix, includeLargeObjectDrops);
 +
-+		TileLoader.GetItemDrops(x, y, tileCache, includeLargeObjectDrops, includeAllModdedLargeObjectDrops);
++		var itemDrops = TileLoader.GetItemDrops(x, y, tileCache, includeLargeObjectDrops, includeAllModdedLargeObjectDrops);
++		TileLoader.DropItemDrops(x, y, itemDrops);
 +
 +		// TODO: support centering spawn location for multi-tiles? Vanilla code is inconsistent in doing this.
  		if (!Main.getGoodWorld || tileCache.active()) {
