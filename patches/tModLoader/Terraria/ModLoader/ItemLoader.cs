@@ -1471,6 +1471,44 @@ public static class ItemLoader
 		return false;
 	}
 
+	private static HookList HookCanOpen = AddHook<Func<Item, Player, bool>>(g => g.CanOpen);
+
+	// Vanilla conditions, keep in sync with ItemSlot.TryOpenContainer_GrantItems.
+	private static bool CanOpenVanilla(Item item, Player player)
+	{
+		if (item.type == ItemID.LockBox)
+			return player.HasItemInInventoryOrOpenVoidBag(ItemID.GoldenKey);
+
+		if (item.type == ItemID.ObsidianLockbox)
+			return player.HasItemInInventoryOrOpenVoidBag(ItemID.ShadowKey);
+
+		return true;
+	}
+
+	/// <summary>
+	/// Returns false if the item is a Golden Lock Box without a Golden Key or an Obsidian Lock Box without a Shadow Key.
+	/// Otherwise, calls <see cref="ModItem.CanOpen(Player)"/>, then all <see cref="GlobalItem.CanOpen(Item, Player)"/> hooks, until one of them returns false.
+	/// Returns true if all hooks return true.
+	/// </summary>
+	public static bool CanOpen(Item item, Player player)
+	{
+		if (item.IsAir)
+			return false;
+
+		if (!CanOpenVanilla(item, player))
+			return false;
+
+		if (item.ModItem != null && !item.ModItem.CanOpen(player))
+			return false;
+
+		foreach (var g in HookCanOpen.Enumerate(item)) {
+			if (!g.CanOpen(item, player))
+				return false;
+		}
+
+		return true;
+	}
+
 	private static HookList HookRightClick = AddHook<Action<Item, Player>>(g => g.RightClick);
 
 	/// <summary>

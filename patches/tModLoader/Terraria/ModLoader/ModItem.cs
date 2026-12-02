@@ -1006,8 +1006,22 @@ public abstract class ModItem : ModType<Item, ModItem>, ILocalizedModType
 	}
 
 	/// <summary>
+	/// Returns whether or not this item can be opened when right-clicked in the inventory. Returns true by default.
+	/// <para/> This is called for items with loot (such as bags and crates) when the item is opened through the inventory. Returning false prevents the item from being opened and consumed.
+	/// <para/> It may also be called by <see cref="ItemLoader.CanOpen"/> to check whether the item can be opened without opening it, so logic in this method should have no side effects.
+	/// <para/> This does not affect whether the item is right-clickable; use <see cref="CanRightClick"/> for that.
+	/// <para/> Called on the local client only.
+	/// </summary>
+	/// <param name="player">The player opening the item.</param>
+	public virtual bool CanOpen(Player player)
+	{
+		return true;
+	}
+
+	/// <summary>
 	/// Allows you to make things happen when this item is right-clicked in the inventory. By default this will consume the item by 1 stack, so return false in <see cref="ConsumeItem(Player)"/> if that behavior is undesired.
 	/// <para/> This is only called if the item can be right-clicked, meaning <see cref="ItemID.Sets.OpenableBag"/> is true for the item type or either <see cref="ModItem.CanRightClick"/> or <see cref="GlobalItem.CanRightClick"/> return true.
+	/// <para/> For items with loot (such as bags and crates), this is also only called if <see cref="CanOpen"/> returns true.
 	/// <para/> Called on the local client only.
 	/// </summary>
 	/// <param name="player">The player.</param>
