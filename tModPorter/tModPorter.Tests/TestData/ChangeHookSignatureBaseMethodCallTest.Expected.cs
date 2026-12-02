@@ -41,12 +41,12 @@ public class ChangeHookSignatureBaseMethodCallTest : ModProjectile
 
 public class ChangeHookSignatureBaseMethodCallTest2 : ModItem
 {
-	public override bool OnPickup(WorldItem item, Player player)
+	public override bool CanPickup(WorldItem item, Player player)
 	{
-		bool a = base.OnPickup(item, Main.LocalPlayer);
-		bool b = base.OnPickup(item, Main.LocalPlayer /* B */);
-		bool c = base.OnPickup(item, Main.rand.NextBool() ? Main.player[0] : new Player());
-		bool d = base.OnPickup(item, player /* b */ ); // c
-		return base.OnPickup(item, player);
+		bool a = base.CanPickup(item, Main.LocalPlayer);
+		bool b = base.CanPickup(item, Main.LocalPlayer /* B */);
+		bool c = base.CanPickup(item, Main.rand.NextBool() ? Main.player[0] : new Player());
+		bool d = base.CanPickup(item, player /* b */ ); // c
+		return base.CanPickup(item, player);
 	}
 }

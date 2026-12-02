@@ -363,7 +363,7 @@
 +		/// <br/> Defaults to <see langword="false"/>.
 +		/// </summary>
 +		/// <remarks>
-+		/// This set does <strong>not</strong> make items disappear from the inventory when picked up. Use <see cref="ModItem.OnPickup(WorldItem, Player)"/> or <see cref="GlobalItem.OnPickup(WorldItem, Player)"/> for that.
++		/// This set does <strong>not</strong> make items disappear from the inventory when picked up. Use <see cref="ModItem.PrePickup"/> or <see cref="GlobalItem.PrePickup"/> for that.
 +		/// </remarks>
  		public static bool[] IsAPickup = Factory.CreateBoolSet(58, 184, 1734, 1735, 1867, 1868, 3453, 3454, 3455, 4143);
 +
@@ -588,7 +588,7 @@
 +		/// <br/> Defaults to <see langword="false"/>.
 +		/// </summary>
 +		/// <remarks>
-+		/// If you want an item to act like a Nebula pickup without the side effects, see <see cref="IsAPickup"/> and <see cref="ModItem.OnPickup(WorldItem, Player)"/> / <see cref="GlobalItem.OnPickup(WorldItem, Player)"/>.
++		/// If you want an item to act like a Nebula pickup without the side effects, see <see cref="IsAPickup"/> and <see cref="ModItem.PrePickup"/> / <see cref="GlobalItem.PrePickup"/>.
 +		/// </remarks>
  		public static bool[] NebulaPickup = Factory.CreateBoolSet(3453, 3454, 3455);
 +
