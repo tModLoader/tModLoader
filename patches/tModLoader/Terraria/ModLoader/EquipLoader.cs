@@ -40,6 +40,7 @@ public static class EquipLoader
 		slotToId[EquipType.Head] = new Dictionary<int, int>();
 		slotToId[EquipType.Body] = new Dictionary<int, int>();
 		slotToId[EquipType.Legs] = new Dictionary<int, int>();
+		slotToId[EquipType.Voice] = new Dictionary<int, int>();
 	}
 
 	internal static int ReserveEquipID(EquipType type)
@@ -148,6 +149,7 @@ public static class EquipLoader
 			EquipType.Face => ArmorIDs.Face.Count,
 			EquipType.Beard => ArmorIDs.Beard.Count,
 			EquipType.Balloon => ArmorIDs.Balloon.Count,
+			EquipType.Voice => PlayerVoiceOverrideID.Count,
 			_ => 0,
 		};
 
@@ -168,6 +170,7 @@ public static class EquipLoader
 			EquipType.Face => ArmorIDs.Face.Search,
 			EquipType.Beard => ArmorIDs.Beard.Search,
 			EquipType.Balloon => ArmorIDs.Balloon.Search,
+			EquipType.Voice => PlayerVoiceOverrideID.Search,
 			_ => throw new ArgumentOutOfRangeException(nameof(type)),
 		};
 
@@ -245,6 +248,9 @@ public static class EquipLoader
 				case EquipType.Balloon:
 					item.balloonSlot = slot;
 					break;
+				case EquipType.Voice:
+					item.voiceSlot = slot;
+					break;
 			}
 		}
 	}
@@ -266,6 +272,7 @@ public static class EquipLoader
 			EquipType.Face => player.face,
 			EquipType.Beard => player.beard,
 			EquipType.Balloon => player.balloon,
+			EquipType.Voice => player.voiceOverride,
 			_ => 0,
 		};
 
@@ -318,6 +325,24 @@ public static class EquipLoader
 
 			if (type == EquipType.Head || type == EquipType.Body || type == EquipType.Legs)
 				slotToId[type][slot] = item.Type;
+		}
+
+		return slot;
+	}
+
+	public static int AddVoiceSlot(Mod mod, ModItem item)
+	{
+		if (!mod.loading)
+			throw new Exception(Language.GetTextValue("tModLoader.LoadErrorNotLoading"));
+
+		int slot = ReserveEquipID(EquipType.Voice);
+
+		if (item != null) {
+			if (!idToSlot.TryGetValue(item.Type, out var slots))
+				idToSlot[item.Type] = slots = new Dictionary<EquipType, int>();
+
+			slots[EquipType.Voice] = slot;
+			slotToId[EquipType.Voice][slot] = item.Type;
 		}
 
 		return slot;
