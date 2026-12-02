@@ -8435,7 +8435,7 @@
  	public float GetWeaponDamageMultiplier(Item item)
  	{
  		if (item.melee)
-@@ -44678,18 +_,60 @@
+@@ -44678,18 +_,67 @@
  
  		return 1f;
  	}
@@ -8472,8 +8472,15 @@
 +
 +		StatModifier modifier = GetWeaponDamageModifier(sItem);
 +		float baseDamage = sItem.damage;
-+		if (forTooltip)
++		if (forTooltip) {
 +			baseDamage *= ItemID.Sets.ToolTipDamageMultiplier[sItem.type];
++
++			// Ammo doesn't benefit from Base and Flat bonuses when fired (see PickAmmo), so don't show them for items which can't be used directly
++			if (sItem.useStyle == ItemUseStyleID.None) {
++				modifier.Base = 0;
++				modifier.Flat = 0;
++			}
++		}
 +
 +		return Math.Max(0, (int)(modifier.ApplyTo(baseDamage) + 5E-06f));
  	}
