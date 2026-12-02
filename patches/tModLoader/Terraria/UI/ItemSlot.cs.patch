@@ -501,7 +501,15 @@
  
  		if (inv[slot].stack <= 0)
  			inv[slot] = new Item();
-@@ -1458,7 +_,9 @@
+@@ -1453,12 +_,17 @@
+ 	private static void TryOpenContainer(Item[] inv, int context, int slot, Player player)
+ 	{
+ 		Item item = inv[slot];
++		if (!ItemLoader.CanOpen(item, player))
++			return;
++
+ 		Player.GetItemLogger.Start();
+ 		bool num = TryOpenContainer_GrantItems(item, player);
  		Player.GetItemLogger.Stop();
  		DisplayTransfer_GetItem(inv, context, slot);
  		if (num) {

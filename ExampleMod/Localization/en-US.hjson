@@ -419,6 +419,11 @@ Mods: {
 				Tooltip: Gives a light defense buff.
 			}
 
+			ExampleCanOpenBag: {
+				DisplayName: Example CanOpen Bag
+				Tooltip: "{$CommonItemTooltip.RightClickToOpen} Requires a Golden Key"
+			}
+
 			ExampleCanStackItem: {
 				DisplayName: Example CanStack Item: Gift Bag
 				# References a language key that says "Right Click To Open" in the language of the game
