@@ -1361,6 +1361,11 @@ Mods: {
 					Ignores 15 points of enemy Defense
 					'''
 			}
+
+			ExampleMultiAmmoShotgun: {
+				DisplayName: Example Multi Ammo Shotgun
+				Tooltip: Uses and shoots up to {0} bullets at once
+			}
 		}
 
 		# Projectile display names mainly show in chat when a player dies from it.
