@@ -193,25 +193,30 @@ public readonly partial struct Tile
 	/// Whether there is water at this position.
 	/// <br/><br/> Legacy/vanilla equivalent is <see cref="anyWater()"/>.
 	/// </summary>
-	public bool HasWater => Get<LiquidData>().Amount > 0 && Get<LiquidData>().LiquidType == LiquidID.Water;
+	public bool HasWater => HasLiquid(LiquidID.Water);
 
 	/// <summary>
 	/// Whether there is water at this position.
 	/// <br/><br/> Legacy/vanilla equivalent is <see cref="anyLava()"/>.
 	/// </summary>
-	public bool HasLava => Get<LiquidData>().Amount > 0 && Get<LiquidData>().LiquidType == LiquidID.Lava;
+	public bool HasLava => HasLiquid(LiquidID.Lava);
 
 	/// <summary>
 	/// Whether there is water at this position.
 	/// <br/><br/> Legacy/vanilla equivalent is <see cref="anyHoney()"/>.
 	/// </summary>
-	public bool HasHoney => Get<LiquidData>().Amount > 0 && Get<LiquidData>().LiquidType == LiquidID.Honey;
+	public bool HasHoney => HasLiquid(LiquidID.Honey);
 
 	/// <summary>
 	/// Whether there is water at this position.
 	/// <br/><br/> Legacy/vanilla equivalent is <see cref="anyShimmer()"/>.
 	/// </summary>
-	public bool HasShimmer => Get<LiquidData>().Amount > 0 && Get<LiquidData>().LiquidType == LiquidID.Shimmer;
+	public bool HasShimmer => HasLiquid(LiquidID.Shimmer);
+
+	/// <summary>
+	/// Whether there is liquid with <paramref name="type"/> at this position
+	/// </summary>
+	public bool HasLiquid(int type) => Get<LiquidData>().Amount > 0 && Get<LiquidData>().LiquidType == type;
 
 	// Wires
 
