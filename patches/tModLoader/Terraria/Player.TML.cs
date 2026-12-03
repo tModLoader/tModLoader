@@ -745,6 +745,15 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 		}
 	}
 
+	/// <summary> True if the player is within crafting range of water or a tile that counts as water. Shorthand for <c>adjLiquid[LiquidID.Water]</c>. </summary>
+	public bool adjWater { get => adjLiquid[LiquidID.Water]; set => adjLiquid[LiquidID.Water] = value; }
+	/// <summary> True if the player is within crafting range of lava or a tile that counts as lava. Shorthand for <c>adjLiquid[LiquidID.Lava]</c>. </summary>
+	public bool adjLava { get => adjLiquid[LiquidID.Lava]; set => adjLiquid[LiquidID.Lava] = value; }
+	/// <summary> True if the player is within crafting range of honey or a tile that counts as honey. Shorthand for <c>adjLiquid[LiquidID.Honey]</c>. </summary>
+	public bool adjHoney { get => adjLiquid[LiquidID.Honey]; set => adjLiquid[LiquidID.Honey] = value; }
+	/// <summary> True if the player is within crafting range of shimmer or a tile that counts as shimmer. Shorthand for <c>adjLiquid[LiquidID.Shimmer]</c>. </summary>
+	public bool adjShimmer { get => adjLiquid[LiquidID.Shimmer]; set => adjLiquid[LiquidID.Shimmer] = value; }
+
 	public void UpdateAdjLiquid(Tile tile)
 	{
 		for (int i = 0; i < LiquidLoader.LiquidCount; i++) {
