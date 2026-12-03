@@ -60,8 +60,6 @@ public static class LiquidLoader
 
 		LoaderUtils.ResetStaticMembers(typeof(LiquidID));
 
-		TileID.Sets.ApplyResizeTileLiquidSourceForCraftingSet();
-
 		ModLoader.BuildGlobalHook(ref HookModifyLight, globalLiquids, (GlobalLiquid g) => g.ModifyLight);
 	}
 
