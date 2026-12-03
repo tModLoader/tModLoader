@@ -5337,7 +5337,7 @@
  		}
  
 -		if (TileID.Sets.CountsAsWaterForCrafting[type]) {
-+		if (TileID.Sets.CountsAsLiquidSourceForCrafting[type][LiquidID.Water]) {
++		if (TileID.Sets.CountsAsLiquidForCrafting[type][LiquidID.Water]) {
  			int baseOption2 = 0;
  			MapHelper.GetTileBaseOption(myX, myY, type, Main.tile[myX, myY], ref baseOption2);
  			return new NewCraftingUI.WaterSourceRecipeFilter(type, baseOption2);
