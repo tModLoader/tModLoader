@@ -40,7 +40,7 @@
  	private struct SpecialLiquidDrawCache
  	{
  		public int X;
-@@ -60,23 +_,58 @@
+@@ -60,23 +_,61 @@
  		public bool IsSurfaceLiquid;
  		public bool HasWall;
  	}
@@ -87,24 +87,27 @@
 +	/// Modifies the wave alpha. <br/>
 +	/// Vanilla leaves this array blank by default.
 +	/// </summary>
-+	internal static byte[] WAVE_MASK_STRENGTH = new byte[5];
--	private static readonly byte[] WAVE_MASK_STRENGTH = new byte[5];
-+	//private static readonly byte[] WAVE_MASK_STRENGTH = new byte[5];
++	internal static byte[] WAVE_MASK_STRENGTH = new byte[LiquidID.Count];
++	/*
+ 	private static readonly byte[] WAVE_MASK_STRENGTH = new byte[5];
++	*/
++
 +	/// <summary>
 +	/// This is how powerful the ripples are for liquids. <br/>
 +	/// Lava and honey use this to have ripples be less strong. <br/>
 +	/// Can cause weird visual issues with ripples if set to large numbers like 255.
 +	/// </summary>
-+	public static byte[] VISCOSITY_MASK = new byte[5];
++	public static byte[] VISCOSITY_MASK = new byte[LiquidID.Count];
 +	/*
  	private static readonly byte[] VISCOSITY_MASK = new byte[5] {
  		0,
  		200,
-@@ -84,12 +_,13 @@
+@@ -84,12 +_,14 @@
  		0,
  		0
  	};
 +	*/
++
  	public const float MIN_LIQUID_SIZE = 0.25f;
  	public static LiquidRenderer Instance;
 -	private readonly Asset<Texture2D>[] _liquidTextures = new Asset<Texture2D>[15];
@@ -132,6 +135,7 @@
  		Instance.PrepareAssets();
  	}
  
++	// TML: copied from static constructors above (and truncated to remove the unused [4] entry so mod liquids can use it)
 +	public static void Initialize_LiquidData()
 +	{
 +		WATERFALL_LENGTH = new int[4] {
@@ -146,12 +150,11 @@
 +			0.95f,
 +			0.75f
 +		};
-+		WAVE_MASK_STRENGTH = new byte[5];
-+		VISCOSITY_MASK = new byte[5] {
++		WAVE_MASK_STRENGTH = new byte[4];
++		VISCOSITY_MASK = new byte[4] {
 +			0,
 +			200,
 +			240,
-+			0,
 +			0
 +		};
 +	}
@@ -277,7 +280,7 @@
  								ptr4->SourceRectangle = new Rectangle((int)(16f - num21 * 16f) + ptr2->FrameOffset.X, (int)(16f - num23 * 16f) + ptr2->FrameOffset.Y, (int)Math.Ceiling((num21 - num20) * 16f), (int)Math.Ceiling((num23 - num22) * 16f));
  								ptr4->IsSurfaceLiquid = ptr2->FrameOffset.X == 16 && ptr2->FrameOffset.Y == 0 && (double)(num19 + rectangle.Y) > Main.worldSurface - 40.0;
  								ptr4->Opacity = ptr2->Opacity;
-@@ -441,6 +_,11 @@
+@@ -441,15 +_,27 @@
  								LiquidCache* ptr7 = ptr2 - 1;
  								if (num19 != 2 && !ptr7->HasVisibleLiquid && !ptr7->IsSolid && !ptr7->IsHalfBrick)
  									*(ptr6 - 1) = *ptr6;
@@ -289,6 +292,22 @@
  							}
  							else {
  								ptr4->IsVisible = false;
++
++								// Vanilla sets the mask values for solid tiles and empty tiles using [3] and [4] respectively
++								// [3] overlaps with shimmer, and [4] overlaps with modded liquids
++								// Fortunately, the vanilla values are all zeros in those array slots, so we can just clear the mask pointer and leave the slots for normal modded liquid use
++								/*
+ 								int num24 = ((!ptr2->IsSolid && !ptr2->IsHalfBrick) ? 4 : 3);
+ 								byte b3 = WAVE_MASK_STRENGTH[num24];
+ 								byte g2 = (ptr6->R = (byte)(b3 >> 1));
+ 								ptr6->G = g2;
+ 								ptr6->B = VISCOSITY_MASK[num24];
+ 								ptr6->A = b3;
++								*/
++								*ptr6 = default;
+ 							}
+ 
+ 							ptr2++;
 @@ -485,6 +_,8 @@
  				}
  			}
