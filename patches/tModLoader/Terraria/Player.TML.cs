@@ -767,11 +767,10 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 	/// <param name="sItem"></param>
 	public void ItemCheck_UseBuckets(Item sItem)
 	{
-		var allSpongeTypes = new HashSet<int>();
+		bool countsAsSponge = false;
 		for (int i = 0; i < LiquidLoader.LiquidCount; i++) {
-			allSpongeTypes.UnionWith(LiquidID.Sets.CanBeAbsorbedBy[i]);
+			countsAsSponge |= LiquidID.Sets.CanBeAbsorbedBy[i].Contains(sItem.type);
 		}
-		bool countsAsSponge = allSpongeTypes.Contains(sItem.type);
 
 		if (
 			noBuilding || !IsInTileInteractionRange(tileTargetX, tileTargetY, TileReachCheckSettings.Simple, sItem.tileBoost) ||
