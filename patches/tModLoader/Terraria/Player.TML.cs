@@ -754,10 +754,15 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 	/// <summary> True if the player is within crafting range of shimmer or a tile that counts as shimmer. Shorthand for <c>adjLiquid[LiquidID.Shimmer]</c>. </summary>
 	public bool adjShimmer { get => adjLiquid[LiquidID.Shimmer]; set => adjLiquid[LiquidID.Shimmer] = value; }
 
-	public void UpdateAdjLiquid(Tile tile)
+	private void UpdateAdjLiquid(Tile tile)
 	{
-		for (int i = 0; i < LiquidLoader.LiquidCount; i++) {
-			adjLiquid[i] = adjLiquid[i] || (tile.liquid > 200 && tile.LiquidType == i) || (tile.HasTile && TileID.Sets.CountsAsLiquidForCrafting[tile.type][i]);
+		if (tile.liquid > 200)
+			adjLiquid[tile.LiquidType] = true;
+
+		if (tile.HasTile) {
+			bool[] sources = TileID.Sets.CountsAsLiquidForCrafting[tile.type];
+			for (int i = 0; i < sources.Length; i++)
+				adjLiquid[i] |= sources[i];
 		}
 	}
 
