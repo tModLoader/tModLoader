@@ -22,7 +22,7 @@ public abstract class GlobalLiquid : ModType
 	/// </summary>
 	/// <param name="i">The x position in tile coordinates.</param>
 	/// <param name="j">The y position in tile coordinates.</param>
-	/// <param name="type"></param>
+	/// <param name="type">The liquid type</param>
 	/// <param name="r">The red component of light, usually a value between 0 and 1</param>
 	/// <param name="g">The green component of light, usually a value between 0 and 1</param>
 	/// <param name="b">The blue component of light, usually a value between 0 and 1</param>

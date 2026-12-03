@@ -550,7 +550,7 @@ public static partial class Config
 		RenameStaticField("Terraria.ID.AmmoID.Sets", from: "IsRocket", to: "IsSpecialist");
 		RenameInstanceField("Terraria.Projectile", from: "ContinuouslyUpdateDamage", to: "ContinuouslyUpdateDamageStats");
 		RenameStaticField("Terraria.ID.BuffID.Sets", from: "IsAnNPCWhipDebuff", to: "IsATagBuff");
-		RenameStaticField("Terraria.ID.NPCID.Sets", from: "ShimmerImmunity", to: "SpecificDebuffImmunity").FollowBy(AccessShimmerBuffIDElem());
+		RenameStaticField("Terraria.ID.NPCID.Sets", from: "ShimmerImmunity", to: "SpecificDebuffImmunity").FollowBy(AccessElem("Terraria.ID.BuffID", "Shimmer"));
 		RefactorStaticMember("Terraria.ID.NPCID.Sets", "DebuffImmunitySets", Comment("Removed: See the porting notes in https://github.com/tModLoader/tModLoader/pull/3453"));
 		RenameMethod("Terraria.ModLoader.ProjectileLoader", from: "Kill", to: "OnKill");
 		RenameMethod("Terraria.ModLoader.ModProjectile", from: "Kill", to: "OnKill");

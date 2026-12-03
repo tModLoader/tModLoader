@@ -244,7 +244,6 @@ public class OpenShopOnlyAvailableDuringDay(string shopName, string customTextKe
   * 💀: Add `TileID.Sets.HasOutlines[Type] = true;` to each crafting station `ModTile`. 
   * 💀: Also add a `TileName_Highlight.png` texture as well.
   * 💀: Make sure each tile also has a map entry (`AddMapEntry`) assigned. This is what is shown on the crafting window header.
-  * 🤖: `Condition.NearWater/NearHoney/NearLava` is now `Condition.NearLiquid(LiquidID)`.
 
 
 ## New Vanilla Features
@@ -684,10 +683,10 @@ All classes are in the `Terraria` or `Terraria.ID` namespaces unless otherwise i
 * ⚙️: `ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY` removed. `AI()` should use `master.RotatedRelativePoint(master.MountedCenter + ...)` to position held projectiles.
 * 🤖: `ProjectileID.Sets.MinionTargettingFeature` -> `ProjectileID.Sets.MinionTargetingFeature`
 * 🤖: `RecipeGroupID` removed. `RecipeGroup` instances are now stored directly in `RecipeGroups`.
-* 🤖: `TileID.Sets.CountsAsWaterSource` -> `TileID.Sets.CountsAsLiquidSourceForCrafting[LiquidID.Water]`
-* 🤖: `TileID.Sets.CountsAsHoneySource` -> `TileID.Sets.CountsAsLiquidSourceForCrafting[LiquidID.Honey]`
-* 🤖: `TileID.Sets.CountsAsLavaSource` -> `TileID.Sets.CountsAsLiquidSourceForCrafting[LiquidID.Lava]`
-* 🤖: `TileID.Sets.CountsAsShimmerSource` -> `TileID.Sets.CountsAsLiquidSourceForCrafting[LiquidID.Shimmer]`
+* 🤖: `TileID.Sets.CountsAsWaterSource[Type]` -> `TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Water]`
+* 🤖: `TileID.Sets.CountsAsHoneySource[Type]` -> `TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Honey]`
+* 🤖: `TileID.Sets.CountsAsLavaSource[Type]` -> `TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Lava]`
+* 🤖: `TileID.Sets.CountsAsShimmerSource[Type]` -> `TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Shimmer]`
 * ⚙️: `TileID.Sets.IsAMechanism` -> `TileID.Sets.Wiring.IsAMechanism`
   * 💀: The meaning of `IsAMechanism` has changed, it is now used for all wireable tiles and is how the items that place the tiles automatically get the "Wireable" tooltip. Add `TileID.Sets.Wiring.IsAMechanism[Type] = true;` to all tiles that do something when wired and add `TileID.Sets.Wiring.IgnoreWhenValidatingTraps[Type] = true;` to wireable tiles that aren't traps.
 * 🤖: `TileID.Sets.IsATrigger` -> `TileID.Sets.Wiring.IsATrigger`
@@ -736,8 +735,7 @@ All classes are in the `Terraria` or `Terraria.ID` namespaces unless otherwise i
 * 🤖: `Main.HasInteractibleObjectThatIsNotATile` -> `Main.HasInteractableObjectThatIsNotATile`
 * 🤖: `Main.CurrentFrameFlags.HadAnActiveInteractibleProjectile` -> `Main.HadAnActiveInteractableProjectile`
 * ⚙️: `NPC.netSkip` removed. No longer necessary when setting `life <= 0` and was never necessary when setting `active = false`.
-* 🤖: `Player.adjWater` -> `Player.adjWaterSource`
-* 🤖: `Player.oldAdjWater` -> `Player.oldAdjWaterSource`
+* ⚙️: `Player.oldAdjWater`, `Player.oldAdjHoney`, and `Player.oldAdjLava` removed. No longer used.
 * 🤖: `Player.isPettingAnimal` -> `Terraria.GameContent.PlayerPettingInfo.isPetting`. Just change `Player.isPettingAnimal` to `Player.petting.isPetting`.
 * ⚙️: `Player.selectedItem` is now read-only. Use `Player.selectedItemState.Select(slot)` instead. For the local player the change is buffered until the next update, so code that switches to an item, uses it and switches back in the same tick needs reworking.
 * ⚙️: `Player.nonTorch` removed. Temporary selections such as smart cursor and auto-select are now tracked by `Player.selectedItemState`. See `Player.selectedItemState.HasActiveOverride` and `Player.selectedItemState.Hotbar`.
