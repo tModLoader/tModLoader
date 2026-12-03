@@ -46,10 +46,6 @@ public static class LiquidLoader
 
 	internal static void ResizeArrays()
 	{
-		if (!Main.dedServ) {
-			LiquidRenderer.Instance._cache = new LiquidRenderer.LiquidCache[1];
-			LiquidRenderer.Instance._drawCache = new LiquidRenderer.LiquidDrawCache[1];
-		}
 		Array.Resize(ref LiquidAssets, nextLiquid);
 		Array.Resize(ref LiquidBlockAssets, nextLiquid);
 		Array.Resize(ref LiquidSlopeAssets, nextLiquid);
