@@ -19,16 +19,20 @@
  		tilesIgnoreWater(ignoreSolids: true);
  		if (tile.liquid == 0 || (tile.active() && tile.type == 379))
  			return;
-@@ -343,6 +_,9 @@
+@@ -918,6 +_,13 @@
+ 		if (Main.tile[x, y] == null || tile.checkingLiquid() || x >= Main.maxTilesX - 5 || y >= Main.maxTilesY - 5 || x < 5 || y < 5 || tile.liquid == 0 || (tile.nactive() && Main.tileSolid[tile.type] && tile.type != 546 && !Main.tileSolidTop[tile.type]))
  			return;
- 		}
  
-+		if (LiquidLoader.GetLiquid(tile5.LiquidType) is UnloadedLiquid)
-+			return;
++		if (LiquidLoader.GetLiquid(tile.LiquidType) is UnloadedLiquid) {
++			if (Main.netMode == 2)
++				NetSendLiquid(x, y);
 +
- 		byte liquid = tile5.liquid;
- 		float num = 0f;
- 		if (y > Main.UnderworldLayer && tile5.liquidType() == 0 && tile5.liquid > 0) {
++			return;
++		}
++
+ 		if (numLiquid >= curMaxLiquid - 1) {
+ 			LiquidBuffer.AddBuffer(x, y);
+ 			return;
 @@ -975,6 +_,15 @@
  		Tile tile3 = Main.tile[x, y - 1];
  		Tile tile4 = Main.tile[x, y + 1];
