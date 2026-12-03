@@ -841,7 +841,7 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 
 					Main.tile[k, l].liquidType(liquidType);
 					if (Main.tile[k, l].LiquidAmount == 0) {
-						Main.tile[tileTargetX, tileTargetY].liquidType(0);
+						Main.tile[k, l].liquidType(0);
 					}
 
 					WorldGen.SquareTileFrame(k, l, resetFrame: false);

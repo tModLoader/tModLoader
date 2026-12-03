@@ -41,7 +41,7 @@
 +		// Unfortunately, this has a side-effect that if have 3 different liquids nearby (water + honey + unloaded) then the water+honey won't merge in that tile, but instead one over if possible.
 +		// Without a larger rewrite, this side-effect is not easily avoidable, so it will wait for official merge solution.
 +		int unloadedLiquidType = ModContent.GetInstance<UnloadedLiquid>().Type;
-+		bool unloadedLiquidNearby = tile.LiquidType == unloadedLiquidType || tile2.LiquidType == unloadedLiquidType || tile3.LiquidType == unloadedLiquidType || tile4.LiquidType == unloadedLiquidType;
++		bool unloadedLiquidNearby = tile.HasLiquid(unloadedLiquidType) || tile2.HasLiquid(unloadedLiquidType) || tile3.HasLiquid(unloadedLiquidType) || tile4.HasLiquid(unloadedLiquidType);
 +		if (unloadedLiquidNearby || thisLiquidType == unloadedLiquidType)
 +			return;
 +
