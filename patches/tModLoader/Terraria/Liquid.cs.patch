@@ -9,15 +9,12 @@
  using Terraria.ObjectData;
  using Terraria.Testing;
  using Terraria.WorldBuilding;
-@@ -115,6 +_,12 @@
+@@ -115,6 +_,9 @@
  	private static void SettleWaterAt(int originX, int originY)
  	{
  		Tile tile = Main.tile[originX, originY];
-+		bool settleLiquid = LiquidLoader.SettleLiquidMovement(originX, originY, tile.LiquidType);
-+		if (!settleLiquid) {
-+			tilesIgnoreWater(ignoreSolids: false);
++		if (LiquidLoader.GetLiquid(tile.LiquidType) is UnloadedLiquid)
 +			return;
-+		}
 +
  		tilesIgnoreWater(ignoreSolids: true);
  		if (tile.liquid == 0 || (tile.active() && tile.type == 379))
@@ -26,7 +23,7 @@
  			return;
  		}
  
-+		if (!LiquidLoader.PreLiquidMovement(x, y, tile5.LiquidType, this))
++		if (LiquidLoader.GetLiquid(tile5.LiquidType) is UnloadedLiquid)
 +			return;
 +
  		byte liquid = tile5.liquid;
