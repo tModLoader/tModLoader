@@ -230,13 +230,13 @@ public class RenameRewriter : BaseRewriter {
 		rw.RegisterAction<ExpressionSyntax>(usage, newNode => newNode.WithBlockComment(comment));
 	};
 
-	public static AdditionalRenameAction AccessShimmerBuffIDElem() => (rw, node) => {
+	public static AdditionalRenameAction AccessElem(string type, string member) => (rw, node) => {
 		if (node is not { Parent: IdentifierNameSyntax { Parent: ExpressionSyntax { Parent: ElementAccessExpressionSyntax elemAccess} } })
 			return;
 
-		var buffIdShimmer = MemberAccessExpression(rw.UseType("Terraria.ID.BuffID"), "Shimmer");
+		var index = MemberAccessExpression(rw.UseType(type), member);
 		rw.RegisterAction<ExpressionSyntax>(elemAccess,
-			n => ElementAccessExpression(n.WithoutTrivia(), buffIdShimmer).WithTriviaFrom(n));
+			n => ElementAccessExpression(n.WithoutTrivia(), index).WithTriviaFrom(n));
 	};
 
 	public static void ConvertCollectionAddToSetTrue(RenameRewriter rw, SyntaxToken node)
