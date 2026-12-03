@@ -731,7 +731,7 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 	private bool[] _adjLiquid = new bool[LiquidLoader.LiquidCount]; // Added by TML.
 
 	/// <summary>
-	/// An array indexed by liquid type (<see cref="Tile.LiquidType"/>, <see cref="LiquidID"/>) indicating if the player is within crafting range of a liquid or a <see cref="TileID.Sets.CountsAsLiquidSourceForCrafting"/> tile.
+	/// An array indexed by liquid type (<see cref="Tile.LiquidType"/>, <see cref="LiquidID"/>) indicating if the player is within crafting range of a liquid or a <see cref="TileID.Sets.CountsAsLiquidForCrafting"/> tile.
 	/// </summary>
 	public bool[] adjLiquid {
 		get {
@@ -748,7 +748,7 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 	public void UpdateAdjLiquid(Tile tile)
 	{
 		for (int i = 0; i < LiquidLoader.LiquidCount; i++) {
-			adjLiquid[i] = adjLiquid[i] || (tile.liquid > 200 && tile.LiquidType == i) || (tile.HasTile && TileID.Sets.CountsAsLiquidSourceForCrafting[tile.type][i]);
+			adjLiquid[i] = adjLiquid[i] || (tile.liquid > 200 && tile.LiquidType == i) || (tile.HasTile && TileID.Sets.CountsAsLiquidForCrafting[tile.type][i]);
 		}
 	}
 
