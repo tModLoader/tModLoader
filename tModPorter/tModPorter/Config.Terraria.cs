@@ -302,10 +302,10 @@ public static partial class Config
 		RenameStaticField("Terraria.ID.NPCID.Sets", from: "SpawnFromLastEmptySlot", to: "SearchSpawnSlotsInReverse");
 		RenameStaticField("Terraria.ID.ProjectileID", from: "Web", to: "WebSlingerHook");
 		RenameStaticField("Terraria.ID.ProjectileID.Sets", from: "MinionTargettingFeature", to: "MinionTargetingFeature");
-		RenameStaticField("Terraria.ID.TileID.Sets", from: "CountsAsWaterSource", to: "CountsAsWaterForCrafting");
-		RenameStaticField("Terraria.ID.TileID.Sets", from: "CountsAsHoneySource", to: "CountsAsHoneyForCrafting");
-		RenameStaticField("Terraria.ID.TileID.Sets", from: "CountsAsLavaSource", to: "CountsAsLavaForCrafting");
-		RenameStaticField("Terraria.ID.TileID.Sets", from: "CountsAsShimmerSource", to: "CountsAsShimmerForCrafting");
+		RenameStaticField("Terraria.ID.TileID.Sets", from: "CountsAsWaterSource", to: "CountsAsLiquidForCrafting").FollowBy(AccessElem("Terraria.ID.LiquidID", "Water"));
+		RenameStaticField("Terraria.ID.TileID.Sets", from: "CountsAsHoneySource", to: "CountsAsLiquidForCrafting").FollowBy(AccessElem("Terraria.ID.LiquidID", "Honey"));
+		RenameStaticField("Terraria.ID.TileID.Sets", from: "CountsAsLavaSource", to: "CountsAsLiquidForCrafting").FollowBy(AccessElem("Terraria.ID.LiquidID", "Lava"));
+		RenameStaticField("Terraria.ID.TileID.Sets", from: "CountsAsShimmerSource", to: "CountsAsLiquidForCrafting").FollowBy(AccessElem("Terraria.ID.LiquidID", "Shimmer"));
 		RenameStaticField("Terraria.ID.TileID.Sets", from: "IsATrigger", to: "Wiring.IsATrigger");
 		RenameStaticField("Terraria.ID.TileID.Sets", from: "IsAMechanism", to: "Wiring.IsAMechanism");
 		RenameStaticField("Terraria.ID.TileID.Sets", from: "IsSkippedForNPCSpawningGroundTypeCheck", to: "InheritTypeOfTileBelowForNPCSpawning");
@@ -354,8 +354,6 @@ public static partial class Config
 		RenameInstanceFieldMultiple("Terraria.NPC.Spawner", froms: ["spawnTileY"], to: "SpawnTileY");
 		RenameInstanceFieldMultiple("Terraria.NPC.Spawner", froms: ["spiderCave", "SpiderCave"], to: "spawnSpider");
 		RenameInstanceFieldMultiple("Terraria.NPC.Spawner", froms: ["water", "Water"], to: "waterTile");
-		RenameInstanceField("Terraria.Player", from: "adjWater", to: "adjWaterSource");
-		RenameInstanceField("Terraria.Player", from: "oldAdjWater", to: "oldAdjWaterSource");
 		RenameInstanceField("Terraria.Player", from: "isPettingAnimal", to: "petting.isPetting");
 
 		RenameMethod("Terraria.Item", "BannerToItem", "BannerToItem", "Terraria.GameContent.BannerSystem");
@@ -390,6 +388,9 @@ public static partial class Config
 		RefactorInstanceMember("Terraria.NPC.Spawner", "PlayerFloorX", Removed("Player floor coordinates are no longer tracked by NPC.Spawner"));
 		RefactorInstanceMember("Terraria.NPC.Spawner", "PlayerFloorY", Removed("Player floor coordinates are no longer tracked by NPC.Spawner"));
 		RefactorInstanceMember("Terraria.Player", "oldAdjTile", Removed("No longer used."));
+		RefactorInstanceMember("Terraria.Player", "oldAdjWater", Removed("No longer used."));
+		RefactorInstanceMember("Terraria.Player", "oldAdjHoney", Removed("No longer used."));
+		RefactorInstanceMember("Terraria.Player", "oldAdjLava", Removed("No longer used."));
 		RefactorInstanceMember("Terraria.Player", "nonTorch", Removed("Use Player.selectedItemState.Hotbar or Player.selectedItemState.HasActiveOverride instead"));
 		RefactorInstanceMember("Terraria.Player", "selectedItem", RewriteSelectedItemAssignment);
 
