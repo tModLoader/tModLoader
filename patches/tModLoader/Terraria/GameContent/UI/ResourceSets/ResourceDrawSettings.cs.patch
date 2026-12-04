@@ -1,14 +1,22 @@
 --- src/TerrariaNetCore/Terraria/GameContent/UI/ResourceSets/ResourceDrawSettings.cs
 +++ src/tModLoader/Terraria/GameContent/UI/ResourceSets/ResourceDrawSettings.cs
-@@ -1,6 +_,7 @@
+@@ -1,12 +_,14 @@
  using Microsoft.Xna.Framework;
  using Microsoft.Xna.Framework.Graphics;
  using ReLogic.Content;
++using Terraria.DataStructures;
 +using Terraria.ModLoader;
  
  namespace Terraria.GameContent.UI.ResourceSets;
  
-@@ -17,6 +_,12 @@
+ public struct ResourceDrawSettings
+ {
+-	public delegate void TextureGetter(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> texture, out Vector2 drawOffset, out float drawScale, out Rectangle? sourceRect);
++	public delegate void TextureGetter(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> texture, out Vector2 drawOffset, out float drawScale, out Rectangle? sourceRect, out bool filled);
+ 
+ 	public Vector2 TopLeftAnchor;
+ 	public int ElementCount;
+@@ -17,14 +_,20 @@
  	public Vector2 OffsetSpriteAnchor;
  	public Vector2 OffsetSpriteAnchorByTexturePercentile;
  
@@ -18,22 +26,36 @@
 +	public int ResourceIndexOffset;
 +	// ]]
 +
- 	public void Draw(SpriteBatch spriteBatch, ref bool isHovered)
+-	public void Draw(SpriteBatch spriteBatch, ref bool isHovered)
++	public void Draw(SpriteBatch spriteBatch, ref bool isHovered, bool drawingLife)
  	{
  		int elementCount = ElementCount;
-@@ -37,7 +_,19 @@
+ 		Vector2 topLeftAnchor = TopLeftAnchor;
+ 		Point value = Main.MouseScreen.ToPoint();
+ 		for (int i = 0; i < elementCount; i++) {
+ 			int elementIndex = i + ElementIndexOffset;
+-			GetTextureMethod(elementIndex, ElementIndexOffset, ElementIndexOffset + elementCount - 1, out var texture, out var drawOffset, out var drawScale, out var sourceRect);
++			GetTextureMethod(elementIndex, ElementIndexOffset, ElementIndexOffset + elementCount - 1, out var texture, out var drawOffset, out var drawScale, out var sourceRect, out var filled);
+ 			Rectangle rectangle = texture.Frame();
+ 			if (sourceRect.HasValue)
+ 				rectangle = sourceRect.Value;
+@@ -37,7 +_,23 @@
  			if (rectangle2.Contains(value))
  				isHovered = true;
  
-+			ResourceOverlayDrawContext drawContext = new ResourceOverlayDrawContext(StatsSnapshot, DisplaySet, elementIndex + ResourceIndexOffset, texture) {
-+				position = position,
-+				source = rectangle,
-+				origin = origin,
-+				scale = new Vector2(drawScale),
-+				SpriteBatch = spriteBatch
-+			};
++			DrawData data = new DrawData(texture.Value, position, rectangle, Color.White, 0f, origin, new Vector2(drawScale), SpriteEffects.None);
 +
-+			ResourceOverlayLoader.DrawResource(drawContext);
++			ResourceOverlayDrawContext drawContext = new ResourceOverlayDrawContext(
++				StatsSnapshot,
++				DisplaySet,
++				drawingLife,
++				filled,
++				elementIndex + ResourceIndexOffset,
++				ResourceIndexOffset,
++				elementCount,
++				data);
++
++			ResourceDisplaySetLoader.DrawResource(drawContext);
 +
 +			/*
  			spriteBatch.Draw(texture.Value, position, rectangle, Color.White, 0f, origin, drawScale, SpriteEffects.None, 0f);

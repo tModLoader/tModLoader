@@ -11,12 +11,10 @@ namespace Terraria.ModLoader;
 [CloneByReference]
 public abstract class ModResourceOverlay : ModType
 {
-	public int Type { get; internal set; }
-
 	protected sealed override void Register()
 	{
 		ModTypeLookup<ModResourceOverlay>.Register(this);
-		Type = ResourceOverlayLoader.Add(this);
+		ResourceDisplaySetLoader.overlays.Add(this);
 	}
 
 	public sealed override void SetupContent() => SetStaticDefaults();
