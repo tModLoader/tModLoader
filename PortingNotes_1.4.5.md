@@ -51,7 +51,7 @@ Once all patches are fixed, these items need to be fixed or double checked:
 - Main menu music logic now checks Main.titleMusicStyle and titleMusicStyleRandom, document and adjust ModMenu logic if necessary.
 - Recheck the Projectile armor penetration switch table against the new vanilla values and where they should be applied.
 - Vanilla CanHavePrefixes logic changed, might be able to use it rather than tml changes.
-- ItemSlot has new flip parameter, what is it used for? PreDrawInInventory needs flip parameter. (and itemFade parameter? And secondColor?)
+- ItemSlot inventory draw hooks now receive the resolved sprite effects. Should they also receive itemFade or secondColor?
 - "// Sound is played on animation start #ItemTimeOnAllClients" comments around "SoundEngine.PlaySound(item6.UseSound" in MessageBuffer's `ShotAnimationAndSound` code. ShotAnimationAndSound was renamed, we might need to verify that this is still fixed in tmod.
 - ApplyDifficultyAndPlayerScaling needs to be revisited.
 - WorldGen.StopWaterfallAmbienceAudio might be a better place for some existing patches. Need to verify save and quit stopping waterfall sounds properly.

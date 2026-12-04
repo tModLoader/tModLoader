@@ -1,4 +1,5 @@
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
@@ -75,4 +76,12 @@ public class GlobalItemTest : GlobalItem
 	public override void GetHealLife(Item item, Player player, bool quickHeal, bool tooltip, ref int healValue) { }
 
 	public override void GetHealMana(Item item, Player player, bool quickHeal, bool tooltip, ref int healValue) { }
+
+	public override bool PreDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects) {
+		return !item.IsAir;
+	}
+
+	public override void PostDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects) {
+		base.PostDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale, spriteEffects);
+	}
 }
