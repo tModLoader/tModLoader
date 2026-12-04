@@ -1070,19 +1070,19 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	}
 
 	/// <summary>
-	/// <inheritdoc cref="ModItem.PreDrawInInventory(SpriteBatch, Vector2, Rectangle, Color, Color, Vector2, float)"/>
+	/// <inheritdoc cref="ModItem.PreDrawInInventory(SpriteBatch, Vector2, Rectangle, Color, Color, Vector2, float, SpriteEffects)"/>
 	/// </summary>
 	public virtual bool PreDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame,
-		Color drawColor, Color itemColor, Vector2 origin, float scale)
+		Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
 	{
 		return true;
 	}
 
 	/// <summary>
-	/// <inheritdoc cref="ModItem.PostDrawInInventory(SpriteBatch, Vector2, Rectangle, Color, Color, Vector2, float)"/>
+	/// <inheritdoc cref="ModItem.PostDrawInInventory(SpriteBatch, Vector2, Rectangle, Color, Color, Vector2, float, SpriteEffects)"/>
 	/// </summary>
 	public virtual void PostDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame,
-		Color drawColor, Color itemColor, Vector2 origin, float scale)
+		Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
 	{
 	}
 
