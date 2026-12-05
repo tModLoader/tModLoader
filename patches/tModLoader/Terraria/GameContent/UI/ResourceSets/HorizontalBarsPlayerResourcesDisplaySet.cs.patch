@@ -24,7 +24,7 @@
  		}
  
 +		Color color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-+		if (!ResourceOverlayLoader.PreDrawResourceDisplay(preparedSnapshot, this, true, ref color, out bool drawText))
++		if (!ResourceDisplaySetLoader.PreDrawResourceDisplay(preparedSnapshot, this, true, ref color, out bool drawText))
 +			goto SkipLifeDrawing;
 +
  		Vector2 vector = new Vector2(num3, num2);
@@ -37,7 +37,8 @@
 +		resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 +		resourceDrawSettings.DisplaySet = this;
 +		resourceDrawSettings.ResourceIndexOffset = -1;  // Make the range [-1, 20] instead of [0, 21]
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
  		resourceDrawSettings = default(ResourceDrawSettings);
  		resourceDrawSettings.ElementCount = _hpSegmentsCount;
  		resourceDrawSettings.ElementIndexOffset = 0;
@@ -48,16 +49,17 @@
  		resourceDrawSettings.OffsetPerDrawByTexturePercentile = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchor = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = Vector2.Zero;
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		_hpHovered = isHovered;
 +		resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 +		resourceDrawSettings.DisplaySet = this;
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
--		_hpHovered = isHovered;
-+		_hpHovered = isHovered && ResourceOverlayLoader.DisplayHoverText(preparedSnapshot, this, true);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
++		_hpHovered = isHovered && ResourceDisplaySetLoader.DisplayHoverText(preparedSnapshot, this, true);
 +		SkipLifeDrawing:
 +
-+		ResourceOverlayLoader.PostDrawResourceDisplay(preparedSnapshot, this, true, color, drawText);
++		ResourceDisplaySetLoader.PostDrawResourceDisplay(preparedSnapshot, this, true, color, drawText);
 +		color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-+		if (!ResourceOverlayLoader.PreDrawResourceDisplay(preparedSnapshot, this, false, ref color, out drawText))
++		if (!ResourceDisplaySetLoader.PreDrawResourceDisplay(preparedSnapshot, this, false, ref color, out drawText))
 +			goto SkipManaDrawing;
 +
  		isHovered = false;
@@ -70,7 +72,8 @@
 +		resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 +		resourceDrawSettings.DisplaySet = this;
 +		resourceDrawSettings.ResourceIndexOffset = -1;  // Make the range [-1, 20] instead of [0, 21]
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, false);
  		resourceDrawSettings = default(ResourceDrawSettings);
  		resourceDrawSettings.ElementCount = _mpSegmentsCount;
  		resourceDrawSettings.ElementIndexOffset = 0;
@@ -81,18 +84,19 @@
  		resourceDrawSettings.OffsetPerDrawByTexturePercentile = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchor = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = Vector2.Zero;
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		_mpHovered = isHovered;
 +		resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 +		resourceDrawSettings.DisplaySet = this;
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
--		_mpHovered = isHovered;
-+		_mpHovered = isHovered && ResourceOverlayLoader.DisplayHoverText(preparedSnapshot, this, false);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, false);
++		_mpHovered = isHovered && ResourceDisplaySetLoader.DisplayHoverText(preparedSnapshot, this, false);
 +		SkipManaDrawing:
 +
-+		ResourceOverlayLoader.PostDrawResourceDisplay(preparedSnapshot, this, false, color, drawText);
++		ResourceDisplaySetLoader.PostDrawResourceDisplay(preparedSnapshot, this, false, color, drawText);
  	}
  
  	private static void DrawManaText(SpriteBatch spriteBatch)
-@@ -144,15 +_,26 @@
+@@ -144,65 +_,110 @@
  		spriteBatch.DrawString(FontAssets.MouseText.Value, localPlayer.statLife + "/" + localPlayer.statLifeMax2, vector + new Vector2(vector2.X * 0.5f, 0f), color, 0f, new Vector2(FontAssets.MouseText.Value.MeasureString(localPlayer.statLife + "/" + localPlayer.statLifeMax2).X, 0f), 1f, SpriteEffects.None, 0f);
  	}
  
@@ -118,11 +122,24 @@
 +		preparedSnapshot = playerStatsSnapshot;
  	}
  
- 	private void LifePanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
-@@ -167,6 +_,11 @@
+-	private void LifePanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	private void LifePanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
+ 	{
++		filled = false;
++
+ 		sourceRect = null;
+ 		offset = Vector2.Zero;
+-		sprite = _panelLeft;
++		sprite = _panelLeft; // "Panel_Left"
+ 		drawScale = 1f;
+ 		if (elementIndex == lastElementIndex) {
+-			sprite = _panelRightHP;
++			sprite = _panelRightHP; // "HP_Panel_Right"
+ 			offset = new Vector2(-16f, -10f);
  		}
  		else if (elementIndex != firstElementIndex) {
- 			sprite = _panelMiddleHP;
+-			sprite = _panelMiddleHP;
++			sprite = _panelMiddleHP; // "HP_Panel_Middle"
 +
 +			// Make the panels draw from right to left (#HealthManaAPI)
 +			int opposite = lastElementIndex - (elementIndex - firstElementIndex);
@@ -131,10 +148,25 @@
  		}
  	}
  
-@@ -182,27 +_,49 @@
+-	private void ManaPanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	private void ManaPanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
+ 	{
++		filled = false;
++
+ 		sourceRect = null;
+ 		offset = Vector2.Zero;
+-		sprite = _panelLeft;
++		sprite = _panelLeft; // "Panel_Left"
+ 		drawScale = 1f;
+ 		if (elementIndex == lastElementIndex) {
+-			sprite = _panelRightMP;
++			sprite = _panelRightMP; // "MP_Panel_Right"
+ 			offset = new Vector2(-16f, -6f);
  		}
  		else if (elementIndex != firstElementIndex) {
- 			sprite = _panelMiddleMP;
+-			sprite = _panelMiddleMP;
++			sprite = _panelMiddleMP; // "MP_Panel_Middle"
++
 +			// Make the panels draw from right to left (#HealthManaAPI)
 +			int opposite = lastElementIndex - (elementIndex - firstElementIndex);
 +			int drawIndexOffset = opposite - elementIndex;
@@ -142,18 +174,22 @@
  		}
  	}
  
- 	private void LifeFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
+-	private void LifeFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	private void LifeFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
  	{
- 		sprite = _hpFill;
+-		sprite = _hpFill;
++		sprite = _hpFill; // "HP_Fill"
 +
 +		// Make the filling draw from right to left (#HealthManaAPI)
 +		/*
  		if (elementIndex >= _hpSegmentsCount - _hpFruitCount)
 +		*/
 +		if (elementIndex < _hpFruitCount)
- 			sprite = _hpFillHoney;
+-			sprite = _hpFillHoney;
++			sprite = _hpFillHoney; // "MP_Fill_Honey"
  
- 		FillBarByValues(elementIndex, sprite, _hpSegmentsCount, _hpPercent, out offset, out drawScale, out sourceRect);
+-		FillBarByValues(elementIndex, sprite, _hpSegmentsCount, _hpPercent, out offset, out drawScale, out sourceRect);
++		FillBarByValues(elementIndex, sprite, _hpSegmentsCount, _hpPercent, out offset, out drawScale, out sourceRect, out filled);
 +
 +		// Make the bar fillings draw from right to left (#HealthManaAPI)
 +		int opposite = lastElementIndex - (elementIndex - firstElementIndex);
@@ -162,8 +198,10 @@
  	}
  
 -	private static void FillBarByValues(int elementIndex, Asset<Texture2D> sprite, int segmentsCount, float fillPercent, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
-+	public static void FillBarByValues(int elementIndex, Asset<Texture2D> sprite, int segmentsCount, float fillPercent, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	public static void FillBarByValues(int elementIndex, Asset<Texture2D> sprite, int segmentsCount, float fillPercent, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
  	{
++		filled = true;
++
  		sourceRect = null;
  		offset = Vector2.Zero;
  		float num = 1f;
@@ -182,10 +220,17 @@
  		drawScale = 1f;
  		Rectangle value = sprite.Frame();
  		int num3 = (int)((float)value.Width * (1f - num));
-@@ -216,6 +_,11 @@
+@@ -212,10 +_,15 @@
+ 		sourceRect = value;
+ 	}
+ 
+-	private void ManaFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	private void ManaFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
  	{
- 		sprite = _mpFill;
- 		FillBarByValues(elementIndex, sprite, _mpSegmentsCount, _mpPercent, out offset, out drawScale, out sourceRect);
+-		sprite = _mpFill;
+-		FillBarByValues(elementIndex, sprite, _mpSegmentsCount, _mpPercent, out offset, out drawScale, out sourceRect);
++		sprite = _mpFill; // "MP_Fill"
++		FillBarByValues(elementIndex, sprite, _mpSegmentsCount, _mpPercent, out offset, out drawScale, out sourceRect, out filled);
 +
 +		// Make the bar fillings draw from right to left (#HealthManaAPI)
 +		int opposite = lastElementIndex - (elementIndex - firstElementIndex);

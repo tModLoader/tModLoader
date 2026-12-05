@@ -26,7 +26,7 @@
  	private void DrawLifeBar(SpriteBatch spriteBatch)
  	{
 +		Color color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-+		if (!ResourceOverlayLoader.PreDrawResourceDisplay(preparedSnapshot, this, true, ref color, out bool drawText))
++		if (!ResourceDisplaySetLoader.PreDrawResourceDisplay(preparedSnapshot, this, true, ref color, out bool drawText))
 +			goto SkipDrawing;
 +
  		Vector2 vector = new Vector2(Main.screenWidth - 300 + 4, 15f);
@@ -43,42 +43,50 @@
  		resourceDrawSettings.ElementCount = _heartCountRow1;
  		resourceDrawSettings.ElementIndexOffset = 0;
  		resourceDrawSettings.TopLeftAnchor = vector;
-@@ -91,7 +_,7 @@
+@@ -90,8 +_,8 @@
+ 		resourceDrawSettings.OffsetPerDrawByTexturePercentile = Vector2.UnitX;
  		resourceDrawSettings.OffsetSpriteAnchor = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = Vector2.Zero;
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
 -		resourceDrawSettings = default(ResourceDrawSettings);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
 +		resourceDrawSettings = defaultResourceDrawSettings;
  		resourceDrawSettings.ElementCount = _heartCountRow2;
  		resourceDrawSettings.ElementIndexOffset = 10;
  		resourceDrawSettings.TopLeftAnchor = vector + new Vector2(0f, 28f);
-@@ -101,7 +_,7 @@
+@@ -100,8 +_,8 @@
+ 		resourceDrawSettings.OffsetPerDrawByTexturePercentile = Vector2.UnitX;
  		resourceDrawSettings.OffsetSpriteAnchor = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = Vector2.Zero;
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
 -		resourceDrawSettings = default(ResourceDrawSettings);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
 +		resourceDrawSettings = defaultResourceDrawSettings;
  		resourceDrawSettings.ElementCount = _heartCountRow1;
  		resourceDrawSettings.ElementIndexOffset = 0;
  		resourceDrawSettings.TopLeftAnchor = vector + new Vector2(15f, 15f);
-@@ -111,7 +_,7 @@
+@@ -110,8 +_,8 @@
+ 		resourceDrawSettings.OffsetPerDrawByTexturePercentile = Vector2.UnitX;
  		resourceDrawSettings.OffsetSpriteAnchor = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = new Vector2(0.5f, 0.5f);
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
 -		resourceDrawSettings = default(ResourceDrawSettings);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
 +		resourceDrawSettings = defaultResourceDrawSettings;
  		resourceDrawSettings.ElementCount = _heartCountRow2;
  		resourceDrawSettings.ElementIndexOffset = 10;
  		resourceDrawSettings.TopLeftAnchor = vector + new Vector2(15f, 15f) + new Vector2(0f, 28f);
-@@ -121,7 +_,10 @@
+@@ -120,8 +_,11 @@
+ 		resourceDrawSettings.OffsetPerDrawByTexturePercentile = Vector2.UnitX;
  		resourceDrawSettings.OffsetSpriteAnchor = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = new Vector2(0.5f, 0.5f);
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
 -		_hoverLife = isHovered;
-+		_hoverLife = isHovered && ResourceOverlayLoader.DisplayHoverText(preparedSnapshot, this, true);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
++		_hoverLife = isHovered && ResourceDisplaySetLoader.DisplayHoverText(preparedSnapshot, this, true);
 +
 +		SkipDrawing:
-+		ResourceOverlayLoader.PostDrawResourceDisplay(preparedSnapshot, this, true, color, drawText);
++		ResourceDisplaySetLoader.PostDrawResourceDisplay(preparedSnapshot, this, true, color, drawText);
  	}
  
  	private static void DrawLifeBarText(SpriteBatch spriteBatch, Vector2 topLeftAnchor)
@@ -87,7 +95,7 @@
  	private void DrawManaBar(SpriteBatch spriteBatch)
  	{
 +		Color color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-+		if (!ResourceOverlayLoader.PreDrawResourceDisplay(preparedSnapshot, this, false, ref color, out bool drawText))
++		if (!ResourceDisplaySetLoader.PreDrawResourceDisplay(preparedSnapshot, this, false, ref color, out bool drawText))
 +			goto SkipDrawing;
 +
  		Vector2 vector = new Vector2(Main.screenWidth - 40, 22f);
@@ -98,27 +106,123 @@
  		resourceDrawSettings.ElementCount = _starCount;
  		resourceDrawSettings.ElementIndexOffset = 0;
  		resourceDrawSettings.TopLeftAnchor = vector;
-@@ -150,7 +_,7 @@
+@@ -149,8 +_,8 @@
+ 		resourceDrawSettings.OffsetPerDrawByTexturePercentile = Vector2.UnitY;
  		resourceDrawSettings.OffsetSpriteAnchor = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = Vector2.Zero;
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
 -		resourceDrawSettings = default(ResourceDrawSettings);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, false);
 +		resourceDrawSettings = defaultResourceDrawSettings;
  		resourceDrawSettings.ElementCount = _starCount;
  		resourceDrawSettings.ElementIndexOffset = 0;
  		resourceDrawSettings.TopLeftAnchor = vector + new Vector2(15f, 16f);
-@@ -160,7 +_,10 @@
+@@ -159,8 +_,11 @@
+ 		resourceDrawSettings.OffsetPerDrawByTexturePercentile = Vector2.UnitY;
  		resourceDrawSettings.OffsetSpriteAnchor = Vector2.Zero;
  		resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = new Vector2(0.5f, 0.5f);
- 		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+-		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
 -		_hoverMana = isHovered;
-+		_hoverMana = isHovered && ResourceOverlayLoader.DisplayHoverText(preparedSnapshot, this, false);
++		resourceDrawSettings.Draw(spriteBatch, ref isHovered, false);
++		_hoverMana = isHovered && ResourceDisplaySetLoader.DisplayHoverText(preparedSnapshot, this, false);
 +
 +		SkipDrawing:
-+		ResourceOverlayLoader.PostDrawResourceDisplay(preparedSnapshot, this, false, color, drawText);
++		ResourceDisplaySetLoader.PostDrawResourceDisplay(preparedSnapshot, this, false, color, drawText);
  	}
  
  	private static void DrawManaText(SpriteBatch spriteBatch)
+@@ -174,66 +_,74 @@
+ 		spriteBatch.DrawString(FontAssets.MouseText.Value, Lang.inter[2].Value, new Vector2(Main.screenWidth - num, 6f), color, 0f, default(Vector2), 1f, SpriteEffects.None, 0f);
+ 	}
+ 
+-	private void HeartPanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	private void HeartPanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
+ 	{
++		filled = false;
++
+ 		sourceRect = null;
+ 		offset = Vector2.Zero;
+-		sprite = _heartLeft;
++		sprite = _heartLeft; // "Heart_Left"
+ 		drawScale = 1f;
+ 		if (elementIndex == lastElementIndex && elementIndex == firstElementIndex) {
+-			sprite = _heartSingleFancy;
++			sprite = _heartSingleFancy; // "Heart_Single_Fancy"
+ 			offset = new Vector2(-4f, -4f);
+ 		}
+ 		else if (elementIndex == lastElementIndex && lastElementIndex == _lastHeartPanelIndex) {
+-			sprite = _heartRightFancy;
++			sprite = _heartRightFancy; // "Heart_Right_Fancy"
+ 			offset = new Vector2(-8f, -4f);
+ 		}
+ 		else if (elementIndex == lastElementIndex) {
+-			sprite = _heartRight;
++			sprite = _heartRight; // "Heart_Right"
+ 		}
+ 		else if (elementIndex != firstElementIndex) {
+-			sprite = _heartMiddle;
++			sprite = _heartMiddle; // "Heart_Middle"
+ 		}
+ 	}
+ 
+-	private void HeartFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	private void HeartFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
+ 	{
++		filled = true;
++
+ 		sourceRect = null;
+ 		offset = Vector2.Zero;
+-		sprite = _heartLeft;
++		sprite = _heartLeft; // "Heart_Left"
+ 		if (elementIndex < _playerLifeFruitCount)
+-			sprite = _heartFillHoney;
++			sprite = _heartFillHoney; // "Heart_Fill_B"
+ 		else
+-			sprite = _heartFill;
++			sprite = _heartFill; // "Heart_Fill"
+ 
+ 		float num = (drawScale = Utils.GetLerpValue(_lifePerHeart * (float)elementIndex, _lifePerHeart * (float)(elementIndex + 1), _currentPlayerLife, clamped: true));
+ 		if (elementIndex == _lastHeartFillingIndex && num > 0f)
+ 			drawScale += Main.cursorScale - 1f;
+ 	}
+ 
+-	private void StarPanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	private void StarPanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
+ 	{
++		filled = false;
++
+ 		sourceRect = null;
+ 		offset = Vector2.Zero;
+-		sprite = _starTop;
++		sprite = _starTop; // "Star_A"
+ 		drawScale = 1f;
+ 		if (elementIndex == lastElementIndex && elementIndex == firstElementIndex) {
+-			sprite = _starSingle;
++			sprite = _starSingle; // "Star_Single"
+ 		}
+ 		else if (elementIndex == lastElementIndex) {
+-			sprite = _starBottom;
++			sprite = _starBottom; // "Star_C"
+ 			offset = new Vector2(0f, 0f);
+ 		}
+ 		else if (elementIndex != firstElementIndex) {
+-			sprite = _starMiddle;
++			sprite = _starMiddle; // "Star_B"
+ 		}
+ 	}
+ 
+-	private void StarFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
++	private void StarFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
+ 	{
++		filled = true;
++
+ 		sourceRect = null;
+ 		offset = Vector2.Zero;
+-		sprite = _starFill;
++		sprite = _starFill; // "Star_Fill"
+ 		float num = (drawScale = Utils.GetLerpValue(_manaPerStar * (float)elementIndex, _manaPerStar * (float)(elementIndex + 1), _currentPlayerMana, clamped: true));
+ 		if (elementIndex == _lastStarFillingIndex && num > 0f)
+ 			drawScale += Main.cursorScale - 1f;
 @@ -246,14 +_,30 @@
  		_lifePerHeart = playerStatsSnapshot.LifePerSegment;
  		_currentPlayerLife = playerStatsSnapshot.Life;
