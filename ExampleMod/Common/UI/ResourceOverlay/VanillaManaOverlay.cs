@@ -28,7 +28,7 @@ namespace ExampleMod.Common.UI.ResourceOverlay
 			bool bars = context.DisplaySet is HorizontalBarsPlayerResourcesDisplaySet or ExampleReversedBarsDisplay;
 
 			// Life resources are drawn over in groups of two
-			if (context.ResourceIndex - context.ResourceStart >= 2 * exampleMana)
+			if (context.ResourceIndex - context.ResourceStart > 2 * exampleMana)
 				return;
 
 			if (context.Filled && classic) {

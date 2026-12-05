@@ -50,7 +50,7 @@
 +				Data = data,
 +				DisplaySet = DisplaySet,
 +				FullName = texture.Name,
-+				Filled = true,
++				Filled = filled,
 +				Type = drawingLife ? ResourceType.Health : ResourceType.Mana,
 +				ResourceStart = ResourceIndexOffset,
 +				ResourceCount = elementCount,
