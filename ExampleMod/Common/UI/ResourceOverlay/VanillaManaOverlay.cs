@@ -34,10 +34,12 @@ namespace ExampleMod.Common.UI.ResourceOverlay
 			if (context.Filled && classic) {
 				// Draw over the Classic & Fancy stars
 				context.Data.texture = starTexture.Value;
+				context.Draw();
 			}
 			else if (context.Filled && bars) {
 				// Draw over the Bars mana bars
 				context.Data.texture = barsFillingTexture.Value;
+				context.Draw();
 			}
 			else if (!context.Filled && classic) {
 				// Draw over the Fancy star panels
