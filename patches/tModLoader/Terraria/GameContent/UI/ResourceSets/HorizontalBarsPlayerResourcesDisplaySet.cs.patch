@@ -96,7 +96,7 @@
  	}
  
  	private static void DrawManaText(SpriteBatch spriteBatch)
-@@ -144,19 +_,32 @@
+@@ -144,65 +_,110 @@
  		spriteBatch.DrawString(FontAssets.MouseText.Value, localPlayer.statLife + "/" + localPlayer.statLifeMax2, vector + new Vector2(vector2.X * 0.5f, 0f), color, 0f, new Vector2(FontAssets.MouseText.Value.MeasureString(localPlayer.statLife + "/" + localPlayer.statLifeMax2).X, 0f), 1f, SpriteEffects.None, 0f);
  	}
  
@@ -129,11 +129,17 @@
 +
  		sourceRect = null;
  		offset = Vector2.Zero;
- 		sprite = _panelLeft;
-@@ -167,11 +_,18 @@
+-		sprite = _panelLeft;
++		sprite = _panelLeft; // "Panel_Left"
+ 		drawScale = 1f;
+ 		if (elementIndex == lastElementIndex) {
+-			sprite = _panelRightHP;
++			sprite = _panelRightHP; // "HP_Panel_Right"
+ 			offset = new Vector2(-16f, -10f);
  		}
  		else if (elementIndex != firstElementIndex) {
- 			sprite = _panelMiddleHP;
+-			sprite = _panelMiddleHP;
++			sprite = _panelMiddleHP; // "HP_Panel_Middle"
 +
 +			// Make the panels draw from right to left (#HealthManaAPI)
 +			int opposite = lastElementIndex - (elementIndex - firstElementIndex);
@@ -149,11 +155,18 @@
 +
  		sourceRect = null;
  		offset = Vector2.Zero;
- 		sprite = _panelLeft;
-@@ -182,27 +_,51 @@
+-		sprite = _panelLeft;
++		sprite = _panelLeft; // "Panel_Left"
+ 		drawScale = 1f;
+ 		if (elementIndex == lastElementIndex) {
+-			sprite = _panelRightMP;
++			sprite = _panelRightMP; // "MP_Panel_Right"
+ 			offset = new Vector2(-16f, -6f);
  		}
  		else if (elementIndex != firstElementIndex) {
- 			sprite = _panelMiddleMP;
+-			sprite = _panelMiddleMP;
++			sprite = _panelMiddleMP; // "MP_Panel_Middle"
++
 +			// Make the panels draw from right to left (#HealthManaAPI)
 +			int opposite = lastElementIndex - (elementIndex - firstElementIndex);
 +			int drawIndexOffset = opposite - elementIndex;
@@ -164,14 +177,16 @@
 -	private void LifeFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
 +	private void LifeFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
  	{
- 		sprite = _hpFill;
+-		sprite = _hpFill;
++		sprite = _hpFill; // "HP_Fill"
 +
 +		// Make the filling draw from right to left (#HealthManaAPI)
 +		/*
  		if (elementIndex >= _hpSegmentsCount - _hpFruitCount)
 +		*/
 +		if (elementIndex < _hpFruitCount)
- 			sprite = _hpFillHoney;
+-			sprite = _hpFillHoney;
++			sprite = _hpFillHoney; // "MP_Fill_Honey"
  
 -		FillBarByValues(elementIndex, sprite, _hpSegmentsCount, _hpPercent, out offset, out drawScale, out sourceRect);
 +		FillBarByValues(elementIndex, sprite, _hpSegmentsCount, _hpPercent, out offset, out drawScale, out sourceRect, out filled);
@@ -212,8 +227,9 @@
 -	private void ManaFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect)
 +	private void ManaFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled)
  	{
- 		sprite = _mpFill;
+-		sprite = _mpFill;
 -		FillBarByValues(elementIndex, sprite, _mpSegmentsCount, _mpPercent, out offset, out drawScale, out sourceRect);
++		sprite = _mpFill; // "MP_Fill"
 +		FillBarByValues(elementIndex, sprite, _mpSegmentsCount, _mpPercent, out offset, out drawScale, out sourceRect, out filled);
 +
 +		// Make the bar fillings draw from right to left (#HealthManaAPI)

@@ -131,7 +131,7 @@
  	}
  
  	private static void DrawManaText(SpriteBatch spriteBatch)
-@@ -174,8 +_,10 @@
+@@ -174,66 +_,74 @@
  		spriteBatch.DrawString(FontAssets.MouseText.Value, Lang.inter[2].Value, new Vector2(Main.screenWidth - num, 6f), color, 0f, default(Vector2), 1f, SpriteEffects.None, 0f);
  	}
  
@@ -142,8 +142,26 @@
 +
  		sourceRect = null;
  		offset = Vector2.Zero;
- 		sprite = _heartLeft;
-@@ -196,8 +_,10 @@
+-		sprite = _heartLeft;
++		sprite = _heartLeft; // "Heart_Left"
+ 		drawScale = 1f;
+ 		if (elementIndex == lastElementIndex && elementIndex == firstElementIndex) {
+-			sprite = _heartSingleFancy;
++			sprite = _heartSingleFancy; // "Heart_Single_Fancy"
+ 			offset = new Vector2(-4f, -4f);
+ 		}
+ 		else if (elementIndex == lastElementIndex && lastElementIndex == _lastHeartPanelIndex) {
+-			sprite = _heartRightFancy;
++			sprite = _heartRightFancy; // "Heart_Right_Fancy"
+ 			offset = new Vector2(-8f, -4f);
+ 		}
+ 		else if (elementIndex == lastElementIndex) {
+-			sprite = _heartRight;
++			sprite = _heartRight; // "Heart_Right"
+ 		}
+ 		else if (elementIndex != firstElementIndex) {
+-			sprite = _heartMiddle;
++			sprite = _heartMiddle; // "Heart_Middle"
  		}
  	}
  
@@ -154,8 +172,17 @@
 +
  		sourceRect = null;
  		offset = Vector2.Zero;
- 		sprite = _heartLeft;
-@@ -211,8 +_,10 @@
+-		sprite = _heartLeft;
++		sprite = _heartLeft; // "Heart_Left"
+ 		if (elementIndex < _playerLifeFruitCount)
+-			sprite = _heartFillHoney;
++			sprite = _heartFillHoney; // "Heart_Fill_B"
+ 		else
+-			sprite = _heartFill;
++			sprite = _heartFill; // "Heart_Fill"
+ 
+ 		float num = (drawScale = Utils.GetLerpValue(_lifePerHeart * (float)elementIndex, _lifePerHeart * (float)(elementIndex + 1), _currentPlayerLife, clamped: true));
+ 		if (elementIndex == _lastHeartFillingIndex && num > 0f)
  			drawScale += Main.cursorScale - 1f;
  	}
  
@@ -166,8 +193,21 @@
 +
  		sourceRect = null;
  		offset = Vector2.Zero;
- 		sprite = _starTop;
-@@ -229,8 +_,10 @@
+-		sprite = _starTop;
++		sprite = _starTop; // "Star_A"
+ 		drawScale = 1f;
+ 		if (elementIndex == lastElementIndex && elementIndex == firstElementIndex) {
+-			sprite = _starSingle;
++			sprite = _starSingle; // "Star_Single"
+ 		}
+ 		else if (elementIndex == lastElementIndex) {
+-			sprite = _starBottom;
++			sprite = _starBottom; // "Star_C"
+ 			offset = new Vector2(0f, 0f);
+ 		}
+ 		else if (elementIndex != firstElementIndex) {
+-			sprite = _starMiddle;
++			sprite = _starMiddle; // "Star_B"
  		}
  	}
  
@@ -178,7 +218,11 @@
 +
  		sourceRect = null;
  		offset = Vector2.Zero;
- 		sprite = _starFill;
+-		sprite = _starFill;
++		sprite = _starFill; // "Star_Fill"
+ 		float num = (drawScale = Utils.GetLerpValue(_manaPerStar * (float)elementIndex, _manaPerStar * (float)(elementIndex + 1), _currentPlayerMana, clamped: true));
+ 		if (elementIndex == _lastStarFillingIndex && num > 0f)
+ 			drawScale += Main.cursorScale - 1f;
 @@ -246,14 +_,30 @@
  		_lifePerHeart = playerStatsSnapshot.LifePerSegment;
  		_currentPlayerLife = playerStatsSnapshot.Life;

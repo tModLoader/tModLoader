@@ -39,21 +39,23 @@
  			Rectangle rectangle = texture.Frame();
  			if (sourceRect.HasValue)
  				rectangle = sourceRect.Value;
-@@ -37,7 +_,23 @@
+@@ -37,7 +_,25 @@
  			if (rectangle2.Contains(value))
  				isHovered = true;
  
 +			DrawData data = new DrawData(texture.Value, position, rectangle, Color.White, 0f, origin, new Vector2(drawScale), SpriteEffects.None);
 +
-+			ResourceOverlayDrawContext drawContext = new ResourceOverlayDrawContext(
-+				StatsSnapshot,
-+				DisplaySet,
-+				drawingLife,
-+				filled,
-+				elementIndex + ResourceIndexOffset,
-+				ResourceIndexOffset,
-+				elementCount,
-+				data);
++			ResourceOverlayDrawContext drawContext = new ResourceOverlayDrawContext {
++				Snapshot = StatsSnapshot,
++				Data = data,
++				DisplaySet = DisplaySet,
++				FullName = texture.Name,
++				Filled = true,
++				Type = drawingLife ? ResourceType.Health : ResourceType.Mana,
++				ResourceStart = ResourceIndexOffset,
++				ResourceCount = elementCount,
++				ResourceIndex = elementIndex + ResourceIndexOffset,
++			};
 +
 +			ResourceDisplaySetLoader.DrawResource(drawContext);
 +

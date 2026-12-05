@@ -1,6 +1,8 @@
 --- src/TerrariaNetCore/Terraria/GameContent/UI/ResourceSets/ClassicPlayerResourcesDisplaySet.cs
 +++ src/tModLoader/Terraria/GameContent/UI/ResourceSets/ClassicPlayerResourcesDisplaySet.cs
-@@ -2,13 +_,21 @@
+@@ -1,14 +_,23 @@
++using System.IO;
+ using Microsoft.Xna.Framework;
  using Microsoft.Xna.Framework.Graphics;
  using ReLogic.Graphics;
  using Terraria.DataStructures;
@@ -69,11 +71,11 @@
  		for (int i = 1; i < (int)((float)localPlayer.statLifeMax2 / UIDisplay_LifePerHeart) + 1; i++) {
  			int num5 = 255;
  			float num6 = 1f;
-@@ -95,6 +_,26 @@
+@@ -95,6 +_,28 @@
  
  			int a = (int)((double)num5 * 0.9);
  			if (!localPlayer.ghost) {
-+				var heartTexture = num2 > 0 ? TextureAssets.Heart2 : TextureAssets.Heart;
++				var heartTexture = num2 > 0 ? TextureAssets.Heart2 : TextureAssets.Heart; // "Heart2" : "Heart"
 +				if (num2 > 0)
 +					num2--;
 +
@@ -81,15 +83,17 @@
 +
 +				DrawData data = new DrawData(heartTexture.Value, position, null, new Color(num5, num5, num5, a), 0f, heartTexture.Size() / 2f, new Vector2(num6), SpriteEffects.None);
 +
-+				ResourceOverlayDrawContext drawContext = new ResourceOverlayDrawContext(
-+					snapshot,
-+					this,
-+					true,
-+					true,
-+					i,
-+					1,
-+					(int)(localPlayer.statManaMax2 / UIDisplay_ManaPerStar),
-+					data);
++				ResourceOverlayDrawContext drawContext = new ResourceOverlayDrawContext {
++					Snapshot = snapshot,
++					Data = data,
++					DisplaySet = this,
++					FullName = heartTexture.Name,
++					Filled = true,
++					Type = ResourceType.Health,
++					ResourceStart = 1,
++					ResourceCount = (int)(localPlayer.statLifeMax2 / UIDisplay_LifePerHeart),
++					ResourceIndex = i,
++				};
 +
 +				ResourceDisplaySetLoader.DrawResource(drawContext);
 +				/*
@@ -144,7 +148,7 @@
  		for (int i = 1; i < localPlayer.statManaMax2 / UIDisplay_ManaPerStar + 1; i++) {
  			int num2 = 255;
  			bool flag = false;
-@@ -148,28 +_,68 @@
+@@ -148,28 +_,70 @@
  			if (flag)
  				num3 += Main.cursorScale - 1f;
  
@@ -154,15 +158,17 @@
 +
 +			DrawData data = new DrawData(TextureAssets.Mana.Value, position, null, new Color(num2, num2, num2, a), 0f, TextureAssets.Mana.Size() / 2f, new Vector2(num3), SpriteEffects.None);
 +
-+			ResourceOverlayDrawContext drawContext = new ResourceOverlayDrawContext(
-+				snapshot,
-+				this,
-+				false,
-+				true,
-+				i,
-+				1,
-+				(int)(localPlayer.statManaMax2 / UIDisplay_ManaPerStar),
-+				data);
++			ResourceOverlayDrawContext drawContext = new ResourceOverlayDrawContext {
++				Snapshot = snapshot,
++				Data = data,
++				DisplaySet = this,
++				FullName = TextureAssets.Mana.Name, // "Mana"
++				Filled = true,
++				Type = ResourceType.Mana,
++				ResourceStart = 1,
++				ResourceCount = (int)(localPlayer.statManaMax2 / UIDisplay_ManaPerStar),
++				ResourceIndex = i,
++			};
 +
 +			ResourceDisplaySetLoader.DrawResource(drawContext);
 +			/*
