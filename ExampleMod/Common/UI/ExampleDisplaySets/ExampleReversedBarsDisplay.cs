@@ -72,7 +72,7 @@ namespace ExampleMod.Common.UI.ExampleDisplaySets
 			resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 			resourceDrawSettings.DisplaySet = this;
 			resourceDrawSettings.ResourceIndexOffset = -1;  // Make the range [-1, 20] instead of [0, 21]
-			resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+			resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
 
 			// Draw the life bar filling
 			resourceDrawSettings = default;
@@ -86,7 +86,7 @@ namespace ExampleMod.Common.UI.ExampleDisplaySets
 			resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = Vector2.Zero;
 			resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 			resourceDrawSettings.DisplaySet = this;
-			resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+			resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
 
 			_hpHovered = isHovered;
 		}
@@ -114,7 +114,7 @@ namespace ExampleMod.Common.UI.ExampleDisplaySets
 			resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 			resourceDrawSettings.DisplaySet = this;
 			resourceDrawSettings.ResourceIndexOffset = -1;  // Make the range [-1, 20] instead of [0, 21]
-			resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+			resourceDrawSettings.Draw(spriteBatch, ref isHovered, false);
 
 			// Draw the mana bar filling
 			resourceDrawSettings = default;
@@ -128,7 +128,7 @@ namespace ExampleMod.Common.UI.ExampleDisplaySets
 			resourceDrawSettings.OffsetSpriteAnchorByTexturePercentile = Vector2.Zero;
 			resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 			resourceDrawSettings.DisplaySet = this;
-			resourceDrawSettings.Draw(spriteBatch, ref isHovered);
+			resourceDrawSettings.Draw(spriteBatch, ref isHovered, false);
 
 			_mpHovered = isHovered;
 		}
@@ -149,7 +149,8 @@ namespace ExampleMod.Common.UI.ExampleDisplaySets
 		}
 
 		// The methods below were copied from HorizontalBarsPlayerResourcesDisplaySet and modified to account for the changed right panels
-		private void LifePanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect) {
+		private void LifePanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled) {
+			filled = false;
 			sourceRect = null;
 			offset = Vector2.Zero;
 			sprite = _panelLeft;
@@ -169,7 +170,8 @@ namespace ExampleMod.Common.UI.ExampleDisplaySets
 			}
 		}
 
-		private void ManaPanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect) {
+		private void ManaPanelDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filled) {
+			filled = false;
 			sourceRect = null;
 			offset = Vector2.Zero;
 			sprite = _panelLeft;
@@ -189,21 +191,21 @@ namespace ExampleMod.Common.UI.ExampleDisplaySets
 			}
 		}
 
-		private void LifeFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect) {
+		private void LifeFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filling) {
 			sprite = _hpFill;
 			if (elementIndex < _hpFruitCount)
 				sprite = _hpFillHoney;
 
-			HorizontalBarsPlayerResourcesDisplaySet.FillBarByValues(elementIndex, sprite, _hpSegmentsCount, _hpPercent, out offset, out drawScale, out sourceRect);
+			HorizontalBarsPlayerResourcesDisplaySet.FillBarByValues(elementIndex, sprite, _hpSegmentsCount, _hpPercent, out offset, out drawScale, out sourceRect, out filling);
 			// Make the bar fillings draw from right to left
 			int opposite = lastElementIndex - (elementIndex - firstElementIndex);
 			int drawIndexOffset = opposite - elementIndex;
 			offset.X += drawIndexOffset * sprite.Width();
 		}
 
-		private void ManaFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect) {
+		private void ManaFillingDrawer(int elementIndex, int firstElementIndex, int lastElementIndex, out Asset<Texture2D> sprite, out Vector2 offset, out float drawScale, out Rectangle? sourceRect, out bool filling) {
 			sprite = _mpFill;
-			HorizontalBarsPlayerResourcesDisplaySet.FillBarByValues(elementIndex, sprite, _mpSegmentsCount, _mpPercent, out offset, out drawScale, out sourceRect);
+			HorizontalBarsPlayerResourcesDisplaySet.FillBarByValues(elementIndex, sprite, _mpSegmentsCount, _mpPercent, out offset, out drawScale, out sourceRect, out filling);
 			// Make the bar fillings draw from right to left
 			int opposite = lastElementIndex - (elementIndex - firstElementIndex);
 			int drawIndexOffset = opposite - elementIndex;
