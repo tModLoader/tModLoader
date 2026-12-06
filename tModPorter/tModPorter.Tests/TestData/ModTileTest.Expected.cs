@@ -111,6 +111,32 @@ public class ModTileTest : ModTile
 #endif
 
 	public override void RandomUpdate(int i, int j, bool underground) { /* Empty */ }
+
+	public override bool HasWalkDust(int frameX, int frameY) {
+		return base.HasWalkDust(frameX, frameY);
+	}
+
+	public override void WalkDust(int frameX, int frameY, ref int dustType, ref bool makeDust, ref Color color) {
+		base.WalkDust(frameX, frameY, ref dustType, ref makeDust, ref color);
+		dustType = DustID.Sand;
+	}
+
+	void WalkDustCalls() {
+		int dustType = DustID.Sand;
+		bool makeDust = true;
+		Color color = Color.White;
+
+#if COMPILE_ERROR
+		TileLoader.HasWalkDust(Type)/* tModPorter Note: Supply frameX and frameY from the relevant tile */;
+		TileLoader.WalkDust(Type, ref dustType, ref makeDust, ref color)/* tModPorter Note: Supply frameX and frameY from the relevant tile */;
+#endif
+	}
+	
+	public override void DropCritterChance(int i, int j, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance, ref int luckyCloverChance, ref int lavaCritterChance) {
+		wormChance = 10;
+		grassHopperChance = 20;
+		jungleGrubChance = 30;
+	}
 }
 
 public static class TileHelpers

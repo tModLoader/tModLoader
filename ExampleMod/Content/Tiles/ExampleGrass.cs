@@ -122,6 +122,9 @@ namespace ExampleMod.Content.Tiles
 			TileID.Sets.Grass[Type] = true;
 
 			TileID.Sets.Conversion.MergesWithDirtInASpecialWay[Type] = true; // Facilitates tile framing and merging with dirt.
+
+			// Usually this block transforms back into the "dirt" tile, but when using the block swap feature it can drop directly, so we need to register which item to drop.
+			RegisterItemDrop(ItemID.DirtBlock);
 		}
 	}
 
@@ -133,6 +136,9 @@ namespace ExampleMod.Content.Tiles
 			// Indicates that this tile is a grass tile that uses ExampleBlock as its "dirt" tile.
 			TileID.Sets.NeedsGrassFraming[Type] = true;
 			TileID.Sets.NeedsGrassFramingDirt[Type] = ModContent.TileType<ExampleBlock>();
+
+			// Usually this block transforms back into the "dirt" tile, but when using the block swap feature it can drop directly, so we need to register which item to drop.
+			RegisterItemDrop(ModContent.ItemType<Items.Placeable.ExampleBlock>());
 		}
 	}
 }

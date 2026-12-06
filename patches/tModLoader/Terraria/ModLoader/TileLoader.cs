@@ -52,7 +52,7 @@ public static class TileLoader
 	private static DelegateNumDust[] HookNumDust;
 	private delegate bool DelegateCreateDust(int i, int j, int type, ref int dustType);
 	private static DelegateCreateDust[] HookCreateDust;
-	private delegate void DelegateDropCritterChance(int i, int j, int type, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance);
+	private delegate void DelegateDropCritterChance(int i, int j, int type, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance, ref int luckyCloverChance, ref int lavaCritterChance);
 	private static DelegateDropCritterChance[] HookDropCritterChance;
 	private static Func<int, int, int, bool>[] HookCanDrop;
 	private static Action<int, int, int>[] HookDrop;
@@ -544,12 +544,12 @@ public static class TileLoader
 		return GetTile(type)?.CreateDust(i, j, ref dustType) ?? true;
 	}
 
-	public static void DropCritterChance(int i, int j, int type, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance)
+	public static void DropCritterChance(int i, int j, int type, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance, ref int luckyCloverChance, ref int lavaCritterChance)
 	{
-		GetTile(type)?.DropCritterChance(i, j, ref wormChance, ref grassHopperChance, ref jungleGrubChance);
+		GetTile(type)?.DropCritterChance(i, j, ref wormChance, ref grassHopperChance, ref jungleGrubChance, ref luckyCloverChance, ref lavaCritterChance);
 
 		foreach (var hook in HookDropCritterChance) {
-			hook(i, j, type, ref wormChance, ref grassHopperChance, ref jungleGrubChance);
+			hook(i, j, type, ref wormChance, ref grassHopperChance, ref jungleGrubChance, ref luckyCloverChance, ref lavaCritterChance);
 		}
 	}
 
@@ -589,11 +589,11 @@ public static class TileLoader
 		return true;
 	}
 
-	public static void GetItemDrops(int x, int y, Tile tileCache, bool includeLargeObjectDrops = false, bool includeAllModdedLargeObjectDrops = false)
+	public static IEnumerable<Item> GetItemDrops(int x, int y, Tile tileCache, bool includeLargeObjectDrops = false, bool includeAllModdedLargeObjectDrops = false)
 	{
 		ModTile modTile = GetTile(tileCache.TileType);
 		if (modTile == null)
-			return;
+			return null;
 
 		// Various call sites to WorldGen.KillTile_DropItems expect different sets of tile drops to be retrieved:
 		// KillTile: All 1x1 tiles
@@ -617,10 +617,15 @@ public static class TileLoader
 			}
 		}
 		if (!needDrops) {
-			return;
+			return null;
 		}
 
 		var itemDrops = modTile.GetItemDrops(x, y);
+		return itemDrops;
+	}
+
+	public static void DropItemDrops(int x, int y, IEnumerable<Item> itemDrops)
+	{
 		if (itemDrops != null) {
 			foreach (var item in itemDrops) {
 				item.Prefix(-1); // Assign a random prefix, as expected
@@ -1321,14 +1326,14 @@ public static class TileLoader
 		return !GetTile(type)?.Slope(i, j) ?? false;
 	}
 
-	public static bool HasWalkDust(int type)
+	public static bool HasWalkDust(int type, int frameX, int frameY)
 	{
-		return GetTile(type)?.HasWalkDust() ?? false;
+		return GetTile(type)?.HasWalkDust(frameX, frameY) ?? false;
 	}
 
-	public static void WalkDust(int type, ref int dustType, ref bool makeDust, ref Color color)
+	public static void WalkDust(int type, int frameX, int frameY, ref int dustType, ref bool makeDust, ref Color color)
 	{
-		GetTile(type)?.WalkDust(ref dustType, ref makeDust, ref color);
+		GetTile(type)?.WalkDust(frameX, frameY, ref dustType, ref makeDust, ref color);
 	}
 
 	public static void ChangeWaterfallStyle(int type, ref int style)

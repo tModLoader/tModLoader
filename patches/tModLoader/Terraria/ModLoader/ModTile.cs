@@ -203,14 +203,16 @@ public abstract class ModTile : ModTileOrWall
 	}
 
 	/// <summary>
-	/// Allows you to modify the chance the tile at the given coordinates has of spawning a certain critter when the tile is killed.
+	/// Allows you to modify the chances of spawning certain critters or dropping certain items when the tile at the given coordinates is killed.
 	/// </summary>
 	/// <param name="i">The x position in tile coordinates.</param>
 	/// <param name="j">The y position in tile coordinates.</param>
 	/// <param name="wormChance">Chance for a worm to spawn. Value corresponds to a chance of 1 in X. Vanilla values include: Grass-400, Plants-200, Various Piles-6</param>
 	/// <param name="grassHopperChance">Chance for a grass hopper to spawn. Value corresponds to a chance of 1 in X. Vanilla values include: Grass-100, Plants-50</param>
-	/// <param name="jungleGrubChance">Chance for a jungle grub to spawn. Value corresponds to a chance of 1 in X. Vanilla values include: JungleVines-250, JunglePlants2-40, PlantDetritus-10</param>
-	public virtual void DropCritterChance(int i, int j, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance)
+	/// <param name="jungleGrubChance">Chance for a jungle grub to spawn. Value corresponds to a chance of 1 in X. Vanilla values include: JungleVines-250, JunglePlants-80, JunglePlants2-40, PlantDetritus-10</param>
+	/// <param name="luckyCloverChance">Chance for a Lucky Clover to drop. Value corresponds to a chance of 1 in X. Vanilla values include: Plants2-1000</param>
+	/// <param name="lavaCritterChance">Chance for a lava critter to spawn. Value corresponds to a chance of 1 in X. Vanilla values include: AshPlants-100</param>
+	public virtual void DropCritterChance(int i, int j, ref int wormChance, ref int grassHopperChance, ref int jungleGrubChance, ref int luckyCloverChance, ref int lavaCritterChance)
 	{
 	}
 
@@ -633,9 +635,11 @@ public abstract class ModTile : ModTileOrWall
 
 	/// <summary>
 	/// Whether or not this tile creates dust when the player walks on it. Returns false by default.
-	/// <para/> Customize the dust spawned using <see cref="WalkDust(ref int, ref bool, ref Color)"/>. The default dust is <see cref="DustID.Snow"/> otherwise.
+	/// <para/> Customize the dust spawned using <see cref="WalkDust(int, int, ref int, ref bool, ref Color)"/>. The default dust is <see cref="DustID.Snow"/> otherwise.
 	/// </summary>
-	public virtual bool HasWalkDust()
+	/// <param name="frameX">The X frame coordinate of the floor tile.</param>
+	/// <param name="frameY">The Y frame coordinate of the floor tile.</param>
+	public virtual bool HasWalkDust(int frameX, int frameY)
 	{
 		return false;
 	}
@@ -644,10 +648,12 @@ public abstract class ModTile : ModTileOrWall
 	/// Allows you to modify the dust created when the player walks on this tile. The makeDust parameter is whether or not to make dust; you can randomly set this to false to reduce the amount of dust produced.
 	/// <para/> The default dust (<paramref name="dustType"/>) is <see cref="DustID.Snow"/>
 	/// </summary>
+	/// <param name="frameX">The X frame coordinate of the floor tile.</param>
+	/// <param name="frameY">The Y frame coordinate of the floor tile.</param>
 	/// <param name="dustType"></param>
 	/// <param name="makeDust"></param>
 	/// <param name="color"></param>
-	public virtual void WalkDust(ref int dustType, ref bool makeDust, ref Color color)
+	public virtual void WalkDust(int frameX, int frameY, ref int dustType, ref bool makeDust, ref Color color)
 	{
 	}
 

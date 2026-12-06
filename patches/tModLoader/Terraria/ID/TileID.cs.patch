@@ -368,7 +368,7 @@
  		public static bool[] SpreadsHallow = Factory.CreateBoolSet(109, 492, 117, 116, 402, 403, 164, 115, 110, 113);
  		public static bool[] CanGrowCrystalShards = Factory.CreateBoolSet(117, 116, 164, 402, 403);
  		public static List<int> CrimsonCountCollection = new List<int> {
-@@ -296,40 +_,112 @@
+@@ -296,40 +_,117 @@
  			352
  		};
  		public static bool[] CrimsonBiomeSight = Factory.CreateBoolSet(199, 662, 203, 234, 200, 399, 401, 205, 201, 352);
@@ -398,6 +398,11 @@
 +		/// <para/> Defaults to <see langword="false"/>. 
 +		/// </summary>
  		public static bool[] NeedsGrassFraming = Factory.CreateBoolSet(633);
++		/// <summary>
++		/// Maps additional grass tiles to the tile it merges with (its "dirt" tile). This is used for grass tiles that don't merge with dirt (<see cref="Sets.Grass"/>) or mud (<see cref="Sets.GrassSpecial"/>). These entries must able be found in <see cref="NeedsGrassFraming"/>.
++		/// <para/> Vanilla entries include <see cref="TileID.AshGrass"/>-><see cref="TileID.Ash"/>. 
++		/// <para/> Defaults to 0 (Dirt). 
++		/// </summary>
  		public static int[] NeedsGrassFramingDirt = Factory.CreateIntSet(0, 633, 57);
  		public static bool[] ChecksForMerge = Factory.CreateBoolSet(0, 668, 2, 661, 60, 70, 199, 662, 109, 477, 492, 633, 747, 57, 58, 75, 76, 684, 147, 161, 164, 163, 200, 162, 189, 196, 460, 717, 718, 719, 170, 738, 224, 191, 383, 211, 225, 59, 226, 396, 397, 398, 399, 402, 400, 401, 403, 404, 234, 112, 407);
 +		/// <summary>

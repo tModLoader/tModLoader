@@ -1,4 +1,4 @@
-name: Build tModLoader
+name: HookGen
 #NOTE: this doesn't auto sync to other branches. 
 
 env:

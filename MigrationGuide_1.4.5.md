@@ -577,6 +577,7 @@ Japanese ("ja-JP"), Korean ("ko-KR"), and Traditional Chinese ("zh-Hant") have b
 	* Many Example Mod held projectiles were updated to showcase the new hook.
 	* As mentioned in the Projectile Draw Changes section, PreDraw/Draw/PostDraw code needs to be updated to use the new `player` parameter instead of using `Main.player[Projectile.owner]`.
 	* `Projectile.drawLayer = ProjectileDrawLayerID.HeldProj` will likely need to be added to `SetDefaults` for the projectile to draw on the correct layer.
+* Since mannequins can visually hold items, double check anything using `(ModItem|GlobalItem).UseStyle/HoldStyle/HoldItem` to see if logic should apply to mannequins. Use `player.isDisplayDollOrInanimate` to check for mannequins.
 * `Condition.DownedEarlygameBoss` now includes King Slime and Deerclops
 * Workarounds to get the correct mouse position for projectiles that draw during other draw layers are no longer required and should be removed for correct behavior. See the ExampleInteractableProjectile.cs changes.
 * Projectile identity approach has changed
@@ -793,11 +794,17 @@ All classes are in the `Terraria.ModLoader` or `Terraria` namespaces unless othe
   * Add `displayName.[languageCode] = LocalizedDisplayName` to `build.txt` to support other languages for the name of the mod.
   * Add `description_[languageCode].txt` and `description_workshop_[languageCode].txt` to support other languages for the in-game description and steam workshop description.
 * `(Mod|Global)BlockType.RandomUpdate` (Tiles and Walls) now have an `underground` parameter to more easily support underground or overground-only logic and better support the "Don't dig up" special world seed behaviors. If that seed is active, tile locations technically underground (below `Main.worldSurface`) might be considered overground for random update purposes. Modders should trust the `underground` parameter rather than rely on checking `Main.worldSurface` to support the special characteristics of "Don't dig up".
+* 🤖:`(ModTile|GlobalTile).DropCritterChance` now has two additional parameters, ref int luckyCloverChance and ref int lavaCritterChance to support modifying the Lucky Clover drop chance and the shared spawn chance for Hell Butterflies and Lavaflies.
+* 🤖: `ModTile.HasWalkDust/WalkDust` now take `frameX` and `frameY` parameters allowing different dust behavior for different tile styles.
+* ⚙️: `TileLoader.HasWalkDust/WalkDust` now require `frameX` and `frameY` from the relevant tile.
 * 🤖: `ModCloud.Draw` now has a `List<DrawData>` parameter replacing the `SpriteBatch` parameter. Manually drawing during this hook is no longer supported due to the new horizon visuals drawing clouds using a shader, but the new parameter allows supplying additional `DrawData` if desired.
 * `ModMount.Dismount`'s `skipDust` parameter can potentially be true before the hook is called. This indicates that the player is dismounting in a location without enough room and is being forcefully teleported to a safe location. In this case, skip manual dust spawning code because the teleport effect will be displayed instead. Basically, if `skipDust` is true, skip custom despawn dust logic.
 * ⚙️: `ModPlayer.ModifyZoom` now has a `needsMouseRight` parameter. This is used to bypass the "Forward Zoom" toggle for effects that should always zoom regardless of the player's setting, like Binoculars. Remove all checks for the right mouse being held down to correctly support the new "Forward Zoom" control options.
 * 🤖: `(ModItem|GlobalItem).PickAmmo` now has a `ref StatModifier weaponDamage` parameter, and `damage` has been renamed to `ammoDamage`. Weapon damage is no longer included in `ammoDamage.Flat`. Use `weaponDamage` to modify it, and modify both to scale the total projectile damage.
 * 💀: `ModConfig` are no longer ordered by `DisplayName` on the config list menu, but by internal name. This change is to support the manual ordering feature and preserve consistent ordering between languages. `Config.SortConfigAttribute` mentioned below can be used to adjust the order manually to restore an intended order.
+* 💀: `(ModItem|GlobalItem|ModPlayer).CanUseItem` will now be called in more situations, such as even if the item is not being used. Double check that your logic in `CanUseItem` methods do not have any side effects. If you used `ExampleSandRod` as a template, use the new code since it was affected by this change.
+* 💀: Both `icon.png` and `icon_small.png` are now required files for mods to load.
+
 
 ## Bugfixes
 
