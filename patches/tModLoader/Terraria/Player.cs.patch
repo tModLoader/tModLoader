@@ -8435,7 +8435,7 @@
  	public float GetWeaponDamageMultiplier(Item item)
  	{
  		if (item.melee)
-@@ -44678,18 +_,67 @@
+@@ -44678,18 +_,81 @@
  
  		return 1f;
  	}
@@ -8459,6 +8459,25 @@
 +		return modifier;
 +	}
 +
++	private StatModifier GetAmmoDamageModifier(Item ammo)
++	{
++		StatModifier modifier = GetTotalDamage(ammo.DamageType);
++		if (AmmoID.Sets.IsArrow[ammo.ammo])
++			modifier = modifier.CombineWith(arrowDamage);
++
++		if (AmmoID.Sets.IsBullet[ammo.ammo])
++			modifier = modifier.CombineWith(bulletDamage);
++
++		if (AmmoID.Sets.IsSpecialist[ammo.ammo])
++			modifier = modifier.CombineWith(specialistDamage);
++
++		// The weapon damage already includes the Base and Flat class bonuses. Clear them so they aren't applied twice.
++		// This means ammo doesn't benefit from Base/Flat class bonuses, which is generally fine.
++		modifier.Base = 0;
++		modifier.Flat = 0;
++		return modifier;
++	}
++
 +	//TML: Added 'forTooltip' parameter.
 +	public int GetWeaponDamage(Item sItem, bool forTooltip = false)
 +	{
@@ -8470,17 +8489,12 @@
  		return (int)((float)damage * GetWeaponDamageMultiplier(sItem) + 5E-06f);
 +		*/
 +
-+		StatModifier modifier = GetWeaponDamageModifier(sItem);
++		// Ammo damage is calculated differently when fired (see PickAmmo), so match that for ammo which can't be used as a weapon directly (unlike Snowballs)
++		bool isAmmoTooltip = forTooltip && sItem.ammo != AmmoID.None && (sItem.useStyle == ItemUseStyleID.None || sItem.notAmmo);
++		StatModifier modifier = isAmmoTooltip ? GetAmmoDamageModifier(sItem) : GetWeaponDamageModifier(sItem);
 +		float baseDamage = sItem.damage;
-+		if (forTooltip) {
++		if (forTooltip)
 +			baseDamage *= ItemID.Sets.ToolTipDamageMultiplier[sItem.type];
-+
-+			// Ammo doesn't benefit from Base and Flat bonuses when fired (see PickAmmo), so don't show them for items which can't be used directly
-+			if (sItem.useStyle == ItemUseStyleID.None) {
-+				modifier.Base = 0;
-+				modifier.Flat = 0;
-+			}
-+		}
 +
 +		return Math.Max(0, (int)(modifier.ApplyTo(baseDamage) + 5E-06f));
  	}
@@ -8513,7 +8527,7 @@
  	}
  
  	private bool PickAmmo_TryFindingSpecificMatches(int launcher, int ammo, out int pickedProjectileId)
-@@ -44709,27 +_,105 @@
+@@ -44709,27 +_,92 @@
  		if (AmmoID.Sets.SpecificLauncherAmmoProjectileMatches.TryGetValue(launcher, out var value) && value.TryGetValue(ammo, out pickedProjectileId))
  			return true;
  
@@ -8587,20 +8601,7 @@
  		usedAmmoItemId = item.type;
 +
 +		StatModifier weaponDamage = GetWeaponDamageModifier(sItem);
-+		StatModifier ammoDamage = GetTotalDamage(item.DamageType);
-+		if (AmmoID.Sets.IsArrow[item.ammo])
-+			ammoDamage = ammoDamage.CombineWith(arrowDamage);
-+
-+		if (AmmoID.Sets.IsBullet[item.ammo])
-+			ammoDamage = ammoDamage.CombineWith(bulletDamage);
-+
-+		if (AmmoID.Sets.IsSpecialist[item.ammo])
-+			ammoDamage = ammoDamage.CombineWith(specialistDamage);
-+
-+		// weaponDamage already includes the Base and Flat class bonuses. Clear them so they aren't applied twice.
-+		// This means ammo doesn't benefit from Base/Flat class bonuses, which is generally fine.
-+		ammoDamage.Base = 0;
-+		ammoDamage.Flat = 0;
++		StatModifier ammoDamage = GetAmmoDamageModifier(item);
 +
 +		/*
  		int num = item.damage;
