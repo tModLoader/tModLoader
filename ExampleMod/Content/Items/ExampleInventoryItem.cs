@@ -127,18 +127,6 @@ namespace ExampleMod.Content.Items
 			}
 		}
 
-		public override void UpdateInventory(Player player) {
-			// if (Main.GameUpdateCount % 120 == 0) {
-			// 	string s = "";
-			// 	for (int i = 0; i < Items.Length; i++) {
-			// 		if (!Items[i].IsAir) {
-			// 			s += $"\n{Items[i].AffixName()} {Items[i].stack}";
-			// 		}
-			// 	}
-			// 	Debug(s);
-			// }
-		}
-
 		public override void SaveData(TagCompound tag) {
 			tag["Items"] = Items.Select(ItemIO.Save).ToList();
 		}
@@ -162,26 +150,24 @@ namespace ExampleMod.Content.Items
 		}
 
 		public override void NetSend(BinaryWriter writer) {
-			//What works:
-			//* inventory movement (mouse etc)
-			//* bag dropping
-			//* picking up or giving back items from bag
 
-			//What doesn't work
-			//Opening a chest -> server does not send any ItemIO.Sends
-			//Placing into an item frame -> client does not send any ItemIO.Sends
-			//More stuff probably
-			//What would fix it: "full" bool parameter in NetSend/Receive so the modder knows that the entire data needs to be handled
 			Debug($"NetSend start: {string.Join(",", Items)}");
+			// The bitArray tracks if any items inside the bag changed from the last time this hook was called
 			BitArray bitArray = new BitArray(Items.Length);
+			bool changes = false;
 			for (int i = 0; i < Items.Length; i++) {
 				bitArray[i] = Items[i].IsNetStateDifferent(NetStateClone[i]);
-				if (bitArray[i])
-				{
+				if (bitArray[i]) {
+					changes = true;
 					string PrintState(Item it) => $"[T{it.type} S{it.stack} P{it.prefix} N{it.NetStateVersion}]";
 					Debug($"Items[{i}] {PrintState(Items[i])} different from NetStateClone[{i}] {PrintState(NetStateClone[i])}");
 				}
 				Items[i].CopyNetStateTo(NetStateClone[i]);
+			}
+
+			if (!changes) {
+				// If no changes are detected but this hook is still called, this means all items need to be sent
+				bitArray.SetAll(true);
 			}
 
 			Utils.SendBitArray(bitArray, writer);
@@ -195,8 +181,7 @@ namespace ExampleMod.Content.Items
 		}
 
 		public override void NetReceive(BinaryReader reader) {
-			BitArray bitArray = new BitArray(Items.Length);
-			bitArray = Utils.ReceiveBitArray(Items.Length, reader);
+			BitArray bitArray = Utils.ReceiveBitArray(Items.Length, reader);
 			for (int i = 0; i < Items.Length; i++) {
 				if (bitArray[i]) {
 					Items[i] = ItemIO.Receive(reader, true);
