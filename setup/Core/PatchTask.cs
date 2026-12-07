@@ -143,22 +143,26 @@ namespace Terraria.ModLoader.Setup.Core
 			CreateParentDirectory(patcher.PatchedPath);
 			patcher.Save();
 
-			int exact = 0, offset = 0;
+			(int exact, int offset, int fuzzy, int warnings, int failures) local = default;
 			foreach (var result in patcher.results) {
 				if (!result.success) {
-					failures++;
+					local.failures++;
 					continue;
 				}
 
-				if (result.mode == Patcher.Mode.FUZZY || result.offsetWarning) warnings++;
-				if (result.mode == Patcher.Mode.EXACT) exact++;
-				else if (result.mode == Patcher.Mode.OFFSET) offset++;
-				else if (result.mode == Patcher.Mode.FUZZY) fuzzy++;
+				if (result.mode == Patcher.Mode.FUZZY || result.offsetWarning) local.warnings++;
+				if (result.mode == Patcher.Mode.EXACT) local.exact++;
+				else if (result.mode == Patcher.Mode.OFFSET) local.offset++;
+				else if (result.mode == Patcher.Mode.FUZZY) local.fuzzy++;
 			}
 
 			var log = new StringBuilder();
 			log.AppendLine(
-				$"{patcher.patchFile.basePath},\texact: {exact},\toffset: {offset},\tfuzzy: {fuzzy},\tfailed: {failures}");
+				$"{patcher.patchFile.basePath},\texact: {local.exact},\toffset: {local.offset},\tfuzzy: {local.fuzzy},\tfailed: {local.failures}");
+
+			fuzzy += local.fuzzy;
+			warnings += local.warnings;
+			failures += local.failures;
 
 			foreach (var res in patcher.results)
 				log.AppendLine(res.Summary());
