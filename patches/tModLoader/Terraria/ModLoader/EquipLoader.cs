@@ -337,13 +337,11 @@ public static class EquipLoader
 
 		int slot = ReserveEquipID(EquipType.Voice);
 
-		if (item != null) {
-			if (!idToSlot.TryGetValue(item.Type, out var slots))
-				idToSlot[item.Type] = slots = new Dictionary<EquipType, int>();
+		if (!idToSlot.TryGetValue(item.Type, out var slots))
+			idToSlot[item.Type] = slots = new Dictionary<EquipType, int>();
 
-			slots[EquipType.Voice] = slot;
-			slotToId[EquipType.Voice][slot] = item.Type;
-		}
+		slots[EquipType.Voice] = slot;
+		slotToId[EquipType.Voice][slot] = item.Type;
 
 		return slot;
 	}

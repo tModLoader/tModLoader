@@ -2467,11 +2467,12 @@ public static class ItemLoader
 
 	public static bool VoiceItemDeathSoundOverride(Entity entity, int voiceSlot)
 	{
-		foreach (ModItem item in items) {
-			if (item.Item.voiceSlot == voiceSlot) {
-				return item.VoiceItemDeathSoundOverride(entity);
-			}
+		// voiceSlot could be non-modded value if invoked from a slime
+		if (!EquipLoader.slotToId[EquipType.Voice].TryGetValue(voiceSlot, out int itemType)) {
+			return true;
 		}
-		return true;
+
+		ModItem item = GetItem(itemType);
+		return item.VoiceItemDeathSoundOverride(entity);
 	}
 }
