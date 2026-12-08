@@ -1,6 +1,6 @@
 --- src/Terraria/Terraria/Utilities/FileBrowser/NativeFileDialog.cs
 +++ src/TerrariaNetCore/Terraria/Utilities/FileBrowser/NativeFileDialog.cs
-@@ -1,15 +_,83 @@
+@@ -1,15 +_,86 @@
 +#if NETCORE
 +using System;
 +using System.Runtime.InteropServices;
@@ -28,17 +28,20 @@
 +		var fileFilters = new SDL.SDL_DialogFileFilter[extensions.Length];
 +		for (int i = 0; i < extensions.Length; i++) {
 +			fileFilters[i] = new() {
-+				name = (byte*)Marshal.StringToHGlobalAnsi(extensions[i].Name),
++				name = (byte*)Marshal.StringToHGlobalAnsi($"{extensions[i].Name} ({string.Join("/", extensions[i].Extensions)})"),
 +				pattern = (byte*)Marshal.StringToHGlobalAnsi(string.Join(";", extensions[i].Extensions)),
 +			};
 +		}
 +
-+		void Callback(IntPtr userdata, IntPtr filelist, int filter)
++		void Callback(IntPtr userdata, IntPtr fileList, int filter)
 +		{
-+			if (filelist != 0)
-+				fileDialogResult = Marshal.PtrToStringAnsi(filelist);
-+			else
++			if (fileList != 0) {
++				var filePath = Marshal.ReadIntPtr(fileList);
++				fileDialogResult = Marshal.PtrToStringUTF8(filePath) is { } str && !string.IsNullOrWhiteSpace(str) ? str : null;
++			}
++			else {
 +				fileDialogError = SDL.SDL_GetError();
++			}
 +
 +			// Free the memory allocated for filters.
 +			for (int i = 0; i < fileFilters.Length; i++) {
