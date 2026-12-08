@@ -28,18 +28,7 @@
  {
  #if XNA
  	public static bool IsXna = true;
-@@ -37,6 +_,10 @@
- 	public static bool LoadedEverything;
- 	public static IntPtr JitForcedMethodCache;
- 
-+	// Added by TML.
-+	public static Thread MainThread { get; private set; }
-+	public static bool IsMainThread => Thread.CurrentThread == MainThread;
-+
- 	public static float LoadedPercentage {
- 		get {
- 			if (ThingsToLoad == 0)
-@@ -64,6 +_,7 @@
+@@ -68,6 +_,7 @@
  		LoadedEverything = true;
  	}
  
@@ -47,7 +36,7 @@
  	private static void ForceJITOnAssembly(Assembly assembly)
  	{
  		Type[] types = assembly.GetTypes();
-@@ -81,6 +_,20 @@
+@@ -85,6 +_,20 @@
  			ThingsLoaded++;
  		}
  	}
@@ -68,7 +57,7 @@
  
  	private static void ForceStaticInitializers(Assembly assembly)
  	{
-@@ -93,8 +_,14 @@
+@@ -97,8 +_,14 @@
  
  	private static void ForceLoadAssembly(Assembly assembly, bool initializeStaticMembers)
  	{
@@ -83,7 +72,7 @@
  		if (initializeStaticMembers)
  			ForceStaticInitializers(assembly);
  	}
-@@ -140,6 +_,15 @@
+@@ -144,6 +_,15 @@
  			return;
  #endif
  
@@ -99,7 +88,7 @@
  		try {
  			Console.OutputEncoding = Encoding.UTF8;
  			if (Platform.IsWindows)
-@@ -151,9 +_,15 @@
+@@ -155,11 +_,15 @@
  		}
  	}
  
@@ -108,15 +97,14 @@
  	public static void LaunchGame(string[] args, bool monoArgs = false)
  	{
 +		// It's not the Entry Thread anymore, but it still is the base thread of FNA and Main
-+		MainThread = Thread.CurrentThread;
--		Thread.CurrentThread.Name = "Main Thread";
-+		MainThread.Name = "Main Thread";
-+
+ 		MainThread = Thread.CurrentThread;
+ 		MainThread.Name = "Main Thread";
+ 
 +		/*
  		if (monoArgs)
  			args = Utils.ConvertMonoArgsToDotNet(args);
  
-@@ -166,6 +_,28 @@
+@@ -172,6 +_,28 @@
  		// Unify server and client dll via launch param
  		Main.dedServ = LaunchParameters.ContainsKey("-server");
  #endif
@@ -145,7 +133,7 @@
  
  #if NETCORE
  		// Remove bad environment variables that might be set by other app installs
-@@ -179,7 +_,9 @@
+@@ -185,7 +_,9 @@
  
  		ThreadPool.SetMinThreads(8, 8);
  		InitializeConsoleOutput();
@@ -155,7 +143,7 @@
  		Platform.Get<IWindowService>().SetQuickEditEnabled(enabled: false);
  		RunGame();
  	}
-@@ -203,8 +_,13 @@
+@@ -209,8 +_,13 @@
  			};
  		}
  
@@ -170,7 +158,7 @@
  			Lang.InitializeLegacyLocalization();
  			SocialAPI.Initialize();
  			LaunchInitializer.LoadParameters(main);
-@@ -219,7 +_,10 @@
+@@ -225,7 +_,10 @@
  #endif
  		}
  		catch (Exception e) {
@@ -181,7 +169,7 @@
  		}
  	}
  
-@@ -234,6 +_,7 @@
+@@ -240,6 +_,7 @@
  #endif
  	}
  
@@ -189,7 +177,7 @@
  	private static void DisplayException(Exception e)
  	{
  		try {
-@@ -260,4 +_,5 @@
+@@ -266,4 +_,5 @@
  		catch {
  		}
  	}

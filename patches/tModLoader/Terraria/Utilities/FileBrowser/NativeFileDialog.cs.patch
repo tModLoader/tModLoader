@@ -1,0 +1,21 @@
+--- src/TerrariaNetCore/Terraria/Utilities/FileBrowser/NativeFileDialog.cs
++++ src/tModLoader/Terraria/Utilities/FileBrowser/NativeFileDialog.cs
+@@ -4,6 +_,7 @@
+ using System.IO;
+ using SDL3;
+ using System.Threading;
++using Terraria.ModLoader;
+ #else
+ using System.Linq;
+ #endif
+@@ -65,8 +_,8 @@
+ 		}
+ 
+ 		if (fileDialogError != null) {
+-			Console.WriteLine(
+-				$"[WARN] {nameof(NativeFileDialog)}.{nameof(OpenFilePanel)} exited with error '{fileDialogError}'."
++			Logging.tML.Warn(
++				$"{nameof(NativeFileDialog)}.{nameof(OpenFilePanel)} exited with error '{fileDialogError}'."
+ 				+ "\nIs your desktop environment fully supported by SDL3?"
+ 			);
+ 		}
