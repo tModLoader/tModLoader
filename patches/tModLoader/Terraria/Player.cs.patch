@@ -4763,7 +4763,7 @@
  			rangedCrit += (int)((1f - num26) * 10f);
 +
 +			// Stealth knockback. Moved from GetWeaponKnockback
-+			GetKnockback(DamageClass.Ranged) *= 1f + (1f - num26) * 0.5f;
++			GetKnockback(DamageClass.Ranged) *= 1f + (1f - stealth) * 0.5f;
 +
  			aggro -= (int)((1f - num26) * 750f);
  			if (stealthTimer > 0)
