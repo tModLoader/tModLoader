@@ -24,7 +24,7 @@ public abstract class ModResourceOverlay : ModType
 	/// </summary>
 	/// <param name="context">Contains the drawing data for the resource being drawn.  You should use the ResourceOverlayDrawContext.Draw method for all drawing</param>
 	/// <returns><see langword="true"/> if the intended resource sprite should draw, <see langword="false"/> otherwise.</returns>
-	public virtual bool PreDrawResource(ResourceOverlayDrawContext context)
+	public virtual bool PreDrawResource(ref ResourceOverlayDrawContext context)
 	{
 		return true;
 	}

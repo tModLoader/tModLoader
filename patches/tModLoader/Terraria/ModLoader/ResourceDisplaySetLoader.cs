@@ -30,12 +30,12 @@ public static class ResourceDisplaySetLoader
 		Main.ResourceSetsManager.ResetToVanilla();
 	}
 
-	public static bool PreDrawResource(ResourceOverlayDrawContext context)
+	public static bool PreDrawResource(ref ResourceOverlayDrawContext context)
 	{
 		bool result = true;
 
 		foreach (ModResourceOverlay overlay in overlays) {
-			result &= overlay.PreDrawResource(context);
+			result &= overlay.PreDrawResource(ref context);
 		}
 
 		return result;
@@ -54,7 +54,7 @@ public static class ResourceDisplaySetLoader
 	/// <param name="drawContext">The drawing context</param>
 	public static void DrawResource(ResourceOverlayDrawContext drawContext)
 	{
-		if (PreDrawResource(drawContext))
+		if (PreDrawResource(ref drawContext))
 			drawContext.Draw();
 		PostDrawResource(drawContext);
 	}
