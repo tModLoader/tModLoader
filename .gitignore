@@ -37,3 +37,5 @@ solutions/tModLoader v*
 solutions/Release/
 **/*.binlog
 /steam_build
+# Nix build results.
+result
