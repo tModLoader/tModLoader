@@ -1,5 +1,11 @@
 --- src/Terraria/Terraria/nativefiledialog.cs
 +++ src/TerrariaNetCore/Terraria/nativefiledialog.cs
+@@ -1,3 +_,5 @@
++// TerrariaNetCore+ steps use SDL3, which has introduced a file dialog API of its own.
++#if !NETCORE
+ using System;
+ using System.Runtime.InteropServices;
+ using System.Text;
 @@ -58,8 +_,16 @@
  		return result;
  	}
@@ -17,3 +23,8 @@
  
  	[DllImport("nfd", CallingConvention = CallingConvention.Cdecl, EntryPoint = "NFD_OpenDialog")]
  	private unsafe static extern nfdresult_t INTERNAL_NFD_OpenDialog(byte* filterList, byte* defaultPath, out IntPtr outPath);
+@@ -131,3 +_,4 @@
+ 	[DllImport("nfd", CallingConvention = CallingConvention.Cdecl)]
+ 	public static extern void NFD_PathSet_Free(ref nfdpathset_t pathset);
+ }
++#endif
