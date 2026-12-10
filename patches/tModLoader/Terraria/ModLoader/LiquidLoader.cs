@@ -5,7 +5,6 @@ using ReLogic.Content;
 using Terraria.GameContent.Liquid;
 using Terraria.ID;
 using Terraria.ModLoader.Core;
-using Terraria.ModLoader.Default;
 
 namespace Terraria.ModLoader;
 
@@ -16,8 +15,6 @@ public static class LiquidLoader
 	internal static readonly IList<ModLiquid> liquids = new List<ModLiquid>();
 
 	internal static readonly IList<GlobalLiquid> globalLiquids = new List<GlobalLiquid>();
-
-	private static bool loaded = false;
 
 	public static int LiquidCount => nextLiquid;
 
@@ -47,12 +44,8 @@ public static class LiquidLoader
 		return liquids[type - LiquidID.Count];
 	}
 
-	internal static void ResizeArrays(bool unloading = false)
+	internal static void ResizeArrays()
 	{
-		if (!Main.dedServ) {
-			LiquidRenderer.Instance._cache = new LiquidRenderer.LiquidCache[1];
-			LiquidRenderer.Instance._drawCache = new LiquidRenderer.LiquidDrawCache[1];
-		}
 		Array.Resize(ref LiquidAssets, nextLiquid);
 		Array.Resize(ref LiquidBlockAssets, nextLiquid);
 		Array.Resize(ref LiquidSlopeAssets, nextLiquid);
@@ -63,20 +56,11 @@ public static class LiquidLoader
 
 		LoaderUtils.ResetStaticMembers(typeof(LiquidID));
 
-		TileID.Sets.ApplyResizeTileLiquidSourceForCraftingSet();
-
 		ModLoader.BuildGlobalHook(ref HookModifyLight, globalLiquids, (GlobalLiquid g) => g.ModifyLight);
-		//ModLoader.BuildGlobalHook(ref HookSettleLiquidMovement, globalLiquids, (GlobalLiquid g) => g.SettleLiquidMovement);
-		//ModLoader.BuildGlobalHook(ref HookOnPump, globalLiquids, (GlobalLiquid g) => g.CanPump);
-
-		if (!unloading) {
-			loaded = true;
-		}
 	}
 
 	internal static void Unload()
 	{
-		loaded = false;
 		liquids.Clear();
 		nextLiquid = LiquidID.Count;
 		globalLiquids.Clear();
@@ -90,65 +74,5 @@ public static class LiquidLoader
 		foreach (var hook in HookModifyLight) {
 			hook(i, j, type, ref r, ref g, ref b);
 		}
-	}
-
-	private static Func<int, int, int, bool>[] HookSettleLiquidMovement;
-	public static bool SettleLiquidMovement(int i, int j, int type)
-	{
-		/*
-		foreach (var hook in HookSettleLiquidMovement) {
-			bool result = hook(i, j, type);
-			if (!result) {
-				return false;
-			}
-		}
-		return GetLiquid(type)?.SettleLiquidMovement(i, j) ?? true;
-		*/
-		var liquid = GetLiquid(type);
-		if (liquid is UnloadedLiquid) {
-			return (liquid as UnloadedLiquid).SettleLiquidMovement(i, j);
-		}
-
-		return true;
-	}
-
-	private static Func<int, int, int, int, int, bool>[] HookCanPump;
-	public static bool CanPump(int type, int inletX, int inletY, int outletX, int outletY)
-	{
-		/*
-		foreach (var hook in HookCanPump) {
-			if (!hook(type, x, y, x2, y2)) {
-				return false;
-			}
-		}
-		return GetLiquid(type)?.CanPump(x, y, x2, y2) ?? true;
-		*/
-
-		var liquid = GetLiquid(type);
-		if (liquid is UnloadedLiquid) {
-			return (liquid as UnloadedLiquid).CanPump(inletX, inletX, outletX, outletY);
-		}
-
-		return true;
-	}
-
-	private static Func<int, int, int, Liquid, bool>[] HookPreLiquidMovement;
-	public static bool PreLiquidMovement(int x, int y, int type, Liquid liquidCache)
-	{
-		/*
-		foreach (var hook in HookPreLiquidMovement) {
-			if (!hook(i, j, type, liquid)) {
-				return false;
-			}
-		}
-		return GetLiquid(type)?.PreLiquidMovment(i, j, liquid) ?? true;
-		*/
-
-		var liquid = GetLiquid(type);
-		if (liquid is UnloadedLiquid) {
-			return (liquid as UnloadedLiquid).PreLiquidMovement(x, y, liquidCache);
-		}
-
-		return true;
 	}
 }

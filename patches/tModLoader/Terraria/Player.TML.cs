@@ -731,7 +731,7 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 	private bool[] _adjLiquid = new bool[LiquidLoader.LiquidCount]; // Added by TML.
 
 	/// <summary>
-	/// An array indexed by liquid type (<see cref="Tile.LiquidType"/>, <see cref="LiquidID"/>) indicating if the player is within crafting range of a liquid or a <see cref="TileID.Sets.CountsAsLiquidSourceForCrafting"/> tile.
+	/// An array indexed by liquid type (<see cref="Tile.LiquidType"/>, <see cref="LiquidID"/>) indicating if the player is within crafting range of a liquid or a <see cref="TileID.Sets.CountsAsLiquidForCrafting"/> tile.
 	/// </summary>
 	public bool[] adjLiquid {
 		get {
@@ -745,10 +745,24 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 		}
 	}
 
-	public void UpdateAdjLiquid(Tile tile)
+	/// <summary> True if the player is within crafting range of water or a tile that counts as water. Shorthand for <c>adjLiquid[LiquidID.Water]</c>. </summary>
+	public bool adjWater { get => adjLiquid[LiquidID.Water]; set => adjLiquid[LiquidID.Water] = value; }
+	/// <summary> True if the player is within crafting range of lava or a tile that counts as lava. Shorthand for <c>adjLiquid[LiquidID.Lava]</c>. </summary>
+	public bool adjLava { get => adjLiquid[LiquidID.Lava]; set => adjLiquid[LiquidID.Lava] = value; }
+	/// <summary> True if the player is within crafting range of honey or a tile that counts as honey. Shorthand for <c>adjLiquid[LiquidID.Honey]</c>. </summary>
+	public bool adjHoney { get => adjLiquid[LiquidID.Honey]; set => adjLiquid[LiquidID.Honey] = value; }
+	/// <summary> True if the player is within crafting range of shimmer or a tile that counts as shimmer. Shorthand for <c>adjLiquid[LiquidID.Shimmer]</c>. </summary>
+	public bool adjShimmer { get => adjLiquid[LiquidID.Shimmer]; set => adjLiquid[LiquidID.Shimmer] = value; }
+
+	private void UpdateAdjLiquid(Tile tile)
 	{
-		for (int i = 0; i < LiquidLoader.LiquidCount; i++) {
-			adjLiquid[i] = adjLiquid[i] || (tile.liquid > 200 && tile.LiquidType == i) || (tile.HasTile && TileID.Sets.CountsAsLiquidSourceForCrafting[tile.type][i]);
+		if (tile.liquid > 200)
+			adjLiquid[tile.LiquidType] = true;
+
+		if (tile.HasTile) {
+			bool[] sources = TileID.Sets.CountsAsLiquidForCrafting[tile.type];
+			for (int i = 0; i < sources.Length; i++)
+				adjLiquid[i] |= sources[i];
 		}
 	}
 
@@ -758,11 +772,10 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 	/// <param name="sItem"></param>
 	public void ItemCheck_UseBuckets(Item sItem)
 	{
-		var allSpongeTypes = new HashSet<int>();
+		bool countsAsSponge = false;
 		for (int i = 0; i < LiquidLoader.LiquidCount; i++) {
-			allSpongeTypes.UnionWith(LiquidID.Sets.CanBeAbsorbedBy[i]);
+			countsAsSponge |= LiquidID.Sets.CanBeAbsorbedBy[i].Contains(sItem.type);
 		}
-		bool countsAsSponge = allSpongeTypes.Contains(sItem.type);
 
 		if (
 			noBuilding || !IsInTileInteractionRange(tileTargetX, tileTargetY, TileReachCheckSettings.Simple, sItem.tileBoost) ||
