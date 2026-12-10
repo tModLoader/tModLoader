@@ -137,6 +137,7 @@ namespace ExampleMod.Content.Items
 			}
 		}
 
+		// All the items inside the bag are sent, even if only one item changes. Be wary of not straining the network too much by making the inventory size very large
 		public override void NetSend(BinaryWriter writer) {
 			for (int i = 0; i < Items.Length; i++) {
 				ItemIO.Send(Items[i], writer, true);
