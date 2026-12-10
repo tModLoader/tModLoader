@@ -2180,7 +2180,7 @@
  	public void QuickSpawnItem(IEntitySource source, int item, int stack = 1)
  	{
  		if (stack > 0) {
-@@ -5113,14 +_,27 @@
+@@ -5113,26 +_,54 @@
  		}
  	}
  
@@ -2208,7 +2208,12 @@
  		GetOrDropItem(item, settings);
  	}
  
-@@ -5128,11 +_,21 @@
++	/// <summary>
++	/// Works like <see cref="GetItem"/> but drops the leftover item into the world directly.
++	/// </summary>
++	/// <param name="item">The item being inventory into the player's inventory.</param>
++	/// <param name="settings">The customization settings for pickup behavior.</param>
+ 	public void GetOrDropItem(Item item, GetItemSettings settings)
  	{
  		Item item2 = GetItem(item, settings);
  		if (!item2.IsAir)
@@ -6327,7 +6332,7 @@
  		}
  
  		if (newItem.CanFillEmptyAmmoSlot()) {
-@@ -32548,6 +_,15 @@
+@@ -32548,6 +_,17 @@
  		return newItem;
  	}
  
@@ -6336,10 +6341,12 @@
 +	/// <para/> Modders commonly use <see cref="QuickSpawnItem(IEntitySource, Item)"/> to give a player an item as it is simpler to implement, but GetItem allows for more control and should be used when possible.
 +	/// <para/> The return value is an Item instance containing the overflow. If the full stack of <paramref name="newItem"/> is placed into the inventory successfully, the return value will be an empty item instance. If the inventory is full or if only a partial stack of <paramref name="newItem"/> fit in the inventory, the return value will be the Item that didn't fit. If the returned <see cref="Item"/> isn't <see cref="Item.IsAir"/>, that will have to be handled by the calling code, typically by spawning the item in the world as a drop or leaving it where <paramref name="newItem"/> came from.
 +	/// <para/> Make sure to test code using this method with a full inventory. Consulting vanilla code to match similar usages is recommended to implement specific item movement and popup text behavior the user would expect.
++	/// <para/> Use <see cref="GetOrDropItem"/> if you want the leftover item to drop into the world and avoid handling it yourself manually.
++	/// <para/> Use <see cref="GetItem_CustomInventory"/> for placing items into modded inventories, including customization options for sound and pickup text.
 +	/// </summary>
-+	/// <param name="newItem"></param>
-+	/// <param name="settings"></param>
-+	/// <returns></returns>
++	/// <param name="newItem">The item being placed into the player's inventory.</param>
++	/// <param name="settings">The customization settings for pickup behavior.</param>
++	/// <returns>The (leftover) item that did not fit the custom inventory. Has to be handled separately depending on the context.</returns>
  	public Item GetItem(Item newItem, GetItemSettings settings)
  	{
  		bool isACoin = newItem.IsACoin;

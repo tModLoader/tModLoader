@@ -883,11 +883,19 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 		if (Main.netMode == 1)
 			NetMessage.sendWater(tileTargetX, tileTargetY);
 	}
-
 	#endregion
 
 	#region Player.GetItem_CustomInventory
 	// Mostly copied from the GetItem_X_VoidBag methods, extra parameters to support customizing sound and PopupText
+	/// <summary>
+	/// A version of <see cref="Player.GetItem"/> for custom inventories, including additional parameters for customization. See that method for usage instructions.
+	/// </summary>
+	/// <param name="inventory">The custom inventory to place items into.</param>
+	/// <param name="newItem">The item being inventory into the player's inventory.</param>
+	/// <param name="settings">The customization settings for pickup behavior.</param>
+	/// <param name="sound">The pickup sound override. If null .it will play the default item pickup sound.</param>
+	/// <param name="modifyText">The delegate to adjust draw parameters of the pickup text.</param>
+	/// <returns>The (leftover) item that did not fit the custom inventory. Has to be handled separately depending on the context.</returns>
 	public Item GetItem_CustomInventory(Item[] inventory, Item newItem, GetItemSettings settings, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
 	{
 		Item item = newItem;
@@ -903,6 +911,29 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 		}
 
 		return item;
+	}
+
+	private bool GetItem_FillEmptyInventorySlot_CustomInventory(Item[] inv, Item newItem, GetItemSettings settings, Item returnItem, int i, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
+	{
+		if (inv[i].type != 0)
+			return false;
+
+		inv[i] = returnItem;
+		GetItem_Common_CustomInventory(inv, newItem, settings, returnItem, i, newItem.stack, sound, modifyText);
+		return true;
+	}
+
+	private bool GetItem_FillIntoOccupiedSlot_CustomInventory(Item[] inv, Item newItem, GetItemSettings settings, Item returnItem, int i, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
+	{
+		if (inv[i].type > 0 && inv[i].stack < inv[i].maxStack && Item.CanStack(returnItem, inv[i])) {
+			ItemLoader.StackItems(inv[i], returnItem, out int numTransfered);
+			GetItem_Common_CustomInventory(inv, newItem, settings, returnItem, i, numTransfered, sound, modifyText);
+
+			if (returnItem.stack <= 0)
+				return true;
+		}
+
+		return false;
 	}
 
 	// Split off common code that only differs by textStack
@@ -929,30 +960,12 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 		settings.HandlePostAction(inv[i]);
 	}
 
-	private bool GetItem_FillEmptyInventorySlot_CustomInventory(Item[] inv, Item newItem, GetItemSettings settings, Item returnItem, int i, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
-	{
-		if (inv[i].type != 0)
-			return false;
-
-		inv[i] = returnItem;
-		GetItem_Common_CustomInventory(inv, newItem, settings, returnItem, i, newItem.stack, sound, modifyText);
-		return true;
-	}
-
-	private bool GetItem_FillIntoOccupiedSlot_CustomInventory(Item[] inv, Item newItem, GetItemSettings settings, Item returnItem, int i, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
-	{
-		if (inv[i].type > 0 && inv[i].stack < inv[i].maxStack && Item.CanStack(returnItem, inv[i])) {
-			ItemLoader.StackItems(inv[i], returnItem, out int numTransfered);
-			GetItem_Common_CustomInventory(inv, newItem, settings, returnItem, i, numTransfered, sound, modifyText);
-
-			if (returnItem.stack <= 0)
-				return true;
-		}
-
-		return false;
-	}
-
 	// public version of the private vanilla method, better name and should be used by modders
+	/// <summary>
+	/// Checks for items that shouldn't enter secondary (or custom) inventories like Void Bag. Currently checks for quest items and <see cref="ItemID.DD2EnergyCrystal"/>.
+	/// </summary>
+	/// <param name="item">The item being checked for inventory placement.</param>
+	/// <returns>True if item is allowed to enter the secondary inventory.</returns>
 	public bool CanCustomInventoryAccept(Item item) => CanVoidVaultAccept(item);
 	#endregion
 }
