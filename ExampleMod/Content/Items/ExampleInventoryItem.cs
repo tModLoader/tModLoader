@@ -12,7 +12,7 @@ using Terraria.ModLoader.IO;
 namespace ExampleMod.Content.Items
 {
 	// This file contains 4 classes: the abstract class handling the data, two implementations for the open and closed variant,
-	// and a GlobalItem handling item pickup
+	// and a GlobalItem handling item pickup.
 	// It showcases how one can create an inventory attached to an item, handling items being picked up into it
 	// The items can be retreived stack by stack via left clicking. A UI does not exist for the sake of keeping the example simple
 	public abstract class ExampleInventoryItemBase : ModItem
@@ -84,6 +84,7 @@ namespace ExampleMod.Content.Items
 			return true;
 		}
 
+		// Right clicking in the inventory swaps the item between the open and closed variant
 		public override void RightClick(Player player) {
 			// We need to preserve the inventory, so we simply store the reference and re-assign it, as SetDefaults otherwise destroys it
 			var items = Items;
@@ -204,7 +205,7 @@ namespace ExampleMod.Content.Items
 
 			// Here go checks that change the priority of which inventory the item will enter. By default (no checks here),
 			// items will prioritize this bag over the player inventory or Void Bag as this hook runs before any vanilla code does.
-			// For the example, we want it so the bag gets prioritized, meaning no code runs here
+			// For the example, we want it so the bag gets prioritized, meaning no code runs here.
 			// If you instead have a generic inventory, you may want it to be the last inventory that gets checked, hence why you
 			// would need to check for if the item has space in the player inventory or Void Bag
 			/*
