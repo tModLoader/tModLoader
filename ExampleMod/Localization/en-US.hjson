@@ -1315,6 +1315,8 @@ Mods: {
 			ExampleDOTAccessory: {
 				DisplayName: Example Debuff Amplifier
 				Tooltip: Hits mark enemies for 5 seconds, doubling Poisoned, On Fire!, and the example poison and fire debuffs
+			}
+
 			ExampleGrassSeeds: {
 				DisplayName: Example Grass Seeds
 				Tooltip: ""
@@ -1525,6 +1527,8 @@ Mods: {
 			ExampleDOTAmplification: {
 				DisplayName: Example Debuff Amplification
 				Description: Certain damage-over-time debuffs deal double damage
+			}
+
 			ExampleFlyingTransformationBuff: {
 				DisplayName: Example Flying Transformation
 				Description: You turned into an Example Flying Transformation!
