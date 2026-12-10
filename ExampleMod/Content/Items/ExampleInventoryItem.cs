@@ -1,6 +1,4 @@
 using Microsoft.Xna.Framework;
-using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -22,22 +20,15 @@ namespace ExampleMod.Content.Items
 		public abstract int ConvertToItemType { get; }
 
 		// All the code here assumes the length to be fixed, this simplifies saving/loading and netcode
-		public static readonly int InvLength = 2; //TODO Debug, intended to be higher when finished debugging
+		public static readonly int InvLength = 5;
 		public Item[] Items;
-		public Item[] NetStateClone;
-		public BitArray UpdatedSlots;
 		public static readonly Color CustomColor = new Color(200, 200, 200);
 
 		protected ExampleInventoryItemBase() {
-			Debug("ctor called");
 			Items = new Item[InvLength];
-			NetStateClone = new Item[InvLength];
 			for (int i = 0; i < InvLength; i++) {
 				Items[i] = new Item();
-				NetStateClone[i] = new Item();
 			}
-
-			UpdatedSlots = new BitArray(InvLength);
 		}
 
 		public static LocalizedText ContentsText { get; private set; }
@@ -70,6 +61,7 @@ namespace ExampleMod.Content.Items
 				return true;
 			}
 
+			// Item use will give back one item stack
 			// Iterate in reverse, emulating a first-in-first-out inventory
 			for (int i = Items.Length - 1; i >= 0; i--) {
 				ref Item item = ref Items[i];
@@ -78,10 +70,9 @@ namespace ExampleMod.Content.Items
 					// If you don't want that, you could additionally check CanGoIntoInventoryOrVoidBagInstead before dropping it
 					player.GetOrDropItem(item, GetItemSettings.PickupItemFromWorld);
 					item = new Item();
-					Main.NewText("net state changed of item inside bag");
 
+					// This line will trigger NetSend to be called at the end of this game update, allowing the changes to the item array to be in sync.
 					Item.NetStateChanged();
-					Main.NewText("net state changed of bag");
 					break;
 				}
 			}
@@ -127,77 +118,34 @@ namespace ExampleMod.Content.Items
 			}
 		}
 
+		public override ModItem Clone(Item newEntity) {
+			var clone = (ExampleInventoryItemBase)base.Clone(newEntity);
+			clone.Items = Items.Select(item => item.Clone()).ToArray();
+			return clone;
+		}
+
 		public override void SaveData(TagCompound tag) {
 			tag["Items"] = Items.Select(ItemIO.Save).ToList();
 		}
 
 		public override void LoadData(TagCompound tag) {
 			var list = tag.GetList<TagCompound>("Items").Select(ItemIO.Load).ToList();
-			for (int i = 0; i < Math.Max(list.Count, Items.Length); i++) { //TODO Debug: when loading just after IO was implemented, the loaded list was empty (even though it shouldn't have been saved (or this hook being ran) in the first place?)
+			for (int i = 0; i < Items.Length; i++) {
+				// In case you change the length of the array during development, the extra check prevents it from breaking
 				Items[i] = i < list.Count ? list[i] : new Item();
 			}
 		}
 
-		public override ModItem Clone(Item newEntity) {
-			//Debug($"clone");
-			var clone = (ExampleInventoryItemBase)base.Clone(newEntity);
-			clone.Items = Items.Select(item => item.Clone()).ToArray();
-			clone.NetStateClone = new Item[InvLength];
-			for (int i = 0; i < InvLength; i++) {
-				clone.NetStateClone[i] = new Item();
-			}
-			return clone;
-		}
-
 		public override void NetSend(BinaryWriter writer) {
-
-			Debug($"NetSend start: {string.Join(",", Items)}");
-			// The bitArray tracks if any items inside the bag changed from the last time this hook was called
-			BitArray bitArray = new BitArray(Items.Length);
-			bool changes = false;
 			for (int i = 0; i < Items.Length; i++) {
-				bitArray[i] = Items[i].IsNetStateDifferent(NetStateClone[i]);
-				if (bitArray[i]) {
-					changes = true;
-					string PrintState(Item it) => $"[T{it.type} S{it.stack} P{it.prefix} N{it.NetStateVersion}]";
-					Debug($"Items[{i}] {PrintState(Items[i])} different from NetStateClone[{i}] {PrintState(NetStateClone[i])}");
-				}
-				Items[i].CopyNetStateTo(NetStateClone[i]);
-			}
-
-			if (!changes) {
-				// If no changes are detected but this hook is still called, this means all items need to be sent
-				bitArray.SetAll(true);
-			}
-
-			Utils.SendBitArray(bitArray, writer);
-
-			for (int i = 0; i < Items.Length; i++) {
-				if (bitArray[i]) {
-					Debug($"send slot {i} {Items[i].AffixName()}");
-					ItemIO.Send(Items[i], writer, true);
-				}
+				ItemIO.Send(Items[i], writer, true);
 			}
 		}
 
 		public override void NetReceive(BinaryReader reader) {
-			BitArray bitArray = Utils.ReceiveBitArray(Items.Length, reader);
 			for (int i = 0; i < Items.Length; i++) {
-				if (bitArray[i]) {
-					Items[i] = ItemIO.Receive(reader, true);
-					Debug($"recv slot {i} {Items[i].AffixName()}");
-				}
+				Items[i] = ItemIO.Receive(reader, true);
 			}
-			Debug($"NetReceive end: {string.Join(",", Items)}");
-		}
-
-		public static void Debug(string msg) {
-			if (Main.netMode == NetmodeID.Server)
-				Console.WriteLine(msg);
-			else
-				Main.NewText(msg);
-
-			ModContent.GetInstance<ExampleMod>().Logger.Info($"{(Main.netMode == NetmodeID.Server ? "server" : "client")} {msg}");
 		}
 	}
 
@@ -205,18 +153,14 @@ namespace ExampleMod.Content.Items
 	{
 		private static readonly SoundStyle? PickupSound = SoundID.Tink.WithPitchOffset(-0.3f);
 
+		// Delegate passed into GetItem_CustomInventory to allow customizing the pickup text display properties, closely matching the Void Bag visuals
 		private static void ModifyText(ref PopupText popupText, ref Color color, ref float shadowOffsetFactor, ref float alpha) {
 			color = ExampleInventoryItemBase.CustomColor * 0.8f;
 			alpha = 0.8f;
 			shadowOffsetFactor *= 0.5f;
 		}
 
-		private static void PostInsertItem(Item item) {
-			item.NetStateChanged();
-			ExampleInventoryItemBase.Debug("net state changed of item inside bag");
-		}
-
-		private static readonly GetItemSettings Settings = new GetItemSettings(StepAfterHandlingSlotNormally: PostInsertItem);
+		private static readonly GetItemSettings Settings = GetItemSettings.PickupItemFromWorld;
 
 		// To make sure the item can even be picked up, we need to return true if there's any space for the incoming item
 		public override bool ItemSpace(Item item, Player player) {
@@ -247,7 +191,7 @@ namespace ExampleMod.Content.Items
 		}
 
 		public override bool OnPickup(WorldItem item, Player player) {
-			// These checks should always be here, they ignore items not intended for inventory (or external inventories)
+			// These checks should always be here, they ignore items not intended for the inventory (or external inventories)
 			if (ItemID.Sets.IsAPickup[item.type] || !player.CanCustomInventoryAccept(item.inner)) {
 				return true;
 			}
@@ -306,17 +250,17 @@ namespace ExampleMod.Content.Items
 				if (!invItem.IsAir && invItem.ModItem is ExampleInventoryItem openBag) {
 					int oldStack = item.stack;
 					Item[] customInventory = openBag.Items;
-					Main.NewText($"try placing {item}. {customInventory.Length}");
 					Item leftoverItem = player.GetItem_CustomInventory(customInventory, item.inner, Settings, PickupSound, ModifyText);
 					item.ReplaceWith(leftoverItem);
 
 					if (oldStack != item.stack) {
-						Main.NewText("net state changed of bag");
+						// This line will trigger NetSend to be called at the end of this game update, allowing the changes to the item array to be in sync.
 						openBag.Item.NetStateChanged();
 					}
 
 					if (item.IsAir) {
-						return false; // Item has been fully added to the player's inventory, no need to continue
+						// Item has been fully added to the player's inventory, no need to continue
+						return false;
 					}
 				}
 			}
