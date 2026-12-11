@@ -1,6 +1,9 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.IO;
 using Terraria;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
@@ -107,4 +110,20 @@ public class ModItemTest : ModItem
 	public override void GetHealLife(Player player, bool quickHeal, ref int healValue) { }
 
 	public override void GetHealMana(Player player, bool quickHeal, ref int healValue) { }
+
+	public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) {
+		return base.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale * 0.5f);
+	}
+
+	public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) {
+		spriteBatch.Draw(TextureAssets.MagicPixel.Value, position, frame, drawColor, 0f, origin, scale, SpriteEffects.None, 0f);
+	}
+
+	void DrawIcon(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) {
+		if (ItemLoader.PreDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale)) {
+			spriteBatch.Draw(TextureAssets.Item[item.type].Value, position, frame, drawColor, 0f, origin, scale, SpriteEffects.None, 0f);
+		}
+
+		ItemLoader.PostDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale);
+	}
 }
