@@ -842,6 +842,7 @@ In addition to changes to existing features and adapting to vanilla changes, 1.4
     * Return false to prevent the HeadItemOffset from being applied.
   * `ModMount.BreathBubblePosition(Player player, ref Vector2 mouthPos)` to adjust where air bubbles spawn while underwater.
 * `ModPlayer.ModifyEyelid(PlayerDrawSet drawInfo, ref Vector2 position, ref Color color, ref int shader, ref PlayerEyeHelper.EyeFrame eyeFrame)` to allow for modifying the player's eyelid.
+* `ModPlayer.PlayerHurtSound(Vector2 soundPosition)` and `ModPlayer.PlayerDeathSound()` to customize the sound that is played when the player takes damage and dies.
 
 ## New ExampleMod examples
 
@@ -849,3 +850,4 @@ In addition to changes adapting to vanilla changes listed in the "Other Changes"
 
 * `ExampleFlyingTransformation` and `ExampleBeastTransformation` are examples of transformation mounts similar to the Pixie and Velociraptor transformations.
 * `ExampleLiquid` showcases the new `ModLiquid` feature. `ExampleLiquidBucket`, `ExampleBottomlessBucket`, and `ExampleLiquidSponge` demonstrate corresponding custom liquid tools.
+* `ExampleVoiceAccessory` showcases how to make a voice accessory.
