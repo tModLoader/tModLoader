@@ -97,4 +97,9 @@ public class ModPlayerTest : ModPlayer
 	{
 		zoom = 0.5f;
 	}
+
+	public override bool OnPickup(Item item) { return true; }
+
+	// Intermediary (pre-1.4.5 release)
+	public override bool OnPickup(WorldItem item) { return true; }
 }

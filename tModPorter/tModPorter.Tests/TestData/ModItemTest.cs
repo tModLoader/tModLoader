@@ -107,4 +107,9 @@ public class ModItemTest : ModItem
 	public override void GetHealLife(Player player, bool quickHeal, ref int healValue) { }
 
 	public override void GetHealMana(Player player, bool quickHeal, ref int healValue) { }
+
+	public override bool OnPickup(Player player) { return true; }
+
+	// Intermediary (pre-1.4.5 release)
+	public override bool OnPickup(WorldItem item, Player player) { return true; }
 }
