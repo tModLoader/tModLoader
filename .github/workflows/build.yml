@@ -35,6 +35,11 @@ jobs:
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
+      # 'unzip' used to be available within Git Bash, but an update has silently removed it.
+      - name: Install CI dependencies
+        shell: bash
+        run: choco install unzip -y --no-progress
+
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - name: Check out base branch
         uses: actions/checkout@v4
