@@ -2071,6 +2071,23 @@
  	}
  
  	public static void Convert_ActuallyConvertTorch(int conversionType, int x, int y, ref Tile theTile, int newStyle)
+@@ -47533,6 +_,7 @@
+ 	private static void Convert_ActuallyConvertTile(int conversionType, int x, int y, ref Tile theTile, int newType)
+ 	{
+ 		if (theTile.active() && theTile.type != newType) {
++			bool preserveFrameVariant = SharesTerrainFrameVariant(theTile.type, newType);
+ 			bool num = conversionType == 1 || conversionType == 4 || conversionType == 2;
+ 			TryConvertingOrKillingTreesAboveIfTheyWouldBecomeInvalid(x, y, newType);
+ 			theTile.type = (ushort)newType;
+@@ -47541,7 +_,7 @@
+ 				paintCoatTile(x, y, 0, broadcast: true);
+ 			}
+ 
+-			SquareTileFrame(x, y);
++			SquareTileFrame(x, y, resetFrame: !preserveFrameVariant);
+ 			NetMessage.SendTileSquare(-1, x, y);
+ 		}
+ 	}
 @@ -47769,7 +_,7 @@
  		if ((!Main.remixWorld || !((double)j > Main.worldSurface)) && num3 / 255 > cactusWaterLimit)
  			return;
