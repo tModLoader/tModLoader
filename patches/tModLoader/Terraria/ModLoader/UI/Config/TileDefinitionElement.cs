@@ -1,17 +1,17 @@
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria.GameContent;
 using Terraria.ID;
+using Terraria.ModLoader.Config;
 using Terraria.ModLoader.Default;
-using Terraria.ModLoader.UI;
 using Terraria.ObjectData;
 using Terraria.UI;
 
-namespace Terraria.ModLoader.Config.UI;
+namespace Terraria.ModLoader.UI.Config;
 
 internal class TileDefinitionElement : DefinitionElement<TileDefinition>
 {
