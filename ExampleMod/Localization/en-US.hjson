@@ -1361,6 +1361,26 @@ Mods: {
 					Ignores 15 points of enemy Defense
 					'''
 			}
+
+			ExampleInventoryItem: {
+				Contents: Contents:
+				ItemFormat: "{0} ({1})"
+				DisplayName: Example Inventory Item
+				Tooltip:
+					'''
+					Picks up ores when open
+					{$CommonItemTooltip.RightClickToClose}
+					'''
+			}
+
+			ExampleInventoryItemClosed: {
+				DisplayName: Closed Example Inventory Item
+				Tooltip:
+					'''
+					Picks up ores when open
+					{$CommonItemTooltip.RightClickToOpen}
+					'''
+			}
 		}
 
 		# Projectile display names mainly show in chat when a player dies from it.
