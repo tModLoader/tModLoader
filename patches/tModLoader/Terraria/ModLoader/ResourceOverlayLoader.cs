@@ -1,39 +1,16 @@
 using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
-using ReLogic.Content;
-using System.Collections.Generic;
 using Terraria.GameContent.UI.ResourceSets;
 
 namespace Terraria.ModLoader;
 
 public static class ResourceOverlayLoader
 {
-	public static int OverlayCount => overlays.Count;
-
-	internal static readonly IList<ModResourceOverlay> overlays = new List<ModResourceOverlay>();
-
-	internal static int Add(ModResourceOverlay overlay)
-	{
-		overlays.Add(overlay);
-		return OverlayCount - 1;
-	}
-
-	public static ModResourceOverlay GetOverlay(int type)
-	{
-		return type >= 0 && type < OverlayCount ? overlays[type] : null;
-	}
-
-	internal static void Unload()
-	{
-		overlays.Clear();
-	}
-
-	public static bool PreDrawResource(ResourceOverlayDrawContext context)
+	public static bool PreDrawResource(ref ResourceOverlayDrawContext context)
 	{
 		bool result = true;
 
-		foreach (ModResourceOverlay overlay in overlays) {
-			result &= overlay.PreDrawResource(context);
+		foreach (ModResourceOverlay overlay in ResourceDisplaySetLoader.overlays) {
+			result &= overlay.PreDrawResource(ref context);
 		}
 
 		return result;
@@ -41,7 +18,7 @@ public static class ResourceOverlayLoader
 
 	public static void PostDrawResource(ResourceOverlayDrawContext context)
 	{
-		foreach (ModResourceOverlay overlay in overlays) {
+		foreach (ModResourceOverlay overlay in ResourceDisplaySetLoader.overlays) {
 			overlay.PostDrawResource(context);
 		}
 	}
@@ -52,7 +29,7 @@ public static class ResourceOverlayLoader
 	/// <param name="drawContext">The drawing context</param>
 	public static void DrawResource(ResourceOverlayDrawContext drawContext)
 	{
-		if (PreDrawResource(drawContext))
+		if (PreDrawResource(ref drawContext))
 			drawContext.Draw();
 		PostDrawResource(drawContext);
 	}
@@ -62,7 +39,7 @@ public static class ResourceOverlayLoader
 		bool result = true;
 		drawText = true;
 
-		foreach (ModResourceOverlay overlay in overlays) {
+		foreach (ModResourceOverlay overlay in ResourceDisplaySetLoader.overlays) {
 			result &= overlay.PreDrawResourceDisplay(snapshot, displaySet, drawingLife, ref textColor, out bool draw);
 			drawText &= draw;
 		}
@@ -72,7 +49,7 @@ public static class ResourceOverlayLoader
 
 	public static void PostDrawResourceDisplay(PlayerStatsSnapshot snapshot, IPlayerResourcesDisplaySet displaySet, bool drawingLife, Color textColor, bool drawText)
 	{
-		foreach (ModResourceOverlay overlay in overlays) {
+		foreach (ModResourceOverlay overlay in ResourceDisplaySetLoader.overlays) {
 			overlay.PostDrawResourceDisplay(snapshot, displaySet, drawingLife, textColor, drawText);
 		}
 	}
@@ -81,7 +58,7 @@ public static class ResourceOverlayLoader
 	{
 		bool result = true;
 
-		foreach (ModResourceOverlay overlay in overlays) {
+		foreach (ModResourceOverlay overlay in ResourceDisplaySetLoader.overlays) {
 			result &= overlay.DisplayHoverText(snapshot, displaySet, drawingLife);
 		}
 
