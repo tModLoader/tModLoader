@@ -4757,28 +4757,33 @@
  			aggro -= (int)((1f - stealth) * 750f);
  			if (stealthTimer > 0)
  				stealthTimer--;
-@@ -20973,6 +_,10 @@
+@@ -20973,6 +_,7 @@
  			float num26 = Utils.Remap(stealth, 1f, 0.75f, 1f, 0f);
  			rangedDamage += (1f - num26) * 0.5f;
  			rangedCrit += (int)((1f - num26) * 10f);
 +
-+			// Stealth knockback. Moved from GetWeaponKnockback
-+			GetKnockback(DamageClass.Ranged) *= 1f + (1f - num26) * 0.5f;
-+
  			aggro -= (int)((1f - num26) * 750f);
  			if (stealthTimer > 0)
  				stealthTimer--;
-@@ -20992,6 +_,10 @@
+@@ -20992,6 +_,7 @@
  
  				rangedDamage += (1f - stealth) * 0.8f;
  				rangedCrit += (int)((1f - stealth) * 20f);
 +
-+				// Stealth knockback. Moved from GetWeaponKnockback
-+				GetKnockback(DamageClass.Ranged) *= 1f + (1f - stealth) * 0.5f;
-+
  				aggro -= (int)((1f - stealth) * 1200f);
  				accRunSpeed *= 0.3f;
  				maxRunSpeed *= 0.3f;
+@@ -21036,6 +_,10 @@
+ 			stealth = 1f;
+ 		}
+ 
++		// Stealth knockback. Moved from GetWeaponKnockback
++		if (shroomiteStealth || setVortex)
++			GetKnockback(DamageClass.Ranged) *= 1f + (1f - stealth) * 0.5f;
++
+ 		if (manaSick)
+ 			magicDamage *= 1f - manaSickReduction;
+ 
 @@ -21044,9 +_,12 @@
  		else
  			magicDamage += manaHeat;

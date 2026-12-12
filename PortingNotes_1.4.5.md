@@ -130,7 +130,6 @@ Once all patches are fixed, these items need to be fixed or double checked:
 - Item 3852 Tome of Infinite Wisdom ItemCheck_OwnerOnlyCode changed. Does Item.useLimitPerAnimation still make sense?
 - 4953, 4952, 4956, 5669 ItemCheck_OwnerOnlyCode also changed, check if useLimitPerAnimation still makes sense. What about 6152?
 - Where should chlorophyteBladeCounter-- fit in the new ItemCheck_inner code.
-- Is the "// Stealth knockback. Moved from GetWeaponKnockback" change fine? It seems the Player.stealth value is being remapped, so moving this logic and applying it using the remapped value might be an issue.
 - Player.CollideWithNPCs changed, new parameters
 - Player.ApplyDamageToNPC changed, new parameters, new overloads
 - Double check that allDamage and allCrit are used in new armor set code
