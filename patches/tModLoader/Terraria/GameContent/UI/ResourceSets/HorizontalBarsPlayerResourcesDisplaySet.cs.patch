@@ -24,7 +24,7 @@
  		}
  
 +		Color color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-+		if (!ResourceDisplaySetLoader.PreDrawResourceDisplay(preparedSnapshot, this, true, ref color, out bool drawText))
++		if (!ResourceOverlayLoader.PreDrawResourceDisplay(preparedSnapshot, this, true, ref color, out bool drawText))
 +			goto SkipLifeDrawing;
 +
  		Vector2 vector = new Vector2(num3, num2);
@@ -54,12 +54,12 @@
 +		resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 +		resourceDrawSettings.DisplaySet = this;
 +		resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
-+		_hpHovered = isHovered && ResourceDisplaySetLoader.DisplayHoverText(preparedSnapshot, this, true);
++		_hpHovered = isHovered && ResourceOverlayLoader.DisplayHoverText(preparedSnapshot, this, true);
 +		SkipLifeDrawing:
 +
-+		ResourceDisplaySetLoader.PostDrawResourceDisplay(preparedSnapshot, this, true, color, drawText);
++		ResourceOverlayLoader.PostDrawResourceDisplay(preparedSnapshot, this, true, color, drawText);
 +		color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-+		if (!ResourceDisplaySetLoader.PreDrawResourceDisplay(preparedSnapshot, this, false, ref color, out drawText))
++		if (!ResourceOverlayLoader.PreDrawResourceDisplay(preparedSnapshot, this, false, ref color, out drawText))
 +			goto SkipManaDrawing;
 +
  		isHovered = false;
@@ -89,10 +89,10 @@
 +		resourceDrawSettings.StatsSnapshot = preparedSnapshot;
 +		resourceDrawSettings.DisplaySet = this;
 +		resourceDrawSettings.Draw(spriteBatch, ref isHovered, false);
-+		_mpHovered = isHovered && ResourceDisplaySetLoader.DisplayHoverText(preparedSnapshot, this, false);
++		_mpHovered = isHovered && ResourceOverlayLoader.DisplayHoverText(preparedSnapshot, this, false);
 +		SkipManaDrawing:
 +
-+		ResourceDisplaySetLoader.PostDrawResourceDisplay(preparedSnapshot, this, false, color, drawText);
++		ResourceOverlayLoader.PostDrawResourceDisplay(preparedSnapshot, this, false, color, drawText);
  	}
  
  	private static void DrawManaText(SpriteBatch spriteBatch)

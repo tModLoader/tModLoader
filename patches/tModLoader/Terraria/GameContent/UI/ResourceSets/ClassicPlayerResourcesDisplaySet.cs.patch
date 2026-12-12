@@ -41,7 +41,7 @@
 +		UIDisplay_LifePerHeart = snapshot.LifePerSegment;
 +		int num2 = snapshot.LifeFruitCount;
 +
-+		bool drawHearts = ResourceDisplaySetLoader.PreDrawResourceDisplay(snapshot, this, true, ref color, out bool drawText);
++		bool drawHearts = ResourceOverlayLoader.PreDrawResourceDisplay(snapshot, this, true, ref color, out bool drawText);
 +
 +		if (!drawText)
 +			goto SkipLifeText;
@@ -95,7 +95,7 @@
 +					ResourceIndex = i,
 +				};
 +
-+				ResourceDisplaySetLoader.DrawResource(drawContext);
++				ResourceOverlayLoader.DrawResource(drawContext);
 +				/*
  				if (num2 > 0) {
  					num2--;
@@ -109,7 +109,7 @@
  		}
 +
 +		SkipHearts:
-+		ResourceDisplaySetLoader.PostDrawResourceDisplay(snapshot, this, true, color, drawText);
++		ResourceOverlayLoader.PostDrawResourceDisplay(snapshot, this, true, color, drawText);
  	}
  
  	private void DrawMana()
@@ -128,7 +128,7 @@
 +
 +		UIDisplay_ManaPerStar = snapshot.ManaPerSegment;
 +
-+		bool drawStars = ResourceDisplaySetLoader.PreDrawResourceDisplay(snapshot, this, false, ref color, out bool drawText);
++		bool drawStars = ResourceOverlayLoader.PreDrawResourceDisplay(snapshot, this, false, ref color, out bool drawText);
 +
 +		if (!drawText)
 +			goto SkipManaText;
@@ -170,14 +170,14 @@
 +				ResourceIndex = i,
 +			};
 +
-+			ResourceDisplaySetLoader.DrawResource(drawContext);
++			ResourceOverlayLoader.DrawResource(drawContext);
 +			/*
  			spriteBatch.Draw(TextureAssets.Mana.Value, new Vector2(775 + UI_ScreenAnchorX, (float)(30 + TextureAssets.Mana.Height() / 2) + ((float)TextureAssets.Mana.Height() - (float)TextureAssets.Mana.Height() * num3) / 2f + (float)(28 * (i - 1))), new Rectangle(0, 0, TextureAssets.Mana.Width(), TextureAssets.Mana.Height()), new Color(num2, num2, num2, a), 0f, new Vector2(TextureAssets.Mana.Width() / 2, TextureAssets.Mana.Height() / 2), num3, SpriteEffects.None, 0f);
 +			*/
  		}
 +
 +		SkipStars:
-+		ResourceDisplaySetLoader.PostDrawResourceDisplay(snapshot, this, false, color, drawText);
++		ResourceOverlayLoader.PostDrawResourceDisplay(snapshot, this, false, color, drawText);
  	}
  
  	public void TryToHover()
@@ -204,7 +204,7 @@
 +		/*
  		if (mouseScreen.X > (float)(500 + UI_ScreenAnchorX) && mouseScreen.X < (float)(500 + num + UI_ScreenAnchorX) && mouseScreen.Y > 32f && mouseScreen.Y < (float)(32 + TextureAssets.Heart.Height() + num2))
 +		*/
-+		if (mouseScreen.X > (float)(500 + UI_ScreenAnchorX) && mouseScreen.X < (float)(500 + num + UI_ScreenAnchorX) && mouseScreen.Y > 32f && mouseScreen.Y < (float)(32 + TextureAssets.Heart.Height() + num2) && ResourceDisplaySetLoader.DisplayHoverText(snapshot, this, true))
++		if (mouseScreen.X > (float)(500 + UI_ScreenAnchorX) && mouseScreen.X < (float)(500 + num + UI_ScreenAnchorX) && mouseScreen.Y > 32f && mouseScreen.Y < (float)(32 + TextureAssets.Heart.Height() + num2) && ResourceOverlayLoader.DisplayHoverText(snapshot, this, true))
  			CommonResourceBarMethods.DrawLifeMouseOver();
  
  		num = 24;
@@ -215,7 +215,7 @@
 +		*/
 +
 +		num2 = 28 * snapshot.AmountOfManaStars;
-+		if (mouseScreen.X > (float)(762 + UI_ScreenAnchorX) && mouseScreen.X < (float)(762 + num + UI_ScreenAnchorX) && mouseScreen.Y > 30f && mouseScreen.Y < (float)(30 + num2) && ResourceDisplaySetLoader.DisplayHoverText(snapshot, this, false))
++		if (mouseScreen.X > (float)(762 + UI_ScreenAnchorX) && mouseScreen.X < (float)(762 + num + UI_ScreenAnchorX) && mouseScreen.Y > 30f && mouseScreen.Y < (float)(30 + num2) && ResourceOverlayLoader.DisplayHoverText(snapshot, this, false))
  			CommonResourceBarMethods.DrawManaMouseOver();
  	}
  }

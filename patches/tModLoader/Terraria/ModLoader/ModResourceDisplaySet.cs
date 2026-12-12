@@ -60,14 +60,14 @@ public abstract class ModResourceDisplaySet : ModType, IPlayerResourcesDisplaySe
 		PreDrawResources(stats);
 
 		Color color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-		if (ResourceDisplaySetLoader.PreDrawResourceDisplay(stats, this, true, ref color, out bool drawText))
+		if (ResourceOverlayLoader.PreDrawResourceDisplay(stats, this, true, ref color, out bool drawText))
 			DrawLife(Main.spriteBatch);
-		ResourceDisplaySetLoader.PostDrawResourceDisplay(stats, this, true, color, drawText);
+		ResourceOverlayLoader.PostDrawResourceDisplay(stats, this, true, color, drawText);
 
 		color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-		if (ResourceDisplaySetLoader.PreDrawResourceDisplay(stats, this, false, ref color, out drawText))
+		if (ResourceOverlayLoader.PreDrawResourceDisplay(stats, this, false, ref color, out drawText))
 			DrawMana(Main.spriteBatch);
-		ResourceDisplaySetLoader.PostDrawResourceDisplay(stats, this, false, color, drawText);
+		ResourceOverlayLoader.PostDrawResourceDisplay(stats, this, false, color, drawText);
 	}
 
 	/// <summary>

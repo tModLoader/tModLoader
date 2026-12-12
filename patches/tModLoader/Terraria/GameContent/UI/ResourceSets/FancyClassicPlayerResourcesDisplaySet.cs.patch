@@ -26,7 +26,7 @@
  	private void DrawLifeBar(SpriteBatch spriteBatch)
  	{
 +		Color color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-+		if (!ResourceDisplaySetLoader.PreDrawResourceDisplay(preparedSnapshot, this, true, ref color, out bool drawText))
++		if (!ResourceOverlayLoader.PreDrawResourceDisplay(preparedSnapshot, this, true, ref color, out bool drawText))
 +			goto SkipDrawing;
 +
  		Vector2 vector = new Vector2(Main.screenWidth - 300 + 4, 15f);
@@ -83,10 +83,10 @@
 -		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
 -		_hoverLife = isHovered;
 +		resourceDrawSettings.Draw(spriteBatch, ref isHovered, true);
-+		_hoverLife = isHovered && ResourceDisplaySetLoader.DisplayHoverText(preparedSnapshot, this, true);
++		_hoverLife = isHovered && ResourceOverlayLoader.DisplayHoverText(preparedSnapshot, this, true);
 +
 +		SkipDrawing:
-+		ResourceDisplaySetLoader.PostDrawResourceDisplay(preparedSnapshot, this, true, color, drawText);
++		ResourceOverlayLoader.PostDrawResourceDisplay(preparedSnapshot, this, true, color, drawText);
  	}
  
  	private static void DrawLifeBarText(SpriteBatch spriteBatch, Vector2 topLeftAnchor)
@@ -95,7 +95,7 @@
  	private void DrawManaBar(SpriteBatch spriteBatch)
  	{
 +		Color color = new Color(Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor, Main.mouseTextColor);
-+		if (!ResourceDisplaySetLoader.PreDrawResourceDisplay(preparedSnapshot, this, false, ref color, out bool drawText))
++		if (!ResourceOverlayLoader.PreDrawResourceDisplay(preparedSnapshot, this, false, ref color, out bool drawText))
 +			goto SkipDrawing;
 +
  		Vector2 vector = new Vector2(Main.screenWidth - 40, 22f);
@@ -124,10 +124,10 @@
 -		resourceDrawSettings.Draw(spriteBatch, ref isHovered);
 -		_hoverMana = isHovered;
 +		resourceDrawSettings.Draw(spriteBatch, ref isHovered, false);
-+		_hoverMana = isHovered && ResourceDisplaySetLoader.DisplayHoverText(preparedSnapshot, this, false);
++		_hoverMana = isHovered && ResourceOverlayLoader.DisplayHoverText(preparedSnapshot, this, false);
 +
 +		SkipDrawing:
-+		ResourceDisplaySetLoader.PostDrawResourceDisplay(preparedSnapshot, this, false, color, drawText);
++		ResourceOverlayLoader.PostDrawResourceDisplay(preparedSnapshot, this, false, color, drawText);
  	}
  
  	private static void DrawManaText(SpriteBatch spriteBatch)

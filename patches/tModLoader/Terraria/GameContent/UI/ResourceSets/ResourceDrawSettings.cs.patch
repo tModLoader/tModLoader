@@ -57,7 +57,7 @@
 +				ResourceIndex = elementIndex + ResourceIndexOffset,
 +			};
 +
-+			ResourceDisplaySetLoader.DrawResource(drawContext);
++			ResourceOverlayLoader.DrawResource(drawContext);
 +
 +			/*
  			spriteBatch.Draw(texture.Value, position, rectangle, Color.White, 0f, origin, drawScale, SpriteEffects.None, 0f);
