@@ -1783,6 +1783,7 @@ Mods: {
 			{$CommonItemTooltip.IncreasesMaxExampleResourceBy@1}
 			'''
 		Liquids.ExampleLiquid.DisplayName: Example Liquid
+		MinimapFrames.ExampleMinimapFrame.DisplayName: Example Mod
 	}
 }
 
