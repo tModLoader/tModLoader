@@ -76,7 +76,8 @@ Armor, accessories and dyes can now be shared to other loadouts via favoriting, 
 
 ### Grappling Hook Limits
 
-Use `(ModProjectile|GlobalProjectile).ModifyGrappleLimits` to adjust the vanilla shared launch allowance and replacement threshold. These limits count all of the player's grappling hook types. `CanUseGrapple` keeps its existing override behavior, while `NumGrappleHooks` controls attachment limits. Keep custom counting when limits should apply only to a specific type.
+`ProjectileID.Sets.SingleGrappleHook` has been replaced with `GrappleLaunchBudget` and `GrappleReplacementThreshold`, set both to 1 to mimic the old set's behavior.
+You can also now use `(ModProjectile|GlobalProjectile).ModifyGrappleLimits` to dynamically adjust the vanilla shared launch allowance and replacement threshold. These limits count all of the player's grappling hook types. `CanUseGrapple` keeps its existing override behavior, while `NumGrappleHooks` controls attachment limits. Keep custom counting when limits should apply only to a specific type.
 
 ### Projectile Draw Changes
 
