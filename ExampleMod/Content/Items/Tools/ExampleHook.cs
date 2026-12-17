@@ -39,15 +39,13 @@ namespace ExampleMod.Content.Items.Tools
 			chainTexture = ModContent.Request<Texture2D>("ExampleMod/Content/Items/Tools/ExampleHookChain");
 		}
 
-		/*
 		public override void SetStaticDefaults() {
-			// If you wish for your hook projectile to have ONE copy of it PER player, uncomment this section.
-			ProjectileID.Sets.SingleGrappleHook[Type] = true;
+			ProjectileID.Sets.GrappleLaunchBudget[Type] = 1;
+			ProjectileID.Sets.GrappleReplacementThreshold[Type] = 1;
 		}
-		*/
-
 		public override void SetDefaults() {
-			Projectile.CloneDefaults(ProjectileID.GemHookAmethyst); // Copies the attributes of the Amethyst hook's projectile.
+			 // Copies the attributes of the Amethyst hook's projectile.
+			Projectile.CloneDefaults(ProjectileID.GemHookAmethyst);
 		}
 
 		// Use this hook for hooks that can have multiple hooks mid-flight: Dual Hook, Web Slinger, Fish Hook, Static Hook, Lunar Hook.

@@ -1968,21 +1968,46 @@
  	}
  
  	public void QuickGrapple()
-@@ -4472,7 +_,10 @@
+@@ -4455,36 +_,57 @@
+ 			}
+ 		}
+ 
++		/*
+ 		int num7 = 3;
+ 		int num8 = 999;
++		*/
++		int num7 = ProjectileID.Sets.GrappleLaunchBudget[num2];
++		int num8 = ProjectileID.Sets.GrappleReplacementThreshold[num2];
++		/*
+ 		if (num2 == 73) {
+ 			num7 = 2;
+ 		}
+ 		else if (num2 == 372) {
+ 			num7 = 3;
+ 		}
++		// Patch context (GrappleLaunchBudget, GrappleReplacementThreshold)
+ 		else if (num2 == 165) {
+ 			num7 = 8;
+ 		}
+ 		else if (num2 == 652) {
+ 			num7 = 2;
+ 		}
++		// Patch context (GrappleLaunchBudget, GrappleReplacementThreshold)
  		else if (num2 == 646) {
  			num7 = 4;
  		}
-+ 		/*
++		// Patch context (GrappleLaunchBudget, GrappleReplacementThreshold)
  		else if (num2 == 13 || num2 == 315 || (num2 >= 230 && num2 <= 235) || num2 == 331 || num2 == 753 || num2 == 865 || num2 == 935) {
-+		*/
-+		else if (ProjectileID.Sets.SingleGrappleHook[num2]) {
  			num7 = 1;
  			num8 = 1;
  		}
-@@ -4481,10 +_,21 @@
++		// Patch context (GrappleLaunchBudget, GrappleReplacementThreshold)
+ 		else if (num2 == 256) {
+ 			num7 = 2;
  			num8 = 2;
  		}
- 
++		*/
++
 +		ProjectileLoader.ModifyGrappleLimits(num2, this, ref num7, ref num8);
 +
 +		if (ProjectileLoader.CanUseGrapple(num2, this) is bool modCanGrapple) {
@@ -1991,7 +2016,7 @@
 +			else
 +				goto PostVanillaGrappleLimitCheck;
 +		}
-+
+ 
  		num7 = Math.Max(1, num7 - num6);
  		if (num5 >= num7)
  			return;

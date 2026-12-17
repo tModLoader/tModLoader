@@ -25,13 +25,12 @@ internal class ExampleSharedHookProjectile : ModProjectile
 {
 	public override string Texture => $"Terraria/Images/Projectile_{ProjectileID.GemHookAmethyst}";
 
+	public override void SetStaticDefaults() {
+		ProjectileID.Sets.GrappleLaunchBudget[Type] = 4;
+		// ProjectileID.Sets.GrappleReplacementThreshold[Type] = 999;
+	}
 	public override void SetDefaults() {
 		Projectile.CloneDefaults(ProjectileID.GemHookAmethyst);
-	}
-
-	public override void ModifyGrappleLimits(Player player, ref int launchBudget, ref int replacementThreshold) {
-		// Uses vanilla's shared count, unlike ExampleHook's same-type count.
-		launchBudget = 4;
 	}
 
 	public override void NumGrappleHooks(Player player, ref int numHooks) {
