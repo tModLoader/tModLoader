@@ -40,25 +40,27 @@ namespace ExampleMod.Content.Items.Tools
 		}
 
 		public override void SetStaticDefaults() {
-			ProjectileID.Sets.GrappleLaunchBudget[Type] = 1;
-			ProjectileID.Sets.GrappleReplacementThreshold[Type] = 1;
+			// This is the maximum amount of hooks that can be launched out.
+			ProjectileID.Sets.GrappleLaunchBudget[Type] = 3;
+			// This is the amount of hooks that must exist for older ones to start getting replaced.
+			// Set to a very high number like 999 to disable this behavior.
+			ProjectileID.Sets.GrappleReplacementThreshold[Type] = 2;
 		}
 		public override void SetDefaults() {
-			 // Copies the attributes of the Amethyst hook's projectile.
+			// Copies the attributes of the Amethyst hook's projectile.
 			Projectile.CloneDefaults(ProjectileID.GemHookAmethyst);
 		}
 
-		// Use this hook for hooks that can have multiple hooks mid-flight: Dual Hook, Web Slinger, Fish Hook, Static Hook, Lunar Hook.
-		public override bool? CanUseGrapple(Player player) {
-			int hooksOut = 0;
-			foreach (var projectile in Main.ActiveProjectiles) {
-				if (projectile.owner == Main.myPlayer && projectile.type == Projectile.type) {
-					hooksOut++;
-				}
+		// You can modify grappling hook parameters dynamically.
+		// Uncomment this block to make the hook act differently at night.
+		/*
+		public override void ModifyGrappleLimits(Player player, ref int launchBudget, ref int replacementThreshold) {
+			if (!Main.dayTime) {
+				launchBudget = 50;
+				replacementThreshold = 999;
 			}
-
-			return hooksOut <= 2;
 		}
+		*/
 
 		// Use this to kill oldest hook. For hooks that kill the oldest when shot, not when the newest latches on: Like SkeletronHand
 		// You can also change the projectile like: Dual Hook, Lunar Hook
