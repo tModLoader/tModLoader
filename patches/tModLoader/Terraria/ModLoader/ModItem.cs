@@ -108,7 +108,10 @@ public abstract class ModItem : ModType<Item, ModItem>, ILocalizedModType
 		var autoloadEquip = GetType().GetAttribute<AutoloadEquip>();
 		if (autoloadEquip != null) {
 			foreach (var equip in autoloadEquip.equipTypes) {
-				EquipLoader.AddEquipTexture(Mod, $"{Texture}_{equip}", equip, this);
+				if (equip == EquipType.Voice)
+					EquipLoader.AddVoiceSlot(Mod, this);
+				else
+					EquipLoader.AddEquipTexture(Mod, $"{Texture}_{equip}", equip, this);
 			}
 		}
 
@@ -1628,5 +1631,39 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	/// <param name="overrideCanPlace">Indicates if the tile can be placed</param>
 	public virtual void OverridePlacementTile(int i, int j, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace)
 	{
+	}
+
+	/// <summary>
+	/// If set with <c>[AutoloadEquip(EquipType.Voice)]</c>, then the sound the player makes when taking damage can be overridden.
+	/// <br/> Return <see langword="false"/> to prevent other hurt sounds from playing.
+	/// <br/><br/> For a more generic hook, use <seealso cref="ModPlayer.PlayerHurtSound"/>.
+	/// <para> This method is not instanced.</para>
+	/// </summary>
+	/// <param name="entity"> The entity that created the sound. It could be a <see cref="Player"/> or an <see cref="NPC"/>.
+	/// <br/> If one type is specifically needed, use pattern matching to check if the entity is that type.
+	///	<para> Players with the accessory equipped and Slimes that carry this item will use this hook to play the sound.</para>
+	/// </param>
+	/// <param name="soundPosition"> The position that the sound should be played at.
+	/// <br/> Use this position to play the sound "globally" for the client so it doesn't pan while the player is moving.</param>
+	/// <returns>Returns <see langword="true"/> by default.</returns>
+	public virtual bool VoiceItemHurtSoundOverride(Entity entity, Vector2 soundPosition)
+	{
+		return true;
+	}
+
+	/// <summary>
+	/// If set with <c>[AutoloadEquip(EquipType.Voice)]</c>, then the sound the player makes when dying can be overridden.
+	/// <br/> Return <see langword="false"/> to prevent other hurt sounds from playing.
+	/// <br/><br/> For a more generic hook, use <seealso cref="ModPlayer.PlayerDeathSound"/>.
+	/// <para> This method is not instanced.</para>
+	/// </summary>
+	/// <param name="entity"> The entity that created the sound. It could be a <see cref="Player"/> or an <see cref="NPC"/>.
+	/// <br/> If one type is specifically needed, use pattern matching to check if the entity is that type.
+	///	<para> Players with the accessory equipped and Slimes that carry this item will use this hook to play the sound.</para>
+	/// </param>
+	/// <returns><see langword="true"/> by default.</returns>
+	public virtual bool VoiceItemDeathSoundOverride(Entity entity)
+	{
+		return true;
 	}
 }
