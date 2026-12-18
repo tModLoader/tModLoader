@@ -75,4 +75,11 @@ public class GlobalItemTest : GlobalItem
 	public override void GetHealLife(Item item, Player player, bool quickHeal, bool tooltip, ref int healValue) { }
 
 	public override void GetHealMana(Item item, Player player, bool quickHeal, bool tooltip, ref int healValue) { }
+
+	public override bool PrePickup(WorldItem item, Player player)/* tModPorter Note: Concider using the new OnPickup hook if you don't need to modify item pickup */ { return true; }
+
+#if COMPILE_ERROR
+	// Intermediary (pre-1.4.5 release)
+	public override bool PrePickup(WorldItem item, Player player)/* tModPorter Note: Concider using the new OnPickup hook if you don't need to modify item pickup */ { return true; }
+#endif
 }
