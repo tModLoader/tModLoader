@@ -1,15 +1,14 @@
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using Terraria.GameContent;
 using Terraria.ID;
-using Terraria.Localization;
+using Terraria.ModLoader.Config;
 using Terraria.ModLoader.Default;
-using Terraria.ModLoader.UI;
 using Terraria.UI;
 
-namespace Terraria.ModLoader.Config.UI;
+namespace Terraria.ModLoader.UI.Config;
 
 internal class BuffDefinitionElement : DefinitionElement<BuffDefinition>
 {
