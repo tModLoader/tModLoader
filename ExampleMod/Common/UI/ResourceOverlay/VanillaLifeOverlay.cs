@@ -1,89 +1,66 @@
 ﻿using ExampleMod.Common.Players;
+using ExampleMod.Common.UI.ExampleDisplaySets;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
-using System.Collections.Generic;
 using Terraria;
-using Terraria.GameContent;
+using Terraria.GameContent.UI.ResourceSets;
 using Terraria.ModLoader;
 
 namespace ExampleMod.Common.UI.ResourceOverlay
 {
 	public class VanillaLifeOverlay : ModResourceOverlay
 	{
-		// This field is used to cache vanilla assets used in the CompareAssets helper method further down in this file
-		private Dictionary<string, Asset<Texture2D>> vanillaAssetCache = new();
-
 		// These fields are used to cache the result of ModContent.Request<Texture2D>()
 		private Asset<Texture2D> heartTexture, fancyPanelTexture, barsFillingTexture, barsPanelTexture;
 
 		public override void PostDrawResource(ResourceOverlayDrawContext context) {
-			Asset<Texture2D> asset = context.texture;
-
-			string fancyFolder = "Images/UI/PlayerResourceSets/FancyClassic/";
-			string barsFolder = "Images/UI/PlayerResourceSets/HorizontalBars/";
-
-			bool drawingBarsPanels = CompareAssets(asset, barsFolder + "HP_Panel_Middle");
-
 			int exampleFruits = Main.LocalPlayer.GetModPlayer<ExampleStatIncreasePlayer>().exampleLifeFruits;
 
-			// Life resources are drawn over in groups of two
-			if (context.resourceNumber >= 2 * exampleFruits)
+			if (context.Type != ResourceType.Health)
 				return;
 
-			// NOTE: CompareAssets is defined below this method's body
-			if (asset == TextureAssets.Heart || asset == TextureAssets.Heart2) {
-				// Draw over the Classic hearts
-				DrawClassicFancyOverlay(context);
+			heartTexture ??= ModContent.Request<Texture2D>("ExampleMod/Common/UI/ResourceOverlay/ClassicLifeOverlay");
+			barsFillingTexture ??= ModContent.Request<Texture2D>("ExampleMod/Common/UI/ResourceOverlay/BarsLifeOverlay_Fill");
+
+			bool classic = context.DisplaySet is ClassicPlayerResourcesDisplaySet or FancyClassicPlayerResourcesDisplaySet;
+			bool bars = context.DisplaySet is HorizontalBarsPlayerResourcesDisplaySet or ExampleReversedBarsDisplay;
+
+			// Life resources are drawn over in groups of two
+			if (context.ResourceIndex - context.ResourceStart > 2 * exampleFruits)
+				return;
+
+			if (context.Filled && classic) {
+				// Draw over the Classic & Fancy hearts
+				context.Data.texture = heartTexture.Value;
+				context.Draw();
 			}
-			else if (CompareAssets(asset, fancyFolder + "Heart_Fill") || CompareAssets(asset, fancyFolder + "Heart_Fill_B")) {
-				// Draw over the Fancy hearts
-				DrawClassicFancyOverlay(context);
+			else if (context.Filled && bars) {
+				// Draw over the Bars hearts
+				context.Data.texture = barsFillingTexture.Value;
+				context.Draw();
 			}
-			else if (CompareAssets(asset, barsFolder + "HP_Fill") || CompareAssets(asset, barsFolder + "HP_Fill_Honey")) {
-				// Draw over the Bars life bars
-				DrawBarsOverlay(context);
-			}
-			else if (CompareAssets(asset, fancyFolder + "Heart_Left") || CompareAssets(asset, fancyFolder + "Heart_Middle") || CompareAssets(asset, fancyFolder + "Heart_Right") || CompareAssets(asset, fancyFolder + "Heart_Right_Fancy") || CompareAssets(asset, fancyFolder + "Heart_Single_Fancy")) {
+			else if (!context.Filled && classic) {
 				// Draw over the Fancy heart panels
 				DrawFancyPanelOverlay(context);
 			}
-			else if (drawingBarsPanels) {
+			else if (!context.Filled && bars && context.Name is "HP_Panel_Middle") {
 				// Draw over the Bars middle life panels
 				DrawBarsPanelOverlay(context);
 			}
 		}
 
-		private bool CompareAssets(Asset<Texture2D> existingAsset, string compareAssetPath) {
-			// This is a helper method for checking if a certain vanilla asset was drawn
-			if (!vanillaAssetCache.TryGetValue(compareAssetPath, out var asset))
-				asset = vanillaAssetCache[compareAssetPath] = Main.Assets.Request<Texture2D>(compareAssetPath);
-
-			return existingAsset == asset;
-		}
-
-		private void DrawClassicFancyOverlay(ResourceOverlayDrawContext context) {
-			// Draw over the Classic / Fancy hearts
-			// "context" contains information used to draw the resource
-			// If you want to draw directly on top of the vanilla hearts, just replace the texture and have the context draw the new texture
-			context.texture = heartTexture ??= ModContent.Request<Texture2D>("ExampleMod/Common/UI/ResourceOverlay/ClassicLifeOverlay");
-			context.Draw();
-		}
-
 		// Drawing over the panel backgrounds is not required.
 		// This example just showcases changing the "inner" part of the heart panels to more closely resemble the example life fruit.
 		private void DrawFancyPanelOverlay(ResourceOverlayDrawContext context) {
-			// Draw over the Fancy heart panels
-			string fancyFolder = "Images/UI/PlayerResourceSets/FancyClassic/";
-
 			// The original position refers to the entire panel slice.
 			// However, since this overlay only modifies the "inner" portion of the slice (aka the part behind the heart),
 			// the position should be modified to compensate for the sprite size difference
 			Vector2 positionOffset;
 
-			if (context.resourceNumber == context.snapshot.AmountOfLifeHearts - 1) {
+			if (context.ResourceIndex - context.ResourceStart == context.Snapshot.AmountOfLifeHearts - 1) {
 				// Final panel to draw has a special "Fancy" variant.  Determine whether it has panels to the left of it
-				if (CompareAssets(context.texture, fancyFolder + "Heart_Single_Fancy")) {
+				if (context.Name is "Heart_Single_Fancy") {
 					// First and only panel in this panel's row
 					positionOffset = new Vector2(8, 8);
 				}
@@ -93,11 +70,11 @@ namespace ExampleMod.Common.UI.ResourceOverlay
 					positionOffset = new Vector2(8, 8);
 				}
 			}
-			else if (CompareAssets(context.texture, fancyFolder + "Heart_Left")) {
+			else if (context.Name is "Heart_Left") {
 				// First panel in this row
 				positionOffset = new Vector2(4, 4);
 			}
-			else if (CompareAssets(context.texture, fancyFolder + "Heart_Middle")) {
+			else if (context.Name is "Heart_Middle") {
 				// Any panel that has a panel to its left AND right
 				positionOffset = new Vector2(0, 4);
 			}
@@ -109,18 +86,11 @@ namespace ExampleMod.Common.UI.ResourceOverlay
 
 			// "context" contains information used to draw the resource
 			// If you want to draw directly on top of the vanilla hearts, just replace the texture and have the context draw the new texture
-			context.texture = fancyPanelTexture ??= ModContent.Request<Texture2D>("ExampleMod/Common/UI/ResourceOverlay/FancyLifeOverlay_Panel");
+			fancyPanelTexture ??= ModContent.Request<Texture2D>("ExampleMod/Common/UI/ResourceOverlay/FancyLifeOverlay_Panel");
+			context.Data.texture = fancyPanelTexture.Value;
 			// Due to the replacement texture and the vanilla texture having different dimensions, the source needs to also be modified
-			context.source = context.texture.Frame();
-			context.position += positionOffset;
-			context.Draw();
-		}
-
-		private void DrawBarsOverlay(ResourceOverlayDrawContext context) {
-			// Draw over the Bars life bars
-			// "context" contains information used to draw the resource
-			// If you want to draw directly on top of the vanilla bars, just replace the texture and have the context draw the new texture
-			context.texture = barsFillingTexture ??= ModContent.Request<Texture2D>("ExampleMod/Common/UI/ResourceOverlay/BarsLifeOverlay_Fill");
+			context.Data.sourceRect = null;
+			context.Data.position += positionOffset;
 			context.Draw();
 		}
 
@@ -130,13 +100,15 @@ namespace ExampleMod.Common.UI.ResourceOverlay
 			// Draw over the Bars middle life panels
 			// "context" contains information used to draw the resource
 			// If you want to draw directly on top of the vanilla bar panels, just replace the texture and have the context draw the new texture
-			context.texture = barsPanelTexture ??= ModContent.Request<Texture2D>("ExampleMod/Common/UI/ResourceOverlay/BarsLifeOverlay_Panel");
+			barsPanelTexture ??= ModContent.Request<Texture2D>("ExampleMod/Common/UI/ResourceOverlay/BarsLifeOverlay_Panel");
+
+			context.Data.texture = barsPanelTexture.Value;
 			// Due to the replacement texture and the vanilla texture having different heights, the source needs to also be modified
-			context.source = context.texture.Frame();
+			context.Data.sourceRect = null;
 			// The original position refers to the entire panel slice.
 			// However, since this overlay only modifies the "inner" portion of the slice (aka the part behind the bar filling),
 			// the position should be modified to compensate for the sprite size difference
-			context.position.Y += 6;
+			context.Data.position.Y += 6;
 			context.Draw();
 		}
 	}

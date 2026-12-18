@@ -18,7 +18,7 @@ partial class PlayerResourceSetsManager
 		if (Main.dedServ)
 			return;
 
-		foreach (ModResourceDisplaySet display in ResourceDisplaySetLoader.moddedDisplaySets) {
+		foreach (ModResourceDisplaySet display in ResourceDisplaySetLoader.displaySets) {
 			string key = display.ConfigKey;
 			_sets[key] = display;
 			accessKeys.Add(key);
