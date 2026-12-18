@@ -2778,7 +2778,7 @@
  		float num5 = ambientLavafallStrength + ambientLavaStrength;
 +		// Vanilla uses the above local for adjusting lava sounds' volume, but only uses lavafall strength when checking if the sound should be playing at all.
 +		// This has been confirmed as intentional.
-+		float usedLavaVolume = ambientLavaStrength > 0f
++		float usedLavaVolume = ambientLavafallStrength > 0f
 +			? MathHelper.Clamp(num5 / 50f, 0f, 1f)
 +			: 0f;
 +
