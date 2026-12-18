@@ -649,8 +649,9 @@ public static class ModNet
 		}
 		catch { }
 
+		// length doesn't include the 2 byte packet length header, but ModPacket.Send counts it, so add it here to match
 		if (Main.netMode == 1 && id >= 0)
-			ModNetDiagnosticsUI.CountReadMessage(id, length);
+			ModNetDiagnosticsUI.CountReadMessage(id, length + 2);
 	}
 
 	internal static void SetModNetDiagnosticsUI(IEnumerable<Mod> mods)
