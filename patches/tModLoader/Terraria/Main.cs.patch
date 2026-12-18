@@ -2717,12 +2717,26 @@
  			cloudBGActive = rand.Next(num2 * 3, num * 2);
  			if (netMode == 2)
  				NetMessage.SendData(7);
-@@ -12136,6 +_,9 @@
+@@ -12136,6 +_,23 @@
  		}
  	}
  
 +	// Added by TML, used below.
 +	private static SlotId waterfallSoundSlot, lavafallSoundSlot;
++
++	internal static void StopWaterfallAmbienceAudio()
++	{
++		SoundEngine.TryGetActiveSound(waterfallSoundSlot, out var waterfallSound);
++		SoundEngine.TryGetActiveSound(lavafallSoundSlot, out var lavafallSound);
++		waterfallSoundSlot = SlotId.Invalid;
++		lavafallSoundSlot = SlotId.Invalid;
++
++		if (waterfallSound != null && waterfallSound.Style.IsTheSameAs(SoundID.Waterfall))
++			waterfallSound.Stop();
++
++		if (lavafallSound != null && lavafallSound.Style.IsTheSameAs(SoundID.Lavafall))
++			lavafallSound.Stop();
++	}
 +
  	public static void Ambience()
  	{
