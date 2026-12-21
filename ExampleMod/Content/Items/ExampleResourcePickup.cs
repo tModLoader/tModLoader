@@ -29,7 +29,7 @@ namespace ExampleMod.Content.Items
 			Item.maxStack = 1; // This makes sure that if multiple drop close together, they avoid merging together, thus still providing the effects individually
 		}
 
-		public override bool OnPickup(WorldItem item, Player player) {
+		public override bool PrePickup(WorldItem item, Player player) {
 			// When the item is picked up, heal the player's ExampleResource stat and spawn and sync the corresponding CombatText
 			player.GetModPlayer<ExampleResourcePlayer>().HealExampleResource(ExampleResourceHealAmount);
 

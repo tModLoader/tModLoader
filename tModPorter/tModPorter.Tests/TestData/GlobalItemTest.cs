@@ -58,4 +58,9 @@ public class GlobalItemTest : GlobalItem
 	public override void GetHealLife(Item item, Player player, bool quickHeal, ref int healValue) { }
 
 	public override void GetHealMana(Item item, Player player, bool quickHeal, ref int healValue) { }
+
+	public override bool OnPickup(Item item, Player player) { return true; }
+
+	// Intermediary (pre-1.4.5 release)
+	public override bool OnPickup(WorldItem item, Player player) { return true; }
 }

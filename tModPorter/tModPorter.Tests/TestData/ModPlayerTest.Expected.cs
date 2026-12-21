@@ -123,4 +123,11 @@ public class ModPlayerTest : ModPlayer
 	{
 		panFactor = 0.5f;
 	}
+
+	public override bool PrePickup(WorldItem item)/* tModPorter Note: Concider using the new OnPickup hook if you don't need to modify item pickup */ { return true; }
+
+#if COMPILE_ERROR
+	// Intermediary (pre-1.4.5 release)
+	public override bool PrePickup(WorldItem item)/* tModPorter Note: Concider using the new OnPickup hook if you don't need to modify item pickup */ { return true; }
+#endif
 }

@@ -312,9 +312,16 @@ public static class CombinedHooks
 		EquipLoader.EquipFrameEffects(player);
 	}
 
-	public static bool OnPickup(WorldItem item, Player player)
+	public static bool PrePickup(WorldItem item, Player player)
 	{
-		return ItemLoader.OnPickup(item, player) && PlayerLoader.OnPickup(player, item);
+		return ItemLoader.PrePickup(item, player) && PlayerLoader.PrePickup(player, item);
+	}
+
+	// Note: Has to be called before DoCoins in order to get correct item type and stack values
+	public static void OnPickup(Item item, Player player, int numTransferred)
+	{
+		ItemLoader.OnPickup(item, player, numTransferred);
+		PlayerLoader.OnPickup(player, item, numTransferred);
 	}
 
 	public static bool CanBeTeleportedTo(Player player, Vector2 teleportPosition, int i, int j, string context)
