@@ -17,15 +17,15 @@ public struct ResourceOverlayDrawContext
 	public DrawData Data;
 
 	/// <summary>
-	/// Which resource is being drawn
+	/// If health is being drawn, false if drawing mana
 	/// </summary>
-	public ResourceType Type { get; init; }
+	public bool DrawingLife { get; init; }
 
 	/// <summary>
 	/// If the texture being drawn is a 'filled' texture, meaning it represents
 	/// the actual health value is not a 'framing' texture
 	/// </summary>
-	public bool Filled;
+	public bool Filled { get; init; }
 
 	public int ResourceStart { get; init; }
 	public int ResourceCount { get; init; }
@@ -45,9 +45,9 @@ public struct ResourceOverlayDrawContext
 	/// <summary>
 	/// The original path of the texture
 	/// </summary>
-	public string FullName { get; init; }
+	public string TexturePath { get; init; }
 
-	public string Name => Path.GetFileName(FullName);
+	public string Name => Path.GetFileName(TexturePath);
 
 	public void Draw()
 	{
