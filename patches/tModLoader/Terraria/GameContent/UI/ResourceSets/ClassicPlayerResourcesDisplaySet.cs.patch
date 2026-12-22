@@ -75,7 +75,7 @@
  
  			int a = (int)((double)num5 * 0.9);
  			if (!localPlayer.ghost) {
-+				var heartTexture = num2 > 0 ? TextureAssets.Heart2 : TextureAssets.Heart; // "Heart2" : "Heart"
++				var heartTexture = num2 > 0 ? TextureAssets.Heart2 : TextureAssets.Heart;
 +				if (num2 > 0)
 +					num2--;
 +
@@ -162,7 +162,7 @@
 +				Snapshot = snapshot,
 +				Data = data,
 +				DisplaySet = this,
-+				FullName = TextureAssets.Mana.Name, // "Mana"
++				FullName = TextureAssets.Mana.Name,
 +				Filled = true,
 +				Type = ResourceType.Mana,
 +				ResourceStart = 1,
