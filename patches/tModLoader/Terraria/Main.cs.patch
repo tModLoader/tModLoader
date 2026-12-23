@@ -479,7 +479,7 @@
  	private static bool _usingSeparateCameraSceneMetrics;
  	public static SceneState SceneState = new SceneState();
  	public const int maxStars = 400;
-@@ -819,9 +_,16 @@
+@@ -819,8 +_,15 @@
  	public static int fadeCounter;
  	public static float invAlpha = 1f;
  	public static float invDir = 1f;
@@ -496,7 +496,6 @@
  	[ThreadStatic]
  	private static Dictionary<string, UnifiedRandom> _rngs;
  	private static readonly int _sessionRngSeed = (int)DateTime.Now.Ticks;
- 	public static bool allChestStackHover;
 @@ -857,44 +_,158 @@
  	public static float ambientVolume = 1f;
  	public static float soundVolume = 1f;
@@ -1287,9 +1286,9 @@
  	{
  		Utils.TryCreatingDirectory(SavePath);
  		try {
--			File.SetAttributes(RecentDedicatedServersFile, FileAttributes.Normal);
 +			//TML: Added this check before SetAttributes attempts.
 +			if (File.Exists(RecentDedicatedServersFile))
+-			File.SetAttributes(RecentDedicatedServersFile, FileAttributes.Normal);
 +				File.SetAttributes(RecentDedicatedServersFile, FileAttributes.Normal);
  		}
  		catch {
@@ -1322,7 +1321,7 @@
  			RegistryKey currentUser = Registry.CurrentUser;
  			currentUser = currentUser.CreateSubKey("Software\\Terraria");
  			if (currentUser != null && currentUser.GetValue("Bunny") != null && currentUser.GetValue("Bunny").ToString() == "1")
-@@ -3805,15 +_,36 @@
+@@ -3805,14 +_,35 @@
  		int currentValue3 = graphics.PreferredBackBufferHeight;
  		configuration.Get("DisplayWidth", ref currentValue2);
  		configuration.Get("DisplayHeight", ref currentValue3);
@@ -1358,7 +1357,6 @@
  
  		configuration.Get("UPnPEnabled", ref Netplay.UseUPNP);
  		configuration.Get("SmartCursorToggle", ref cSmartCursorModeIsToggleAndNotHold);
- 		configuration.Get("MapEnabled", ref mapEnabled);
 @@ -4130,6 +_,8 @@
  			};
  		}
@@ -1796,7 +1794,7 @@
  		}
  
  		if (Netplay.SaveOnServerExit) {
-@@ -5153,7 +_,9 @@
+@@ -5153,6 +_,8 @@
  			WorldFile.SaveWorld();
  		}
  
@@ -1805,7 +1803,6 @@
  		SocialAPI.Shutdown();
  		YouCanSleepNow();
  	}
- 
 @@ -5206,6 +_,8 @@
  		Console.WriteLine();
  		if (WorldFile.LastThrownLoadException != null)

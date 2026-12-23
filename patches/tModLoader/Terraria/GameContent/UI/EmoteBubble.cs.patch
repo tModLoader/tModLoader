@@ -122,7 +122,7 @@
  		bool flag = lifeTime < 6 || lifeTimeStart - lifeTime < 6;
  		Rectangle value2 = value.Frame(8, EMOTE_SHEET_VERTICAL_FRAMES, (!flag) ? 1 : 0);
  		Vector2 origin = new Vector2(value2.Width / 2, value2.Height);
-@@ -141,4 +_,25 @@
+@@ -141,14 +_,35 @@
  			position = Main.ReverseGravitySupport(position);
  		}
  
@@ -149,13 +149,17 @@
 +
 -		sb.Draw(value, position, value2, Color.White, 0f, origin, 1f, effect, 0f);
 +		sb.Draw(TextureAssets.Extra[48].Value, position, value2, Color.White, 0f, origin, 1f, effect, 0f);
-@@ -148,5 +_,5 @@
+ 		if (!flag && emote >= 0) {
+ 			if ((emote == 87 || emote == 89) && (effect & SpriteEffects.FlipHorizontally) != 0) {
+ 				effect &= ~SpriteEffects.FlipHorizontally;
  				position.X += 4f;
  			}
  
 -			sb.Draw(value, position, value.Frame(8, EMOTE_SHEET_VERTICAL_FRAMES, emote * 2 % 8 + frame, 1 + emote / 4), Color.White, 0f, origin, 1f, effect, 0f);
 +			sb.Draw(value, position, emoteFrame, Color.White, 0f, origin, 1f, effect, 0f);
  		}
+ 	}
+ 
 @@ -182,6 +_,10 @@
  		}
  	}

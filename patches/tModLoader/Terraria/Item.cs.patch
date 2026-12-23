@@ -967,8 +967,7 @@
  
  			if (prefixWeWant == -4)
  				rolledPrefix = 0;
-@@ -369,7 +_,9 @@
- 		}
+@@ -370,6 +_,8 @@
  
  		Invariant.Assert(prefix == 0, "Item already has a prefix ({0})", this);
  		rolledPrefixIsTopTier = num2 == num;
@@ -1500,7 +1499,7 @@
  	public void SetWeaponValues(int dmg, float knockback, int bonusCritChance = 0)
  	{
  		damage = dmg;
-@@ -40083,6 +_,14 @@
+@@ -40083,12 +_,37 @@
  		crit = bonusCritChance;
  	}
  
@@ -1515,7 +1514,6 @@
  	public void DefaultToBow(int singleShotTime, float shotVelocity, bool hasAutoReuse = false)
  	{
  		DefaultToRangedWeapon(1, AmmoID.Arrow, singleShotTime, shotVelocity, hasAutoReuse);
-@@ -40089,6 +_,23 @@
  		UseSound = SoundID.Item5;
  	}
  

@@ -28,7 +28,7 @@
  		private string _plaintext;
  		public string TextThatWasUsedToUnlock;
  		private static int activeSecretSeedCount = 0;
-@@ -333,7 +_,7 @@
+@@ -333,14 +_,14 @@
  			}
  		}
  
@@ -37,7 +37,6 @@
  		{
  			Localization = localization;
  			_sound = sound;
-@@ -340,7 +_,7 @@
  			_code = code;
  		}
  

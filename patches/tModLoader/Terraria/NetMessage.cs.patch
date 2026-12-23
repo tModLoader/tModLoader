@@ -481,7 +481,7 @@
  		}
  
  		MapUpdateQueue.Add(new Rectangle(xStart, yStart, width, height));
-@@ -2296,16 +_,41 @@
+@@ -2296,7 +_,31 @@
  
  	public static void ReceiveBytes(byte[] bytes, int streamLength, int i = 256)
  	{
@@ -513,9 +513,7 @@
  			try {
  				Buffer.BlockCopy(bytes, 0, buffer[i].readBuffer, buffer[i].totalData, streamLength);
  				buffer[i].totalData += streamLength;
- 				buffer[i].checkBytes = true;
- 			}
- 			catch (Exception ex) {
+@@ -2306,6 +_,7 @@
  				if (Main.netMode == 1) {
  					Main.menuMode = 15;
  					Main.statusText = Language.GetTextValue("Error.BadHeaderBufferOverflow");

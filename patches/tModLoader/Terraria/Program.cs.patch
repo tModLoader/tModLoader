@@ -8,7 +8,7 @@
  using System.Reflection;
  using System.Runtime.CompilerServices;
  using System.Text;
-@@ -10,7 +_,11 @@
+@@ -10,6 +_,10 @@
  using ReLogic.OS;
  using Terraria.Initializers;
  using Terraria.Localization;
@@ -19,7 +19,6 @@
  using Terraria.Net.Sockets;
  using Terraria.Social;
  using Terraria.Utilities;
- #if FNA
 @@ -20,7 +_,7 @@
  
  namespace Terraria;
@@ -144,7 +143,7 @@
  		Platform.Get<IWindowService>().SetQuickEditEnabled(enabled: false);
  		RunGame();
  	}
-@@ -210,9 +_,14 @@
+@@ -210,8 +_,13 @@
  			};
  		}
  
@@ -159,7 +158,6 @@
  			Lang.InitializeLegacyLocalization();
  			SocialAPI.Initialize();
  			Main.OnTickForThirdPartySoftwareOnly += GNS_Socket.Update;
- 			LaunchInitializer.LoadParameters(main);
 @@ -227,7 +_,10 @@
  #endif
  		}

@@ -1,6 +1,7 @@
 --- src/TerrariaNetCore/Terraria/Initializers/UILinksInitializer.cs
 +++ src/tModLoader/Terraria/Initializers/UILinksInitializer.cs
-@@ -10,5 +_,8 @@
+@@ -9,6 +_,9 @@
+ using Terraria.GameContent.UI.States;
  using Terraria.GameInput;
  using Terraria.Localization;
 +using Terraria.ModLoader;

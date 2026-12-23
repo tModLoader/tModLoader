@@ -1,6 +1,6 @@
 --- src/TerrariaNetCore/Terraria/MessageBuffer.cs
 +++ src/tModLoader/Terraria/MessageBuffer.cs
-@@ -1,7 +_,8 @@
+@@ -1,6 +_,7 @@
  using System;
  using System.Collections.Generic;
  using System.IO;
@@ -8,7 +8,6 @@
  using System.Net;
  using Microsoft.Xna.Framework;
  using Microsoft.Xna.Framework.Graphics.PackedVector;
- using Terraria.Audio;
 @@ -18,12 +_,15 @@
  using Terraria.ID;
  using Terraria.Localization;
@@ -93,7 +92,7 @@
  					}
  				}
  
-@@ -203,8 +_,11 @@
+@@ -203,6 +_,9 @@
  				else {
  					Netplay.Disconnect = true;
  					Main.statusText = networkText.ToString();
@@ -103,8 +102,6 @@
  				}
  
  				break;
- 			}
- 			case 3:
 @@ -252,6 +_,9 @@
  					if (!string.IsNullOrWhiteSpace(Netplay.HostToken))
  						NetMessage.TrySendData(161, -1, -1, NetworkText.FromLiteral(Netplay.HostToken));
@@ -250,7 +247,7 @@
  				if (flag23)
  					nPC8.OnSpawn(new EntitySource_Sync());
  
-@@ -1515,8 +_,10 @@
+@@ -1515,6 +_,8 @@
  				float knockBack2 = (bitsByte32[5] ? reader.ReadSingle() : 0f);
  				int originalDamage = (bitsByte32[6] ? reader.ReadInt16() : 0);
  				array[2] = (bitsByte33[0] ? reader.ReadSingle() : 0f);
@@ -259,8 +256,6 @@
  				bool flag17 = bitsByte33[1];
  				bool flag18 = bitsByte33[2];
  				if (projectileKey2.Index == 1000)
- 					break;
- 
 @@ -1558,6 +_,10 @@
  					proj2.ai[num169] = array[num169];
  				}
@@ -579,7 +574,8 @@
  					break;
  				}
  			}
-@@ -2949,5 +_,6 @@
+@@ -2948,6 +_,7 @@
+ 
  					EmoteBubble.byID[num246].ID = num246;
  					EmoteBubble.OnBubbleChange(num246);
 +					EmoteBubbleLoader.OnSpawn(EmoteBubble.byID[num246]);

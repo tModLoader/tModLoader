@@ -14,7 +14,8 @@
  	}
  
  	private bool OnPacketRead(byte[] data, int length, CSteamID userId)
-@@ -213,5 +_,9 @@
+@@ -212,6 +_,10 @@
+ 				Close(steamIDRemote);
  
  			_connectionStateMap[steamIDRemote] = ConnectionState.Authenticating;
 +		}

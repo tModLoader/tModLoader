@@ -2502,7 +2502,8 @@
  			if (armorItem.type == 4874) {
  				cFlameWaker = dyeItem.dye;
  				cShoe = dyeItem.dye;
-@@ -7587,15 +_,15 @@
+@@ -7586,16 +_,16 @@
+ 			}
  		}
  
 -		if (armorItem.waistSlot > 0 && armorItem.waistSlot < ArmorIDs.Waist.Count)
@@ -3690,15 +3691,6 @@
  					_torchAttackPosX[num] = i;
  					_torchAttackPosY[num] = j;
  					num++;
-@@ -14353,7 +_,7 @@
- 				NetMessage.SendData(4, -1, -1, null, whoAmI);
- 
- 			if (numberOfTorchAttacksMade >= 95)
--				Item.RequestNewItem(GetItemSource_Misc(ItemSourceID.TorchGod), base.Center, 5043, 1, 0, NewItemOwnership.ReserveForLocalPlayer);
-+				Item.RequestNewItem(GetItemSource_Misc(ItemSourceID.TorchGod), base.Center, 5043, 1, 0, NewItemOwnership.ReserveForLocalPlayer);
- 		}
- 		else {
- 			if (num <= 0)
 @@ -14362,10 +_,11 @@
  			int num4 = Main.rand.Next(num);
  			int num5 = _torchAttackPosX[num4];
@@ -5476,7 +5468,7 @@
  	}
  
  	private void RefreshItems(Item[] array, bool onlyIfVariantChanged)
-@@ -29167,10 +_,28 @@
+@@ -29167,11 +_,29 @@
  		}
  	}
  
@@ -5507,6 +5499,7 @@
 +			return CustomCurrencyManager.CanAfford(this, price, customCurrency);
  		long num = Utils.CoinsCount(inventory, 58, 57, 56, 55, 54);
  		long num2 = Utils.CoinsCount(bank.item);
+ 		long num3 = Utils.CoinsCount(bank2.item);
 @@ -29179,7 +_,20 @@
  		long num5 = Utils.CoinsCount(bank4.item);
  		if (Utils.CoinsCombineStacks(num, num2, num3, num4, num5) < price)
@@ -7298,8 +7291,7 @@
  					flag5 = true;
  					ItemCheck_CatchCritters(sItem, itemRectangle2);
  				}
-@@ -36073,8 +_,10 @@
- 
+@@ -36074,7 +_,9 @@
  				if (sItem.damage > 0) {
  					flag5 = true;
  					UpdateMeleeHitCooldowns();

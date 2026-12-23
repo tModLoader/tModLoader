@@ -91,8 +91,7 @@
  						if (Main.mapEnabled)
  							Main.Map.Load();
  					}
-@@ -784,7 +_,12 @@
- 			}
+@@ -785,6 +_,11 @@
  
  			GNS_API.Shutdown();
  			if (!Main.gameMenu) {

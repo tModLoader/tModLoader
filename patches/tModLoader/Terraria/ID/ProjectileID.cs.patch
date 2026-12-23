@@ -349,8 +349,7 @@
  
  	public const short None = 0;
  	public const short WoodenArrowFriendly = 1;
-@@ -1533,6 +_,7 @@
- 	public const short CrystalShardMelee = 1134;
+@@ -1534,5 +_,6 @@
  	public const short KrakenWave = 1135;
  	public const short TrapBomb = 1136;
  	public static readonly short Count = 1137;

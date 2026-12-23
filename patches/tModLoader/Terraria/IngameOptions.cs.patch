@@ -1,6 +1,6 @@
 --- src/TerrariaNetCore/Terraria/IngameOptions.cs
 +++ src/tModLoader/Terraria/IngameOptions.cs
-@@ -8,5 +_,7 @@
+@@ -8,6 +_,8 @@
  using Terraria.GameContent.UI.States;
  using Terraria.GameInput;
  using Terraria.Localization;
@@ -8,6 +8,7 @@
 +using Terraria.ModLoader.UI;
  using Terraria.UI;
  using Terraria.UI.Gamepad;
+ 
 @@ -17,7 +_,8 @@
  {
  	public const int width = 670;

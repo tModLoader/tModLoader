@@ -1,6 +1,6 @@
 --- src/TerrariaNetCore/Terraria/RemoteClient.cs
 +++ src/tModLoader/Terraria/RemoteClient.cs
-@@ -3,7 +_,8 @@
+@@ -3,6 +_,7 @@
  using Microsoft.Xna.Framework;
  using Terraria.DataStructures;
  using Terraria.Localization;
@@ -8,7 +8,6 @@
  using Terraria.Net.Sockets;
  using Terraria.Testing;
  
- namespace Terraria;
 @@ -25,6 +_,10 @@
  	public int State;
  	public int TimeOutTimer;
