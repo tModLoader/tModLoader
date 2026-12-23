@@ -11,12 +11,10 @@ namespace Terraria.ModLoader;
 [CloneByReference]
 public abstract class ModResourceOverlay : ModType
 {
-	public int Type { get; internal set; }
-
 	protected sealed override void Register()
 	{
 		ModTypeLookup<ModResourceOverlay>.Register(this);
-		Type = ResourceOverlayLoader.Add(this);
+		ResourceDisplaySetLoader.overlays.Add(this);
 	}
 
 	public sealed override void SetupContent() => SetStaticDefaults();
@@ -26,7 +24,7 @@ public abstract class ModResourceOverlay : ModType
 	/// </summary>
 	/// <param name="context">Contains the drawing data for the resource being drawn.  You should use the ResourceOverlayDrawContext.Draw method for all drawing</param>
 	/// <returns><see langword="true"/> if the intended resource sprite should draw, <see langword="false"/> otherwise.</returns>
-	public virtual bool PreDrawResource(ResourceOverlayDrawContext context)
+	public virtual bool PreDrawResource(ref ResourceOverlayDrawContext context)
 	{
 		return true;
 	}
