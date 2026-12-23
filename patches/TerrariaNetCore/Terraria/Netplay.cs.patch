@@ -1,6 +1,6 @@
 --- src/Terraria/Terraria/Netplay.cs
 +++ src/TerrariaNetCore/Terraria/Netplay.cs
-@@ -907,5 +_,7 @@
+@@ -907,6 +_,8 @@
  	public static int GetSectionX(int x) => x / 200;
  	public static int GetSectionY(int y) => y / 150;
  
@@ -8,6 +8,7 @@
 +
  	private static void BroadcastThread()
  	{
+ 		new DateTime(0L);
 @@ -931,7 +_,11 @@
  			array = memoryStream.ToArray();
  		}
@@ -20,7 +21,7 @@
  			int num2 = 0;
  			for (int i = 0; i < 255; i++) {
  				if (Main.player[i].active)
-@@ -1017,7 +_,8 @@
+@@ -1017,6 +_,7 @@
  		if (broadcastThread != null)
  			StopBroadCasting();
  
@@ -28,7 +29,6 @@
  		broadcastThread = new Thread(BroadcastThread);
  		broadcastThread.IsBackground = true;
  		broadcastThread.Start();
- 	}
 @@ -1025,7 +_,16 @@
  	public static void StopBroadCasting()
  	{
