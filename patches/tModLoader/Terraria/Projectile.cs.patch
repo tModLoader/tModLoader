@@ -1722,6 +1722,38 @@
  		if (aiStyle == 1) {
  			AI_001();
  		}
+@@ -20732,7 +_,13 @@
+ 			if (flag2)
+ 				flag3 = Main.netMode != 1;
+ 
+-			if (flag3 && (type == 10 || type == 11 || type == 463 || flag2)) {
++			int? powderConversion = type switch {
++				ProjectileID.PurificationPowder => BiomeConversionID.PurificationPowder,
++				ProjectileID.VilePowder => BiomeConversionID.Corruption,
++				ProjectileID.ViciousPowder => BiomeConversionID.Crimson,
++				_ => null
++			};
++			if (flag3 && (powderConversion.HasValue || flag2)) {
+ 				int num54 = (int)(base.position.X / 16f) - 1;
+ 				int num55 = (int)((base.position.X + (float)width) / 16f) + 2;
+ 				int num56 = (int)(base.position.Y / 16f) - 1;
+@@ -20758,14 +_,8 @@
+ 							continue;
+ 
+ 						bool flag4 = Main.tile[num58, num59].active();
+-						if (type == 10)
+-							WorldGen.Convert(num58, num59, 11, 1);
+-
+-						if (type == 11)
+-							WorldGen.Convert(num58, num59, 1, 1);
+-
+-						if (type == 463)
+-							WorldGen.Convert(num58, num59, 4, 1);
++						if (powderConversion is int conversion)
++							ConvertPowderArea(num58, num59, conversion);
+ 
+ 						if (!(flag4 && flag2))
+ 							continue;
 @@ -20775,7 +_,7 @@
  							treeHeightAddon = 15;
  

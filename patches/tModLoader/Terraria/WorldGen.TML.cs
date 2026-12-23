@@ -39,6 +39,18 @@ public partial class WorldGen
 		MonoModHooks.Add(pass._method.Method, hookDelegate);
 	}
 
+	private static bool SharesTerrainFrameVariant(int from, int to)
+	{
+		if (Main.tileFrameImportant[from] || Main.tileFrameImportant[to])
+			return false;
+
+		bool BothIn(bool[] family) => family[from] && family[to];
+		return BothIn(TileID.Sets.Conversion.Stone) || BothIn(TileID.Sets.Conversion.Grass) ||
+			BothIn(TileID.Sets.Conversion.JungleGrass) || BothIn(TileID.Sets.Conversion.Ice) ||
+			BothIn(TileID.Sets.Conversion.Sand) || BothIn(TileID.Sets.Conversion.HardenedSand) ||
+			BothIn(TileID.Sets.Conversion.Sandstone);
+	}
+
 	/// <inheritdoc cref="ConvertTile(int, int, int)"/>
 	[OriginalOverload]
 	[Obsolete("Use ConvertTile(int, int, int) instead")]
@@ -57,10 +69,16 @@ public partial class WorldGen
 		if (tile.type == (ushort)newType)
 			return;
 
+		int originalType = TileLoader.GetTypeBeforeFallback(i, j, tile.type);
+		if (originalType == (ushort)newType) {
+			tile.type = (ushort)newType;
+			return;
+		}
+
 		TryConvertingOrKillingTreesAboveIfTheyWouldBecomeInvalid(i, j, newType);
 
 		tile.type = (ushort)newType;
-		SquareTileFrame(i, j);
+		SquareTileFrame(i, j, resetFrame: !SharesTerrainFrameVariant(originalType, newType));
 		if (Main.netMode != 0)
 			NetMessage.SendTileSquare(-1, i, j);
 	}

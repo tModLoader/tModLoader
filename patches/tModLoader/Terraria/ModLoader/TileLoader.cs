@@ -872,6 +872,12 @@ public static class TileLoader
 		return fallbackType >= 0;
 	}
 
+	[ThreadStatic]
+	private static (int X, int Y, int TemporaryType, int OriginalType)? activeFallback;
+
+	internal static int GetTypeBeforeFallback(int i, int j, int type) =>
+		activeFallback is { } f && f.X == i && f.Y == j && f.TemporaryType == type ? f.OriginalType : type;
+
 	public static bool Convert(int i, int j, int conversionType)
 	{
 		using var recursionCounter = new WorldGen.ConversionRecursion();
@@ -888,11 +894,17 @@ public static class TileLoader
 		GetTile(type)?.Convert(i, j, conversionType);
 
 		if (tile.TileType == type && TryGetConversionFallback(type, conversionType, out var fallback)) {
+			var previous = activeFallback;
+			activeFallback = (i, j, fallback, GetTypeBeforeFallback(i, j, type));
 			tile.TileType = (ushort)fallback;
-			WorldGen.Convert(i, j, conversionType, walls: false);
-
-			if (tile.TileType == fallback)
-				tile.TileType = (ushort)type;
+			try {
+				WorldGen.Convert(i, j, conversionType, walls: false);
+			}
+			finally {
+				activeFallback = previous;
+				if (tile.TileType == fallback)
+					tile.TileType = (ushort)type;
+			}
 		}
 
 		return true;
