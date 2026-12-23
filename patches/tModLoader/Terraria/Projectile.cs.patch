@@ -1172,7 +1172,7 @@
  	{
  		bool flag = snappingType == 0;
  		bool flag2 = snappingType == 1;
-@@ -12480,18 +_,27 @@
+@@ -12480,18 +_,28 @@
  		int num3 = 40;
  		int num4 = 10;
  		if (flag) {
@@ -1187,6 +1187,7 @@
  			float num5 = Math.Max(Main.player[owner].meleeDamage, Main.player[owner].rangedDamage);
  			num = (int)((float)num * num5);
 +			*/
++			num = (int)Math.Max(Main.player[owner].GetTotalDamage(DamageClass.Melee).ApplyTo(num), Main.player[owner].GetTotalDamage(DamageClass.Ranged).ApplyTo(num));
 +			num = (int)Main.player[owner].GetTotalDamage(DamageClass.Melee).ApplyTo(num);
  			num3 = 70;
  			maxRange = 300f;
