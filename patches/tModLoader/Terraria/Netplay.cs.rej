@@ -1,0 +1,36 @@
+@@ -180,7 +_,7 @@
+ 		if (num != -1) {
+ 			Clients[num].Reset();
+ 			Clients[num].Socket = client;
+-			Console.WriteLine(Language.GetTextValue("Net.ClientConnecting", client.GetRemoteAddress()));
++			Logging.ServerConsoleLine(Language.GetTextValue("Net.ClientConnecting", client.GetRemoteAddress()));
+ 			return;
+ 		}
+ 
+@@ -299,8 +_,16 @@
+ 					if (!Clients[i].Kicked && !Clients[i].IsAnnouncementCompleted)
+ 						Console.WriteLine(Language.GetTextValue("Net.ClientLostConnection", Clients[i].Socket.GetRemoteAddress()));
+ 
++					// TML: Re-order to prevent RemoteClient.Reset from re-instantiating the player before
++					//      execution ends up in PlayerLoader.PlayerDisconnect, which would invoke the hook
++					//      with useless Player/ModPlayer data.
++					//      Set the RemoteClient.State to 0 so SyncOnePlayer will still treat them as disconnected.
++					/*
+ 					Clients[i].Reset();
++					*/
++					Clients[i].State = 0;
+ 					NetMessage.SyncDisconnectedPlayer(i);
++					Clients[i].Reset();
+ 				}
+ 			}
+ 			else if (Clients[i].IsConnected()) {
+@@ -308,9 +_,6 @@
+ 				if (Clients[i].State == 10)
+ 					num++;
+ 			}
+-			else if (Clients[i].IsActive) {
+-				Clients[i].PendingTermination = true;
+-			}
+ 		}
+ 
+ 		HasFullyConnectedClients = num != 0;

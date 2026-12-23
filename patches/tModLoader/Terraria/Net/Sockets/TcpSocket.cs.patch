@@ -10,7 +10,7 @@
  
  namespace Terraria.Net.Sockets;
  
-@@ -41,6 +_,9 @@
+@@ -41,5 +_,8 @@
  
  	void ISocket.Close()
  	{
@@ -18,9 +18,8 @@
 +			ModNet.Log(_remoteAddress, "Closing TcpSocket");
 +
  		_remoteAddress = null;
- 		_connection.Close();
- 		if (_debugStream != null)
-@@ -93,7 +_,17 @@
+ 		CloseConnection();
+@@ -114,7 +_,17 @@
  			tuple = (Tuple<SocketSendCallback, object>)obj[0];
  		}
  
@@ -38,7 +37,7 @@
  			GetStream().EndWrite(result);
  			tuple.Item1(tuple.Item2);
  		}
-@@ -104,6 +_,18 @@
+@@ -125,6 +_,18 @@
  
  	void ISocket.AsyncSend(byte[] data, int offset, int size, SocketSendCallback callback, object state)
  	{
