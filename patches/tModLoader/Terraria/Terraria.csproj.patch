@@ -118,16 +118,6 @@
  	</ItemGroup>
  
  	<!-- Import tasks -->
-@@ -71,7 +_,8 @@
- 	<UsingTask TaskName="OrganizeReferenceDestinations" AssemblyFile="$(BuildTasksAssemblyFile)" TaskFactory="$(BuildTasksTaskFactory)" />
- 
- 	<!-- Organize output copies of Project, NuGet, and directly referenced libraries under a single tidy folder. -->
--	<Target Name="OrganizeAllReferences" AfterTargets="ResolveAssemblyReferences" BeforeTargets="GenerateBuildDependencyFile;CopyFilesToOutputDirectory">
-+	<Target Name="OrganizeAllReferences" AfterTargets="ResolveAssemblyReferences" BeforeTargets="GenerateBuildDependencyFile;CopyFilesToOutputDirectory"
-+			Condition="'$(DesignTimeBuild)' != 'true'">
- 		<!-- Run the task. -->
- 		<OrganizeReferenceDestinations BaseDirectory="$(LibrariesDirectory)" Items="@(ReferenceCopyLocalPaths)">
- 			<Output TaskParameter="Items" ItemName="ReferenceCopyLocalPaths_New" />
 @@ -104,9 +_,13 @@
  	<!-- Installs the build's output into the relevant game folder. -->
  	<Target Name="CopyToActualOutputDirectory" AfterTargets="Build">
