@@ -117,7 +117,7 @@ internal class ItemDefinitionOptionElement : DefinitionOptionElement<ItemDefinit
 				Vector2 origin = rectangle2.Size() / 2;
 
 				if (ItemLoader.PreDrawInInventory(Item, spriteBatch, position2, rectangle2, Item.GetAlpha(newColor),
-					Item.GetColor(Color.White), origin, drawScale * pulseScale)) {
+					Item.GetColor(Color.White), origin, drawScale * pulseScale, SpriteEffects.None)) {
 					spriteBatch.Draw(itemTexture, position2, new Rectangle?(rectangle2), Item.GetAlpha(newColor), 0f, origin, drawScale * pulseScale, SpriteEffects.None, 0f);
 
 					if (Item.color != Color.Transparent) {
@@ -125,7 +125,7 @@ internal class ItemDefinitionOptionElement : DefinitionOptionElement<ItemDefinit
 					}
 				}
 
-				ItemLoader.PostDrawInInventory(Item, spriteBatch, position2, rectangle2, Item.GetAlpha(newColor), Item.GetColor(Color.White), origin, drawScale * pulseScale);
+				ItemLoader.PostDrawInInventory(Item, spriteBatch, position2, rectangle2, Item.GetAlpha(newColor), Item.GetColor(Color.White), origin, drawScale * pulseScale, SpriteEffects.None);
 
 				if (ItemID.Sets.TrapSigned[type]) {
 					spriteBatch.Draw(TextureAssets.Wire.Value, dimensions.Position() + new Vector2(40f, 40f) * Scale, new Rectangle?(new Rectangle(4, 58, 8, 8)), Color.White, 0f, new Vector2(4f), 1f, SpriteEffects.None, 0f);

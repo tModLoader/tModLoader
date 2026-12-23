@@ -791,7 +791,7 @@
  		Vector2 origin = frame.Size() / 2f;
  		Color color = item.GetAlpha(itemLight).MultiplyRGBA(secondColor);
 +
-+		if (!ItemLoader.PreDrawInInventory(item, spriteBatch, screenPositionForItemCenter, frame, item.GetAlpha(itemLight), item.GetColor(environmentColor), origin, finalDrawScale))
++		if (!ItemLoader.PreDrawInInventory(item, spriteBatch, screenPositionForItemCenter, frame, item.GetAlpha(itemLight), item.GetColor(environmentColor), origin, finalDrawScale, effects))
 +			goto SkipVanillaItemDraw;
 +
  		spriteBatch.Draw(value, screenPositionForItemCenter, frame, color * itemFade, 0f, origin, finalDrawScale * num, effects, 0f);
@@ -802,7 +802,7 @@
  		}
  
 +		SkipVanillaItemDraw:
-+		ItemLoader.PostDrawInInventory(item, spriteBatch, screenPositionForItemCenter, frame, item.GetAlpha(itemLight), item.GetColor(environmentColor), origin, finalDrawScale);
++		ItemLoader.PostDrawInInventory(item, spriteBatch, screenPositionForItemCenter, frame, item.GetAlpha(itemLight), item.GetColor(environmentColor), origin, finalDrawScale, effects);
 +
  		return finalDrawScale;
  	}
