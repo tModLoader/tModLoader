@@ -1341,9 +1341,10 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	/// <param name="itemColor">The item color usually used for tinting the item with a secondary draw call.</param>
 	/// <param name="origin">The draw origin, the center of the frame to be drawn.</param>
 	/// <param name="scale">The scale the item has been calculated to draw in to fit in the inventory slot.</param>
+	/// <param name="spriteEffects">The sprite effects used for the vanilla item draw, such as <see cref="SpriteEffects.FlipHorizontally"/> on a Weapon Rack.</param>
 	/// <returns></returns>
 	public virtual bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor,
-		Color itemColor, Vector2 origin, float scale)
+		Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
 	{
 		return true;
 	}
@@ -1361,8 +1362,9 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	/// <param name="itemColor">The item color usually used for tinting the item with a secondary draw call.</param>
 	/// <param name="origin">The draw origin, the center of the frame to be drawn.</param>
 	/// <param name="scale">The scale of the item drawing to to fit in the inventory slot.</param>
+	/// <param name="spriteEffects">The sprite effects used for the vanilla item draw, such as <see cref="SpriteEffects.FlipHorizontally"/> on a Weapon Rack.</param>
 	public virtual void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor,
-		Color itemColor, Vector2 origin, float scale)
+		Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
 	{
 	}
 

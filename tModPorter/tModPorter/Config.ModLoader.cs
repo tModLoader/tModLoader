@@ -147,6 +147,10 @@ public static partial class Config
 		ChangeHookSignature("Terraria.ModLoader.GlobalItem",		"OnConsumeAmmo");
 		ChangeHookSignature("Terraria.ModLoader.ModItem",			"ExtractinatorUse");
 		ChangeHookSignature("Terraria.ModLoader.GlobalItem",		"ExtractinatorUse");
+		ChangeHookSignature("Terraria.ModLoader.ModItem",			"PreDrawInInventory");
+		ChangeHookSignature("Terraria.ModLoader.GlobalItem",		"PreDrawInInventory");
+		ChangeHookSignature("Terraria.ModLoader.ModItem",			"PostDrawInInventory");
+		ChangeHookSignature("Terraria.ModLoader.GlobalItem",		"PostDrawInInventory");
 		ChangeHookSignature("Terraria.ModLoader.ModNPC",			"PreDraw");
 		ChangeHookSignature("Terraria.ModLoader.GlobalNPC",			"PreDraw");
 		ChangeHookSignature("Terraria.ModLoader.ModNPC",			"PostDraw");
@@ -523,6 +527,8 @@ public static partial class Config
 		RefactorStaticMethodCall("Terraria.ModLoader.TileLoader", "DefaultContainerName", Comment("Note: new method takes in FrameX and FrameY"));
 		RefactorStaticMethodCall("Terraria.ModLoader.TileLoader", "HasWalkDust", Comment("Note: Supply frameX and frameY from the relevant tile"));
 		RefactorStaticMethodCall("Terraria.ModLoader.TileLoader", "WalkDust", Comment("Note: Supply frameX and frameY from the relevant tile"));
+		RefactorStaticMethodCall("Terraria.ModLoader.ItemLoader", "PreDrawInInventory", Comment("Note: Supply the sprite effects used to draw the item, or SpriteEffects.None for intentionally unflipped drawing"));
+		RefactorStaticMethodCall("Terraria.ModLoader.ItemLoader", "PostDrawInInventory", Comment("Note: Supply the sprite effects used to draw the item, or SpriteEffects.None for intentionally unflipped drawing"));
 
 		RenameMethod("Terraria.ModLoader.ModBuff", from: "ModifyBuffTip", to: "ModifyBuffText");
 		RenameMethod("Terraria.ModLoader.GlobalBuff", from: "ModifyBuffTip", to: "ModifyBuffText");
