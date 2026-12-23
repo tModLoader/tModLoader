@@ -53,7 +53,7 @@
  			ClientLoopThreadRunning = false;
  		}
  	}
-@@ -476,18 +_,34 @@
+@@ -476,18 +_,37 @@
  		}
  	}
  
@@ -72,10 +72,13 @@
 +#endif
  				flag = false;
  				try {
- 					DirectUDPSocket.Connect(new TcpAddress(ServerIP, ListenPort));
 +#if NETCORE
++					DirectUDPSocket.Connect(new TcpAddress(ServerIP, ListenPort), token);
++
 +					if (token.IsCancellationRequested)
 +						return;
++#else
+ 					DirectUDPSocket.Connect(new TcpAddress(ServerIP, ListenPort));
 +#endif
  					LockToMode(DirectConnectionMode.UDP, DirectUDPSocket);
  					flag = false;
@@ -88,7 +91,7 @@
  					CrashWatcher.ReportNetworkException(exception);
  					if (Disconnect || !Main.gameMenu)
  						LockToMode(DirectConnectionMode.TCP, DirectTCPSocket);
-@@ -496,51 +_,102 @@
+@@ -496,51 +_,105 @@
  				}
  			}
  
@@ -162,10 +165,13 @@
 +#endif
  			flag = false;
  			try {
- 				DirectTCPSocket.Connect(DirectConnectionAddress);
 +#if NETCORE
++				DirectTCPSocket.Connect(DirectConnectionAddress, token);
++
 +				if (token.IsCancellationRequested)
 +					return;
++#else
+ 				DirectTCPSocket.Connect(DirectConnectionAddress);
 +#endif
  				LockToMode(DirectConnectionMode.TCP, DirectTCPSocket);
  				flag = false;

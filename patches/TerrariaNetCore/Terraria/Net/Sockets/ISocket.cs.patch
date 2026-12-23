@@ -1,0 +1,23 @@
+--- src/Terraria/Terraria/Net/Sockets/ISocket.cs
++++ src/TerrariaNetCore/Terraria/Net/Sockets/ISocket.cs
+@@ -1,3 +_,5 @@
++using System.Threading;
++
+ namespace Terraria.Net.Sockets;
+ 
+ public interface ISocket
+@@ -7,6 +_,14 @@
+ 	bool IsConnected();
+ 
+ 	void Connect(RemoteAddress address);
++
++#if NETCORE
++	void Connect(RemoteAddress address, CancellationToken token)
++	{
++		token.ThrowIfCancellationRequested();
++		Connect(address);
++	}
++#endif
+ 
+ 	void AsyncSend(byte[] data, int offset, int size, SocketSendCallback callback, object state = null);
+ 
