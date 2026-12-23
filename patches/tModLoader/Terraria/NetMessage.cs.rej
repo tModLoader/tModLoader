@@ -1,0 +1,25 @@
+@@ -2565,7 +_,7 @@
+ 		}
+ 
+ 		if (!flag) {
+-			Console.WriteLine(Language.GetTextValue("Net.ServerAutoShutdown"));
++			Logging.ServerConsoleLine(Language.GetTextValue("Net.ServerAutoShutdown"));
+ 			Netplay.Disconnect = true;
+ 		}
+ 	}
+@@ -2619,11 +_,14 @@
+ 			SyncOnePlayer_ItemArray(plr, toWho, fromWho, Main.player[plr].Loadouts[1].Dye, PlayerItemSlotID.Loadout2_Dye_0);
+ 			SyncOnePlayer_ItemArray(plr, toWho, fromWho, Main.player[plr].Loadouts[2].Armor, PlayerItemSlotID.Loadout3_Armor_0);
+ 			SyncOnePlayer_ItemArray(plr, toWho, fromWho, Main.player[plr].Loadouts[2].Dye, PlayerItemSlotID.Loadout3_Dye_0);
++
++			PlayerLoader.SyncPlayer(Main.player[plr], toWho, fromWho, false);
++
+ 			if (!Netplay.Clients[plr].IsAnnouncementCompleted) {
+ 				Netplay.Clients[plr].IsAnnouncementCompleted = true;
+ 				ChatHelper.BroadcastChatMessage(NetworkText.FromKey(Lang.mp[19].Key, Main.player[plr].name), new Color(255, 240, 20), plr);
+ 				if (Main.dedServ)
+-					Console.WriteLine(Lang.mp[19].Format(Main.player[plr].name));
++					Logging.ServerConsoleLine(Lang.mp[19].Format(Main.player[plr].name));
+ 			}
+ 
+ 			for (int l = 0; l < 1000; l++) {
