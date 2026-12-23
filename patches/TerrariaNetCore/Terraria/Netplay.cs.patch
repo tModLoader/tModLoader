@@ -1,5 +1,18 @@
 --- src/Terraria/Terraria/Netplay.cs
 +++ src/TerrariaNetCore/Terraria/Netplay.cs
+@@ -68,7 +_,12 @@
+ 	public static int ListenPort = 7777;
+ 	public static bool IsListening = true;
+ 	public static bool UseUPNP = true;
++#if NETCORE
++	// TODO: GNS disabled until we have 64-bit binaries or a suitable replacement.
++	public static bool UseGNS = false;
++#else
+ 	public static bool UseGNS = true;
++#endif
+ 	public static bool SaveOnServerExit = true;
+ 	public static volatile bool Disconnect;
+ 	public static volatile bool ClientLoopThreadRunning;
 @@ -100,6 +_,20 @@
  
  	public static event Action OnDisconnect;
