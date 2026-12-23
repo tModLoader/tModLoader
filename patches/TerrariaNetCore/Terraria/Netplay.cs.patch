@@ -1,5 +1,314 @@
 --- src/Terraria/Terraria/Netplay.cs
 +++ src/TerrariaNetCore/Terraria/Netplay.cs
+@@ -100,6 +_,20 @@
+ 
+ 	public static event Action OnDisconnect;
+ 
++#if NETCORE
++	private static CancellationTokenSource clientCancellation;
++
++	private static void CloseCancelledClientSocket(ISocket socket)
++	{
++		try {
++			socket?.Close();
++		}
++		catch {
++			// ignore
++		}
++	}
++#endif
++
+ 	private static void UpdateServerInMainThread()
+ 	{
+ 		for (int i = 0; i < 256; i++) {
+@@ -453,15 +_,31 @@
+ 		Main.SaveRecent();
+ 	}
+ 
++#if NETCORE
++	public static void SocialClientLoop(object threadContext, CancellationToken token)
++#else
+ 	public static void SocialClientLoop(object threadContext)
++#endif
+ 	{
+ 		ISocket socket = (ISocket)threadContext;
+ 		try {
++#if NETCORE
++			if (token.IsCancellationRequested)
++				return;
++#endif
+ 			ClientLoopSetup(socket.GetRemoteAddress());
+ 			Connection.Socket = socket;
++#if NETCORE
++			InnerClientLoop(token);
++#else
+ 			InnerClientLoop();
++#endif
+ 		}
+ 		finally {
++#if NETCORE
++			if (token.IsCancellationRequested)
++				CloseCancelledClientSocket(socket);
++#endif
+ 			ClientLoopThreadRunning = false;
+ 		}
+ 	}
+@@ -476,18 +_,34 @@
+ 		}
+ 	}
+ 
++#if NETCORE
++	public static void UDPClientLoop(CancellationToken token)
++#else
+ 	public static void UDPClientLoop()
++#endif
+ 	{
+ 		try {
+ 			bool flag = true;
++#if NETCORE
++			while (flag && !token.IsCancellationRequested) {
++#else
+ 			while (flag) {
++#endif
+ 				flag = false;
+ 				try {
+ 					DirectUDPSocket.Connect(new TcpAddress(ServerIP, ListenPort));
++#if NETCORE
++					if (token.IsCancellationRequested)
++						return;
++#endif
+ 					LockToMode(DirectConnectionMode.UDP, DirectUDPSocket);
+ 					flag = false;
+ 				}
+ 				catch (Exception exception) {
++#if NETCORE
++					if (token.IsCancellationRequested)
++						return;
++#endif
+ 					CrashWatcher.ReportNetworkException(exception);
+ 					if (Disconnect || !Main.gameMenu)
+ 						LockToMode(DirectConnectionMode.TCP, DirectTCPSocket);
+@@ -496,51 +_,102 @@
+ 				}
+ 			}
+ 
++#if NETCORE
++			if (token.IsCancellationRequested)
++				return;
++
++			if (DirectMode == DirectConnectionMode.UDP)
++				InnerClientLoop(token);
++#else
+ 			if (DirectMode == DirectConnectionMode.UDP)
+ 				InnerClientLoop();
++#endif
+ 			else
+ 				DirectUDPSocket.Close();
+ 		}
+ 		finally {
++#if NETCORE
++			if (token.IsCancellationRequested)
++				CloseCancelledClientSocket(DirectUDPSocket);
++#endif
+ 			if (DirectMode == DirectConnectionMode.UDP)
+ 				ClientLoopThreadRunning = false;
+ 		}
+ 	}
+ 
++#if NETCORE
++	public static void TcpClientLoop(CancellationToken token)
++#else
+ 	public static void TcpClientLoop()
++#endif
+ 	{
+ 		try {
++#if NETCORE
++			TcpConnectLoop(token);
++
++			if (token.IsCancellationRequested)
++				return;
++
++			if (DirectMode == DirectConnectionMode.TCP)
++				InnerClientLoop(token);
++#else
+ 			TcpConnectLoop();
+ 			if (DirectMode == DirectConnectionMode.TCP)
+ 				InnerClientLoop();
++#endif
+ 			else
+ 				DirectTCPSocket.Close();
+ 		}
+ 		finally {
++#if NETCORE
++			if (token.IsCancellationRequested)
++				CloseCancelledClientSocket(DirectTCPSocket);
++#endif
+ 			if (DirectMode != DirectConnectionMode.UDP)
+ 				ClientLoopThreadRunning = false;
+ 		}
+ 	}
+ 
++#if NETCORE
++	private static void TcpConnectLoop(CancellationToken token)
++#else
+ 	private static void TcpConnectLoop()
++#endif
+ 	{
+ 		bool flag = true;
++#if NETCORE
++		while (flag && !token.IsCancellationRequested) {
++#else
+ 		while (flag) {
++#endif
+ 			flag = false;
+ 			try {
+ 				DirectTCPSocket.Connect(DirectConnectionAddress);
++#if NETCORE
++				if (token.IsCancellationRequested)
++					return;
++#endif
+ 				LockToMode(DirectConnectionMode.TCP, DirectTCPSocket);
+ 				flag = false;
+ 			}
+ 			catch (Exception exception) {
++#if NETCORE
++				if (token.IsCancellationRequested)
++					return;
++#endif
+ 				CrashWatcher.ReportNetworkException(exception);
+ 				if (Disconnect || !Main.gameMenu || !(DirectTCPSocket is TcpSocket)) {
+ 					LockToMode(DirectConnectionMode.TCP, DirectTCPSocket);
+ 					continue;
+ 				}
+ 
++#if NETCORE
++				if (Platform.IsOSX && token.WaitHandle.WaitOne(200))
++					return;
++#else
+ 				if (Platform.IsOSX)
+ 					Thread.Sleep(200);
++#endif
+ 
+ 				flag = DirectMode == DirectConnectionMode.None;
+ 				if (Platform.IsOSX && flag) {
+@@ -581,11 +_,19 @@
+ 		ClientLoopThreadRunning = true;
+ 	}
+ 
++#if NETCORE
++	private static void InnerClientLoop(CancellationToken token)
++#else
+ 	private static void InnerClientLoop()
++#endif
+ 	{
+ 		try {
+ 			int num = -1;
++#if NETCORE
++			while (!Disconnect && !token.IsCancellationRequested) {
++#else
+ 			while (!Disconnect) {
++#endif
+ 				if (Connection.IsConnected()) {
+ 					Connection.IsActive = true;
+ 					if (Connection.State == 0) {
+@@ -655,6 +_,11 @@
+ 				num = Connection.State;
+ 			}
+ 
++#if NETCORE
++			if (token.IsCancellationRequested)
++				return;
++#endif
++
+ 			try {
+ 				Connection.IsActive = false;
+ 				Connection.Socket.Close();
+@@ -687,6 +_,10 @@
+ 			Main.SwitchNetMode(0);
+ 		}
+ 		catch (Exception value) {
++#if NETCORE
++			if (token.IsCancellationRequested)
++				return;
++#endif
+ 			try {
+ 				using StreamWriter streamWriter = new StreamWriter("client-crashlog.txt", append: true);
+ 				streamWriter.WriteLine(DateTime.Now);
+@@ -699,6 +_,11 @@
+ 			Disconnect = true;
+ 		}
+ 
++#if NETCORE
++		if (token.IsCancellationRequested)
++			return;
++#endif
++
+ 		if (Netplay.OnDisconnect != null)
+ 			Netplay.OnDisconnect();
+ 	}
+@@ -716,7 +_,13 @@
+ 	public static void StartSocialClient(ISocket socket)
+ 	{
+ 		CleanupClientThreads();
++#if NETCORE
++		clientCancellation = new CancellationTokenSource();
++		var token = clientCancellation.Token;
++		Thread obj = new Thread(threadContext => SocialClientLoop(threadContext, token)) {
++#else
+ 		Thread obj = new Thread(SocialClientLoop) {
++#endif
+ 			Name = "Social Client Thread",
+ 			IsBackground = true
+ 		};
+@@ -735,10 +_,22 @@
+ 
+ 	private static void CleanupClientThreads()
+ 	{
++#if NETCORE
++		clientCancellation?.Cancel();
++
++		foreach (Thread clientThread in clientThreads) {
++			if (clientThread.IsAlive)
++				clientThread.Join();
++		}
++
++		clientCancellation?.Dispose();
++		clientCancellation = null;
++#else
+ 		foreach (Thread clientThread in clientThreads) {
+ 			if (clientThread.IsAlive)
+ 				clientThread.Abort();
+ 		}
++#endif
+ 
+ 		clientThreads.Clear();
+ 	}
+@@ -764,7 +_,13 @@
+ 		if (UseGNS)
+ 			DirectUDPSocket = new GNS_Socket();
+ 
++#if NETCORE
++		clientCancellation = new CancellationTokenSource();
++		var token = clientCancellation.Token;
++		Thread obj = new Thread(() => TcpClientLoop(token)) {
++#else
+ 		Thread obj = new Thread(TcpClientLoop) {
++#endif
+ 			Name = "TCP Client Thread",
+ 			IsBackground = true
+ 		};
+@@ -772,7 +_,11 @@
+ 		AttachClientThread(obj);
+ 		obj.Start();
+ 		if (UseGNS && DirectConnectionAddress is TcpAddress && ServerIPText != "127.0.0.1") {
++#if NETCORE
++			Thread obj2 = new Thread(() => UDPClientLoop(token)) {
++#else
+ 			Thread obj2 = new Thread(UDPClientLoop) {
++#endif
+ 				Name = "UDP Client Thread",
+ 				IsBackground = true
+ 			};
 @@ -907,7 +_,15 @@
  	public static int GetSectionX(int x) => x / 200;
  	public static int GetSectionY(int y) => y / 150;
