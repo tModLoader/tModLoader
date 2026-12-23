@@ -1,0 +1,11 @@
+--- src/TerrariaNetCore/Terraria/Utilities/SWTimeSpan.cs
++++ src/tModLoader/Terraria/Utilities/SWTimeSpan.cs
+@@ -12,7 +_,7 @@
+ 	public readonly long Ticks = swTicks;
+ 
+ 	public readonly double TotalSeconds => Ticks / (double)Stopwatch.Frequency;
+-	public readonly double TotalMilliseconds => Ticks / (double)(Stopwatch.Frequency * 1000);
++	public readonly double TotalMilliseconds => TotalSeconds * 1000.0;
+ 
+ 	public static SWTimeSpan operator -(SWTimeSpan a, SWTimeSpan b) => new(a.Ticks - b.Ticks);
+ 	public static SWTimeSpan operator +(SWTimeSpan a, SWTimeSpan b) => new(a.Ticks + b.Ticks);
