@@ -1,5 +1,86 @@
 --- src/Terraria/Terraria/ServerAutoFinder.cs
 +++ src/TerrariaNetCore/Terraria/ServerAutoFinder.cs
+@@ -65,10 +_,23 @@
+ 	public static List<SearchServerResult> Results = new List<SearchServerResult>();
+ 	public static List<SearchServerResult> DisplayFriendResults = new List<SearchServerResult>();
+ 
++#if NETCORE
++	private static CancellationTokenSource searchCancellation;
++#endif
++
++#if NETCORE
++	private static void BroadcastRecieveThread(CancellationToken token)
++#else
+ 	private static void BroadcastRecieveThread()
++#endif
+ 	{
+ 		TempResults.Clear();
++#if NETCORE
++		if (token.WaitHandle.WaitOne(1000))
++			return;
++#else
+ 		Thread.Sleep(1000);
++#endif
+ 		Stage = ServerAutoFinderStage.SettingUp;
+ 		while (true) {
+ 			try {
+@@ -79,12 +_,28 @@
+ 			}
+ 			catch (SocketException exception) {
+ 				CrashWatcher.ReportNetworkException(exception);
++#if NETCORE
++				broadcastClient?.Close();
++				broadcastClient = null;
++
++				if (token.WaitHandle.WaitOne(5000))
++					return;
++#else
+ 				Thread.Sleep(5000);
++#endif
+ 				continue;
+ 			}
+ 			catch (SecurityException exception2) {
+ 				CrashWatcher.ReportNetworkException(exception2);
++#if NETCORE
++				broadcastClient?.Close();
++				broadcastClient = null;
++
++				if (token.WaitHandle.WaitOne(5000))
++					return;
++#else
+ 				Thread.Sleep(5000);
++#endif
+ 				continue;
+ 			}
+ 			catch (Exception ex) {
+@@ -95,12 +_,27 @@
+ 		}
+ 
+ 		Stage = ServerAutoFinderStage.Searching;
++#if NETCORE
++		while (!token.IsCancellationRequested) {
++#else
+ 		while (true) {
++#endif
+ 			IPEndPoint remoteEP = new IPEndPoint(IPAddress.Any, 0);
+ 			byte[] array = null;
+ 			try {
++#if NETCORE
++				var result = broadcastClient.ReceiveAsync(token).AsTask().GetAwaiter().GetResult();
++				array = result.Buffer;
++				remoteEP = result.RemoteEndPoint;
++#else
+ 				array = broadcastClient.Receive(ref remoteEP);
++#endif
+ 			}
++#if NETCORE
++			catch (OperationCanceledException) when (token.IsCancellationRequested) {
++				return;
++			}
++#endif
+ 			catch (Exception ex2) {
+ 				throw ex2;
+ 			}
 @@ -224,8 +_,10 @@
  			if (SteamUtils.GetImageSize(mediumFriendAvatar, out var pnWidth, out var pnHeight)) {
  				byte[] array = new byte[pnWidth * pnHeight * 4];
@@ -11,3 +92,143 @@
  				}
  			}
  
+@@ -252,8 +_,17 @@
+ 		return null;
+ 	}
+ 
++#if NETCORE
++	public static SearchServerResult[] FindUserSessions(CSteamID[] users, CancellationToken token)
++#else
+ 	public static SearchServerResult[] FindUserSessions(CSteamID[] users)
++#endif
+ 	{
++#if NETCORE
++		if (token.IsCancellationRequested)
++			return null;
++#endif
++
+ 		if (users != null && users.Length != 0) {
+ 			sessions.Clear();
+ 			sessionPending.Clear();
+@@ -261,6 +_,10 @@
+ 			Interlocked.Exchange(ref sessionsRemaining, users.Length);
+ 			CGameID cGameID = new CGameID((AppId_t)105600u);
+ 			foreach (CSteamID cSteamID in users) {
++#if NETCORE
++				if (token.IsCancellationRequested)
++					return null;
++#endif
+ 				bool flag = false;
+ 				if (SteamFriends.GetFriendGamePlayed(cSteamID, out var pFriendGameInfo) && pFriendGameInfo.m_gameID == cGameID && pFriendGameInfo.m_steamIDLobby.IsValid()) {
+ 					if (sessions.TryGetValue(pFriendGameInfo.m_steamIDLobby.m_SteamID, out var value)) {
+@@ -285,7 +_,17 @@
+ 					DecrementSessionsLeft();
+ 			}
+ 
++#if NETCORE
++			if (token.CanBeCanceled) {
++				if (WaitHandle.WaitAny(new[] { token.WaitHandle, opCompleteEvent }) == 0)
++					return null;
++			}
++			else {
++				opCompleteEvent.WaitOne();
++			}
++#else
+ 			opCompleteEvent.WaitOne();
++#endif
+ 			List<SearchServerResult> list = new List<SearchServerResult>();
+ 			foreach (KeyValuePair<ulong, SearchServerResult> session in sessions) {
+ 				if (session.Value.NumberOfPlayers != 0)
+@@ -334,17 +_,34 @@
+ 			opCompleteEvent.Set();
+ 	}
+ 
++#if NETCORE
++	private static void LookForFriendPlatformGames(CancellationToken token)
++#else
+ 	private static void LookForFriendPlatformGames()
++#endif
+ 	{
++#if NETCORE
++		while (!token.IsCancellationRequested) {
++			SearchServerResult[] array = FindUserSessions(GetSteamFriends(), token);
++
++			if (token.IsCancellationRequested)
++				break;
++#else
+ 		while (true) {
+ 			SearchServerResult[] array = FindUserSessions(GetSteamFriends());
++#endif
+ 			lock (FriendResults) {
+ 				FriendResults.Clear();
+ 				if (array != null)
+ 					FriendResults.AddRange(array);
+ 			}
+ 
++#if NETCORE
++			if (token.WaitHandle.WaitOne(5000))
++				break;
++#else
+ 			Thread.Sleep(5000);
++#endif
+ 		}
+ 	}
+ 
+@@ -357,11 +_,21 @@
+ 			StopSearching();
+ 
+ 		Stage = ServerAutoFinderStage.Initial;
++#if NETCORE
++		searchCancellation = new CancellationTokenSource();
++		var token = searchCancellation.Token;
++		broadcastThread = new Thread(() => BroadcastRecieveThread(token));
++#else
+ 		broadcastThread = new Thread(BroadcastRecieveThread);
++#endif
+ 		broadcastThread.IsBackground = true;
+ 		broadcastThread.Start();
+ 		if (SocialAPI.Mode == SocialMode.Steam) {
++#if NETCORE
++			friendThread = new Thread(() => LookForFriendPlatformGames(token));
++#else
+ 			friendThread = new Thread(LookForFriendPlatformGames);
++#endif
+ 			friendThread.IsBackground = true;
+ 			friendThread.Start();
+ 		}
+@@ -369,8 +_,16 @@
+ 
+ 	public static void StopSearching()
+ 	{
++#if NETCORE
++		searchCancellation?.Cancel();
++#endif
++
+ 		if (broadcastThread != null) {
++#if NETCORE
++			broadcastThread.Join();
++#else
+ 			broadcastThread.Abort();
++#endif
+ 			broadcastThread = null;
+ 			if (broadcastClient != null) {
+ 				broadcastClient.Close();
+@@ -379,9 +_,18 @@
+ 		}
+ 
+ 		if (friendThread != null) {
++#if NETCORE
++			friendThread.Join();
++#else
+ 			friendThread.Abort();
++#endif
+ 			friendThread = null;
+ 		}
++
++#if NETCORE
++		searchCancellation?.Dispose();
++		searchCancellation = null;
++#endif
+ 
+ 		TempResults.Clear();
+ 		Results.Clear();
