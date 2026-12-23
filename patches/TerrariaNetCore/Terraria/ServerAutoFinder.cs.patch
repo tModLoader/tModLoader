@@ -1,0 +1,13 @@
+--- src/Terraria/Terraria/ServerAutoFinder.cs
++++ src/TerrariaNetCore/Terraria/ServerAutoFinder.cs
+@@ -224,8 +_,10 @@
+ 			if (SteamUtils.GetImageSize(mediumFriendAvatar, out var pnWidth, out var pnHeight)) {
+ 				byte[] array = new byte[pnWidth * pnHeight * 4];
+ 				if (SteamUtils.GetImageRGBA(mediumFriendAvatar, array, (int)(pnWidth * pnHeight * 4))) {
++					Main.QueueMainThreadAction(() => {
+ 					value.Image = new Texture2D(Main.instance.GraphicsDevice, (int)pnWidth, (int)pnHeight);
+ 					value.Image.SetData(array);
++					});
+ 				}
+ 			}
+ 
