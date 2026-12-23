@@ -53,29 +53,6 @@
  				}
  			}
  		}
-@@ -4055,8 +_,9 @@
- 			return false;
- 
- 		btype = item.buffType;
--		bool flag = QuickBuff_ShouldBotherUsingThisBuff(btype);
-+		bool flag = CombinedHooks.CanUseItem(this, item) && QuickBuff_ShouldBotherUsingThisBuff(btype);
- 		if (item.mana > 0 && flag) {
-+			/*
- 			if (statMana >= (int)((float)item.mana * manaCost)) {
- 				ApplyManaRegenerationDelay();
- 				statMana -= (int)((float)item.mana * manaCost);
-@@ -4064,6 +_,11 @@
- 			else {
- 				flag = false;
- 			}
-+			*/
-+			if (CheckMana(item, -1, true, true))
-+				ApplyManaRegenerationDelay();
-+			else
-+				flag = false;
- 		}
- 
- 		if (Main.lightPet[btype] || Main.vanityPet[btype])
 @@ -4833,9 +_,16 @@
  
 +	/// <summary>

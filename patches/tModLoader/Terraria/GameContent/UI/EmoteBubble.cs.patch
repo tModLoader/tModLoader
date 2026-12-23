@@ -49,7 +49,7 @@
  	public static int NewBubble(int emoticon, WorldUIAnchor bubbleAnchor, int time)
  	{
  		if (Main.netMode == 1)
-@@ -66,24 +_,44 @@
+@@ -66,24 +_,43 @@
  			NetMessage.SendData(91, -1, -1, null, emoteBubble.ID);
  
  		OnBubbleChange(emoteBubble.ID);
@@ -80,7 +80,6 @@
 +		emoteBubble.ID = AssignNewID();
 +		byID[emoteBubble.ID] = emoteBubble;
  		if (Main.netMode == 2)
-+			Tuple<int, float> tuple = SerializeNetAnchor(bubbleAnchor);
  			NetMessage.SendData(91, -1, -1, null, emoteBubble.ID);
  
 +		EmoteBubbleLoader.OnSpawn(emoteBubble);
@@ -122,14 +121,14 @@
  		bool flag = lifeTime < 6 || lifeTimeStart - lifeTime < 6;
  		Rectangle value2 = value.Frame(8, EMOTE_SHEET_VERTICAL_FRAMES, (!flag) ? 1 : 0);
  		Vector2 origin = new Vector2(value2.Width / 2, value2.Height);
-@@ -141,14 +_,35 @@
+@@ -141,15 +_,38 @@
  			position = Main.ReverseGravitySupport(position);
  		}
  
 +		// vector: draw position
 +		// value2: bubble background frame
 +		// flag: whether the emote bubble is actually showing
-+		Rectangle emoteFrame = (emote >= 0 && emote < EmoteID.Count) ? value.Frame(8, 39, emote * 2 % 8 + frame, 1 + emote / 4) : new Rectangle(0, 0, 34, 28);
++		Rectangle emoteFrame = (emote >= 0 && emote < EmoteID.Count) ? value.Frame(8, EMOTE_SHEET_VERTICAL_FRAMES, emote * 2 % 8 + frame, 1 + emote / 4) : new Rectangle(0, 0, 34, 28);
 +
 +		if (emote == -1) {
 +			position += new Vector2(effect.HasFlag(SpriteEffects.FlipHorizontally) ? 1 : (-1), -emoteFrame.Height + 3);
@@ -158,8 +157,11 @@
 -			sb.Draw(value, position, value.Frame(8, EMOTE_SHEET_VERTICAL_FRAMES, emote * 2 % 8 + frame, 1 + emote / 4), Color.White, 0f, origin, 1f, effect, 0f);
 +			sb.Draw(value, position, emoteFrame, Color.White, 0f, origin, 1f, effect, 0f);
  		}
++
++		EmoteBubbleLoader.PostDraw(this, sb, value, position, emoteFrame, origin, effect);
  	}
  
+ 	private Vector2 GetPosition(out SpriteEffects effect)
 @@ -182,6 +_,10 @@
  		}
  	}

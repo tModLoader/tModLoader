@@ -25,6 +25,15 @@
  	public static void ResetSections()
  	{
  		RemoteClient[] clients = Clients;
+@@ -210,7 +_,7 @@
+ 				Clients[num].Reset();
+ 				Clients[num].Activate(result);
+ 				NetMessage.SendData(163, num);
+-				Console.WriteLine(Language.GetTextValue("Net.ClientConnecting", result.GetRemoteAddress()));
++				Logging.ServerConsoleLine(Language.GetTextValue("Net.ClientConnecting", result.GetRemoteAddress()));
+ 			}
+ 			else {
+ 				KickClient(result, NetworkText.FromKey("CLI.ServerIsFull"));
 @@ -232,7 +_,7 @@
  		writer.Write((byte)2);
  		kickMessage.Serialize(writer);
@@ -34,6 +43,24 @@
  
  		int num = (int)writer.BaseStream.Position;
  		writer.BaseStream.Position = position;
+@@ -344,7 +_,7 @@
+ 					break;
+ 				case RemoteClient.ConnStatus.Terminated:
+ 					if (!remoteClient.Kicked && !remoteClient.IsAnnouncementCompleted)
+-						Console.WriteLine(Language.GetTextValue("Net.ClientLostConnection", Clients[i].Socket.GetRemoteAddress()));
++						Logging.ServerConsoleLine(Language.GetTextValue("Net.ClientLostConnection", Clients[i].Socket.GetRemoteAddress()));
+ 					remoteClient.Reset();
+ 					if (Main.autoShutdown)
+ 						InitiateShutdownIfHostIsDisconnected();
+@@ -362,7 +_,7 @@
+ 				return;
+ 		}
+ 
+-		Console.WriteLine(Language.GetTextValue("Net.ServerAutoShutdown"));
++		Logging.ServerConsoleLine(Language.GetTextValue("Net.ServerAutoShutdown"));
+ 		Disconnect = true;
+ 	}
+ 
 @@ -661,6 +_,12 @@
  
  	private static void ClientLoopSetup(RemoteAddress address)

@@ -95,7 +95,7 @@ namespace ExampleMod.Content.Projectiles
 
 				// player.CheckMana returns true if the mana cost can be paid. Since the second argument is true, the mana is actually consumed.
 				// If mana shouldn't consumed this frame, the || operator short-circuits its evaluation player.CheckMana never executes.
-				bool manaIsAvailable = !ShouldConsumeMana() || player.CheckMana(player.HeldItem.mana, true, false);
+				bool manaIsAvailable = !ShouldConsumeMana() || player.CheckMana(player.HeldItem, pay: true);
 
 				// The Prism immediately stops functioning if the player is Cursed (player.noItems) or "Crowd Controlled", e.g. the Frozen debuff.
 				// player.channel indicates whether the player is still holding down the mouse button to use the item.

@@ -40,7 +40,7 @@ namespace ExampleMod.Common.Configs.ModConfigShowcases
 			}
 
 			// This code limits changes to only the local host (the host and play client).
-			if (!NetMessage.DoesPlayerSlotCountAsAHost(whoAmI)) {
+			if (!Netplay.DoesPlayerSlotCountAsAHost(whoAmI)) {
 				message = NetworkText.FromKey("tModLoader.ModConfigRejectChangesNotHost"); // "Only the host can change this config"
 				return false;
 			}

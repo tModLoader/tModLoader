@@ -5042,16 +5042,14 @@
  				if (num40 == num39 && !_achievementAdvisor.CanDrawAboveCoins) {
  					_achievementAdvisor.DrawOneAchievement(spriteBatch, new Vector2(num42 - 10 - 47 - 47 - 14 - 14, num43 + 8), large: false);
  					UILinkPointNavigator.SetPosition(1570, new Vector2(num42 - 10 - 47 - 47 - 14 - 14, num43 + 8) + new Vector2(20f) * inventoryScale);
-@@ -37043,7 +_,9 @@
+@@ -37046,6 +_,7 @@
  
- 				if (num40 == num37)
- 					DrawDefenseCounter(num42, num43);
-+				*/
- 
-+				// TODO: review whether this needs to be moved like DrawDefenseCounter
  				if (num40 == num38)
  					DrawInviteButton(screenWidth - 40, num43 + 4);
++				*/
  
+ 				Texture2D value3 = TextureAssets.InventoryTickOn.Value;
+ 				if (player[myPlayer].hideVisibleAccessory[num41])
 @@ -37085,7 +_,12 @@
  				player[myPlayer].mouseInterface = true;
  
@@ -5077,7 +5075,7 @@
  				if ((num50 != 8 || flag4) && (num50 != 9 || flag5)) {
  					num40++;
  					bool flag8 = LocalPlayer.IsItemSlotUnlockedAndUsable(num50);
-@@ -37136,9 +_,25 @@
+@@ -37136,9 +_,26 @@
  			}
  
  			inventoryBack = color;
@@ -5085,6 +5083,7 @@
 +			// Moved from above [[
 +			var defPos = AccessorySlotLoader.DefenseIconPosition;
 +			DrawDefenseCounter((int)defPos.X, (int)defPos.Y);
++			DrawInviteButton(screenWidth - 40, (int)defPos.Y + 4);
 +
 +			if (!_achievementAdvisor.CanDrawAboveCoins) {
 +				var achievePos = new Vector2(defPos.X - 10 - 47 - 47 - 14 - 14, defPos.Y - 56 * inventoryScale * 0.5f);

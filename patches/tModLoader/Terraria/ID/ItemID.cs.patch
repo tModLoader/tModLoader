@@ -405,7 +405,7 @@
 +		/// <br/> 1. Inventory sprite
 +		/// <br/> 2. Held sprite
 +		/// <br/> 3. <see cref="TileID.FoodPlatter"/> sprite
-+		/// <br/><br/> <see cref="Item.DefaultToFood(int, int, int, int, bool, int)"/> will set many common item values for food.
++		/// <br/><br/> <see cref="Item.DefaultToFood(int, int, bool, int)"/> will set many common item values for food.
 +		/// <br/><br/> See <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Consumables/ExampleFoodItem.cs">ExampleFoodItem.cs</see> for an example of how to set up a food item.
 +		/// </summary>
  		public static bool[] IsFood = Factory.CreateBoolSet(353, 357, 1787, 1911, 1912, 1919, 1920, 2266, 2267, 2268, 2425, 2426, 2427, 3195, 3532, 4009, 4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019, 4020, 4021, 4022, 4023, 4024, 4025, 4026, 4027, 4028, 4029, 4030, 4031, 4032, 4033, 4034, 4035, 4036, 4037, 967, 969, 4282, 4283, 4284, 4285, 4286, 4287, 4288, 4289, 4290, 4291, 4292, 4293, 4294, 4295, 4296, 4297, 4403, 4411, 4614, 4615, 4616, 4617, 4618, 4619, 4620, 4621, 4622, 4623, 4624, 4625, 5009, 5042, 5041, 5092, 5093, 5275, 5277, 5278, 5537, 5645);
@@ -559,7 +559,6 @@
 +		/// </summary>
 +		/*
  		public static int[] ExtractinatorMode = Factory.CreateIntSet(-1, 424, 0, 1103, 0, 3347, 1, 2339, 2, 2338, 2, 2337, 2, 4354, 3, 4389, 3, 4377, 3, 4378, 3, 5127, 3, 5128, 3, 5395, 4, 1124, 5, 4090, 6, 173, 6);
--		public static int[] StaffMinionSlotsRequired = Factory.CreateIntSet(1);
 +		*/
 +		public static int[] ExtractinatorMode = Factory.CreateIntSet(-1, SiltBlock, 0, SlushBlock, 0, DesertFossil, DesertFossil, TinCan, OldShoe, FishingSeaweed, OldShoe, OldShoe, OldShoe, LavaMoss, LavaMoss, ArgonMoss, LavaMoss, KryptonMoss, LavaMoss, XenonMoss, LavaMoss, VioletMoss, LavaMoss, RainbowMoss, LavaMoss, PoopBlock, PoopBlock, Hive, Hive, ShellPileBlock, ShellPileBlock, Obsidian, ShellPileBlock);
 +
@@ -567,12 +566,12 @@
 +		/// How many minion slots one usage of this item will spawn.
 +		/// <br/> This is only used when <see cref="ProjectileID.Sets.MinionSacrificable"/>[<see cref="Item.shoot"/>] and <see cref="Main.projPet"/> are <see langword="true"/> and when the player tries to summon a new minion.
 +		/// <br/> The retrieved value's worth of minion slots (<see cref="Projectile.minionSlots"/>) will be killed, if necessary, to make room for the minion projectiles prior to spawning them.
-+		/// <br/> Defaults to <c>1f</c>. If the value is greater than 1f, make sure to check <see cref="Player.maxMinions"/> in <see cref="ModItem.CanUseItem(Player)"/> as well.
++		/// <br/> Defaults to <c>1</c>. If the value is greater than 1, make sure to check <see cref="Player.maxMinions"/> in <see cref="ModItem.CanUseItem(Player)"/> as well.
 +		/// </summary>
 +		/// <remarks>
 +		/// The full process for sacrificing minions can be found at <see cref="Player.FreeUpPetsAndMinions(Item)"/>.
 +		/// </remarks>
-+		public static float[] StaffMinionSlotsRequired = Factory.CreateFloatSet(1f); // TML: changed from int to float.
+ 		public static int[] StaffMinionSlotsRequired = Factory.CreateIntSet(1);
 +
 +		/// <summary>
 +		/// If <see langword="true"/> for a given item type (<see cref="Item.type"/>), then that item can be traded with the <see cref="NPCID.DyeTrader"/> in exchange for strange dyes.

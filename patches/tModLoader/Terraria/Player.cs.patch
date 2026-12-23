@@ -308,7 +308,7 @@
 +	/// </summary>
  	public int maxMinions = 1;
 +	/// <summary>
-+	/// The current number of minions this player has summoned. Note that <see cref="slotsMinions"/> is how the minion limit is tracked, not this.
++	/// The current number of minions this player has summoned.
 +	/// </summary>
  	public int numMinions;
 +	/* TODO: slotsMinions
@@ -2020,6 +2020,15 @@
  			item.stack--;
  			if (item.stack <= 0)
  				item.TurnToAir();
+@@ -4057,7 +_,7 @@
+ 			return false;
+ 
+ 		btype = item.buffType;
+-		bool result = QuickBuff_ShouldBotherUsingThisBuff(btype);
++		bool result = CombinedHooks.CanUseItem(this, item) && QuickBuff_ShouldBotherUsingThisBuff(btype);
+ 		if (Main.lightPet[btype] || Main.vanityPet[btype])
+ 			result = false;
+ 
 @@ -4224,6 +_,9 @@
  
  				if (flag) {
@@ -2563,7 +2572,7 @@
  	public IEntitySource GetProjectileSource_Item(Item item) => new EntitySource_ItemUse(this, item);
  	public IEntitySource GetItemSource_Item(Item item) => new EntitySource_ItemUse(this, item);
  	public IEntitySource GetItemSource_OpenItem(int itemType) => new EntitySource_ItemOpen(this, itemType);
-@@ -7681,9 +_,37 @@
+@@ -7681,9 +_,38 @@
  	public IEntitySource GetItemSource_TileInteraction(int tileCoordsX, int tileCoordsY) => new EntitySource_TileInteraction(this, tileCoordsX, tileCoordsY);
  	public IEntitySource GetNPCSource_TileInteraction(int tileCoordsX, int tileCoordsY) => new EntitySource_TileInteraction(this, tileCoordsX, tileCoordsY);
  	public IEntitySource GetItemSource_OnHit(Entity victim, int itemSourceId) => new EntitySource_OnHit_ByItemSourceID(this, victim, itemSourceId);
@@ -2581,6 +2590,7 @@
 +	internal IEntitySource GetProjectileSource_OnHurt(Entity attacker, int projectileSourceId) => GetSource_OnHurt(attacker, context: ProjectileSourceID.ToContextString(projectileSourceId));
 +	internal IEntitySource GetProjectileSource_Accessory(Item item) => GetSource_Accessory(item);
 +	internal IEntitySource GetProjectileSource_Misc(int projectileSourceId) => GetSource_Misc(context: ProjectileSourceID.ToContextString(projectileSourceId));
++	internal IEntitySource GetProjectileSource_OnHit_AccessoryProc(Entity victim, int itemType) => new EntitySource_OnHit_AccessoryProc(this, victim, itemType);
 +	internal IEntitySource GetProjectileSource_TileInteraction(int tileCoordsX, int tileCoordsY) => GetSource_TileInteraction(tileCoordsX, tileCoordsY);
 +	internal IEntitySource GetItemSource_TileInteraction(int tileCoordsX, int tileCoordsY) => GetSource_TileInteraction(tileCoordsX, tileCoordsY);
 +	internal IEntitySource GetNPCSource_TileInteraction(int tileCoordsX, int tileCoordsY) => GetSource_TileInteraction(tileCoordsX, tileCoordsY);
@@ -7287,7 +7297,7 @@
 +				/*
  				if (Main.myPlayer == whoAmI && (sItem.type == 1991 || sItem.type == 3183 || sItem.type == 4821)) {
 +				*/
-+				if (Main.myPlayer == whoAmI && ItemID.Sets.CatchingTool[sItem.type])
++				if (Main.myPlayer == whoAmI && ItemID.Sets.CatchingTool[sItem.type]) {
  					flag5 = true;
  					ItemCheck_CatchCritters(sItem, itemRectangle2);
  				}

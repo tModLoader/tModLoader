@@ -2788,7 +2788,15 @@
  			netOffset *= 0f;
  		}
  		else if (DebugOptions.FakeNetOffset != Vector2.Zero) {
-@@ -75871,13 +_,17 @@
+@@ -75866,18 +_,25 @@
+ 		if (Main.netMode == 1 && NPCID.Sets.SkipUpdateInUnsyncedTiles[type]) {
+ 			int num4 = (int)(position.X + (float)(width / 2)) / 16;
+ 			int num5 = (int)(position.Y + (float)(height / 2)) / 16;
++			/*
+ 			if (!WorldGen.IsTileLoaded(num4, num5) || !WorldGen.IsTileLoaded(num4 - 3, num5) || !WorldGen.IsTileLoaded(num4 + 3, num5) || !WorldGen.IsTileLoaded(num4, num5 - 3) || !WorldGen.IsTileLoaded(num4, num5 + 3))
++			*/
++			if (!Main.sectionManager.TilesLoaded(num4 - 3, num5 - 3, num4 + 3, num5 + 3))
+ 				return;
  		}
  
  		UpdateNPC_BuffFlagsReset();

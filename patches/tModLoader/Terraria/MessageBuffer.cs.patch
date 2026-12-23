@@ -107,7 +107,7 @@
  						NetMessage.TrySendData(161, -1, -1, NetworkText.FromLiteral(Netplay.HostToken));
  
 +
-+					PlayerLoader.SyncPlayer(player17, -1, -1, true);
++					PlayerLoader.SyncPlayer(player18, -1, -1, true);
 +
  					NetMessage.TrySendData(6);
  					if (Netplay.Connection.State == 2)
@@ -241,7 +241,7 @@
  					nPC8.releaseOwner = reader.ReadByte();
  
 +				// Extra AI is read into a temporary buffer for parity with ProjectileLoader code, and to avoid exceptions causing underreads.
-+				if (bitsByte31[5])
++				if (bitsByte35[5])
 +					NPCLoader.ReceiveExtraAI(nPC8, NPCLoader.ReadExtraAI(reader));
 +
  				if (flag23)
@@ -251,7 +251,7 @@
  				float knockBack2 = (bitsByte32[5] ? reader.ReadSingle() : 0f);
  				int originalDamage = (bitsByte32[6] ? reader.ReadInt16() : 0);
  				array[2] = (bitsByte33[0] ? reader.ReadSingle() : 0f);
-+				byte[] extraAI = bitsByte33[1] ? ProjectileLoader.ReadExtraAI(reader) : null;
++				byte[] extraAI = bitsByte33[3] ? ProjectileLoader.ReadExtraAI(reader) : null;
 +
  				bool flag17 = bitsByte33[1];
  				bool flag18 = bitsByte33[2];
@@ -521,6 +521,25 @@
  						NetMessage.TrySendData(3, whoAmI);
  					}
  					else {
+@@ -1990,10 +_,18 @@
+ 
+ 				Player player2 = Main.player[num9];
+ 				player2.itemRotation = reader.ReadSingle();
++				// TML changes how item synchronization works, making it based on remote players' already-synchronized input.
++				// Setting itemAnimation in this packet would interfere with that. #ItemTimeOnAllClients
++				/*
+ 				player2.itemAnimation = reader.ReadInt16();
+ 				player2.itemAnimationMax = reader.ReadInt16();
++				*/
++				_ = reader.ReadInt16();
++				_ = reader.ReadInt16();
+ 				player2.channel = player2.inventory[player2.selectedItem].channel;
++				/*
+ 				player2.reuseDelay = player2.inventory[player2.selectedItem].reuseDelay;
++				*/
+ 				if (Main.netMode == 2)
+ 					NetMessage.TrySendData(41, -1, whoAmI, null, num9);
+ 
 @@ -2117,7 +_,11 @@
  				if (Main.tile[num249, num250] == null)
  					Main.tile[num249, num250] = new Tile();

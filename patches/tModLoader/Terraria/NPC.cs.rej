@@ -1,8 +1,0 @@
-@@ -75877,6 +_,7 @@
- 			bool flag = false;
- 			int num4 = (int)(position.X + (float)(width / 2)) / 16;
- 			int num5 = (int)(position.Y + (float)(height / 2)) / 16;
-+			/*
- 			try {
- 				if (num4 >= 4 && num4 <= Main.maxTilesX - 4 && num5 >= 4 && num5 <= Main.maxTilesY - 4) {
- 					if (Main.tile[num4, num5] == null)

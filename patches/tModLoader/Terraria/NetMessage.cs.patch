@@ -161,7 +161,7 @@
  
 +					byte[] extraAI = ProjectileLoader.WriteExtraAI(projectile);
 +					bool hasExtraAI = extraAI?.Length > 0;
-+					bitsByte32[1] = hasExtraAI; // This bit is unused by vanilla
++					bitsByte32[3] = hasExtraAI; // This bit is unused by vanilla
 +
  					if ((byte)bitsByte32 != 0)
  						bitsByte31[2] = true;
@@ -265,7 +265,7 @@
  
  					break;
  				}
-@@ -1182,14 +_,24 @@
+@@ -1182,9 +_,14 @@
  					writer.Write((short)number);
  					writer.Write((short)number2);
  					Item item4 = Main.player[(int)number4].inventory[(int)number3];
@@ -280,16 +280,6 @@
  					break;
  				}
  				case 91: {
- 					writer.Write(number);
- 					if (number2 == 255f) {
-+					// TODO: review
-+						if (number2 == 2f)
-+							writer.Write(number3);
-+						else
-+							writer.Write((ushort)number3);
- 						writer.Write(byte.MaxValue);
- 						break;
- 					}
 @@ -1337,6 +_,11 @@
  					writer.Write(number);
  					break;
@@ -517,11 +507,11 @@
  				if (Main.netMode == 1) {
  					Main.menuMode = 15;
  					Main.statusText = Language.GetTextValue("Error.BadHeaderBufferOverflow");
-+					ModNet.Error($"BlockCopy bounds error: srclen={bytes.Length}, dstlen={buffer[i].readBuffer.Length}, dstoffset={buffer[i].totalData}, num={streamLength}", e);
++					ModNet.Error($"BlockCopy bounds error: srclen={bytes.Length}, dstlen={buffer[i].readBuffer.Length}, dstoffset={buffer[i].totalData}, num={streamLength}", ex);
  					Netplay.Disconnect = true;
  				}
  				else {
-@@ -2349,11 +_,35 @@
+@@ -2349,11 +_,34 @@
  			buffer[bufferIndex].checkBytes = false;
  			int num = 0;
  			int num2 = buffer[bufferIndex].totalData;
@@ -537,8 +527,7 @@
 +					// In particular, a zero length would leave this loop at the same offset forever.
 +					if (num3 < 3) {
 +						if (Main.netMode == 2) {
-+							Netplay.Clients[bufferIndex].SetPendingTermination($"Invalid packet length: {num3}");
-+							Netplay.Clients[bufferIndex].PendingTerminationApproved = true;
++							Netplay.Clients[bufferIndex].RequestTermination($"Invalid packet length: {num3}");
 +						}
 +						else {
 +							ModNet.Error(bufferIndex, $"Invalid packet length: {num3}");
@@ -662,3 +651,22 @@
  			Netplay.Clients[plr].Name = "Anonymous";
  		}
  
+@@ -2613,7 +_,7 @@
+ 		if (!Netplay.Clients[plr].IsAnnouncementCompleted) {
+ 			Netplay.Clients[plr].IsAnnouncementCompleted = true;
+ 			ChatHelper.BroadcastChatMessage(NetworkText.FromKey(Lang.mp[19].Key, Main.player[plr].name), new Color(255, 240, 20), plr);
+-			Console.WriteLine(Lang.mp[19].Format(Main.player[plr].name));
++			Logging.ServerConsoleLine(Lang.mp[19].Format(Main.player[plr].name));
+ 		}
+ 
+ 		for (int i = 0; i < 255; i++) {
+@@ -2692,6 +_,9 @@
+ 			SyncOnePlayer_ItemArray(plr, toWho, fromWho, Main.player[plr].Loadouts[1].Dye, PlayerItemSlotID.Loadout2_Dye_0);
+ 			SyncOnePlayer_ItemArray(plr, toWho, fromWho, Main.player[plr].Loadouts[2].Armor, PlayerItemSlotID.Loadout3_Armor_0);
+ 			SyncOnePlayer_ItemArray(plr, toWho, fromWho, Main.player[plr].Loadouts[2].Dye, PlayerItemSlotID.Loadout3_Dye_0);
++
++			PlayerLoader.SyncPlayer(Main.player[plr], toWho, fromWho, false);
++
+ 			for (int l = 0; l < 1000; l++) {
+ 				Projectile projectile = Main.projectile[l];
+ 				if (projectile.active && projectile.owner == plr)

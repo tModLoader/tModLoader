@@ -268,9 +268,9 @@
  	public bool minion;
 +
 +	/// <summary>
-+	/// Set to 1f on a minion to count it towards the minion limit of the summoning player (Optic Staff summons two minions at once with 0.5f each)
++	/// Set to 1 on a minion to count it towards the minion limit of the summoning player.
 +	/// <br/> Make sure to set <see cref="ItemID.Sets.StaffMinionSlotsRequired"/> for the minion summoning item to the sum of the minionSlots values of the minions that will be spawned.
-+	/// <br/> Defaults to 0f.
++	/// <br/> Defaults to 0.
 +	/// </summary>
  	public int minionSlots;
 +	/// <summary>
@@ -664,7 +664,7 @@
  	}
  
 +	/// <summary>
-+	/// Spawns a projectile into the game world with the given type. The spawn position is given in world coordinates by the X and Y parameters. SpeedX and SpeedY dictate the initial velocity. Damage and KnockBack are self-explanatory. Owner is the player who spawned the projectile, almost always Main.myPlayer. ai0, ai1, and ai2 will initialize the Projectile.ai[] array with the supplied values. This can be used to pass in information to the Projectile. The Projectile AI code will have to be written to utilize those values. <paramref name="modifer"/> can be used to adjust the spawned projectile before it is synced over the network. The return value is the index of the spawned Projectile within the <see cref="Main.projectile"/> array.
++	/// Spawns a projectile into the game world with the given type. The spawn position is given in world coordinates by the X and Y parameters. SpeedX and SpeedY dictate the initial velocity. Damage and KnockBack are self-explanatory. Owner is the player who spawned the projectile, almost always Main.myPlayer. ai0, ai1, and ai2 will initialize the Projectile.ai[] array with the supplied values. This can be used to pass in information to the Projectile. The Projectile AI code will have to be written to utilize those values. <paramref name="modifier"/> can be used to adjust the spawned projectile before it is synced over the network. The return value is the index of the spawned Projectile within the <see cref="Main.projectile"/> array.
 +	/// <br/> Make sure that this method is called only by the client in charge of the source causing this projectile to spawn. Failure to do this will result in the projectile spawning once for each player in the world. For example, if Player code uses this method, make sure to first check <code>if(Main.myPlayer == Player.whoAmI)</code> to ensure that only the local player spawns the projectile.
 +	/// <br/> Projectiles spawning other projectiles should check <code>if(Main.myPlayer == Projectile.owner)</code>
 +	/// <br/> If the source is an NPC or non-player owned projectile, checking <code>if (Main.netMode != NetmodeID.MultiplayerClient)</code> will ensure that clients don't attempt to spawn the projectile.
@@ -681,7 +681,7 @@
 +	/// <param name="ai0"></param>
 +	/// <param name="ai1"></param>
 +	/// <param name="ai2"></param>
-+	/// <param name="modifer">An optional delegate invoked with the spawned <see cref="Projectile"/> right before it is returned, allowing final adjustments before it is synced over the network, similar to <see cref="ModProjectile.OnSpawn(IEntitySource)"/>. Vanilla uses can be seen in the <see cref="NewProjectileModifiers"/> class.</param>
++	/// <param name="modifier">An optional delegate invoked with the spawned <see cref="Projectile"/> right before it is returned, allowing final adjustments before it is synced over the network, similar to <see cref="ModProjectile.OnSpawn(IEntitySource)"/>. Vanilla uses can be seen in the <see cref="NewProjectileModifiers"/> class.</param>
 +	/// <returns>The index of the spawned projectile within <see cref="Main.projectile"/>.</returns>
  	public static int NewProjectile(IEntitySource spawnSource, float X, float Y, float SpeedX, float SpeedY, int Type, int Damage, float KnockBack, int Owner = -1, float ai0 = 0f, float ai1 = 0f, float ai2 = 0f, NewProjectileModifier modifier = null)
  	{
@@ -696,6 +696,24 @@
  		projectile.FindBannerToAssociateTo(spawnSource);
  		projectile.TrackMinionSpawnSource(spawnSource);
  		if (projectile.aiStyle == 1) {
+@@ -9897,8 +_,17 @@
+ 			}
+ 		}
+ 
++		// Copied from 1.3, moved from Shoot context to OnSpawn with matching logic
++		if (Main.netMode != NetmodeID.Server && spawnSource is EntitySource_ItemUse_WithAmmo) {
++			Player throwingPlayer = Main.player[Owner];
++			if (throwingPlayer.AnyThrownCostReduction && throwingPlayer.HeldItem.CountsAsClass(DamageClass.Throwing))
++				projectile.noDropItem = true;
++		}
++
+ 		projectile.SetDefaultsFromSpawnValues();
++		projectile.ApplyStatsFromSource(spawnSource);
+ 		modifier?.Invoke(projectile);
++		ProjectileLoader.OnSpawn(projectile, spawnSource);
+ 		NetMessage.SendData(27, -1, -1, null, projectile.whoAmI);
+ 		Main.player[Owner].TryUpdateChannel(projectile);
+ 		return projectile.whoAmI;
 @@ -9914,25 +_,83 @@
  		}
  	}
@@ -1125,7 +1143,7 @@
  		if (type == 710)
  			BetsySharpnel(victimIndex);
  
-+		CombinedHooks.OnHitNPCWithProj(this, targetNPC, strike, num41); // see addDPS above for patch context of num28
++		CombinedHooks.OnHitNPCWithProj(this, targetNPC, strike, num38); // see addDPS above for patch context of num38
 +
  		if (penetrate > 0 && type != 317 && type != 866) {
  			if (type == 357)
@@ -1592,7 +1610,7 @@
  	public static IEntitySource GetNoneSource() => null;
  	public IEntitySource GetNPCSource_FromThis() => new EntitySource_Parent(this);
  	public IEntitySource GetProjectileSource_FromThis() => new EntitySource_Parent(this);
-@@ -19028,6 +_,22 @@
+@@ -19028,6 +_,24 @@
  	public IEntitySource GetProjectileSource_OnHit_AccessoryProc(Entity victim, int itemType) => new EntitySource_OnHit_AccessoryProc(this, victim, itemType);
  	public IEntitySource GetProjectileSource_OnHit_TagProc(Entity victim, UniqueTagEffect tagEffect) => new EntitySource_OnHit_TagProc(this, victim, tagEffect);
  	public static IEntitySource InheritSource(Projectile projectile) => projectile?.GetProjectileSource_FromThis();
@@ -1602,10 +1620,12 @@
 +
 +	internal IEntitySource GetNPCSource_FromThis() => GetSource_FromThis();
 +	internal IEntitySource GetProjectileSource_FromThis() => GetSource_FromThis();
-+	internal IEntitySource GetItemSource_FromThis() => GetSource_FromThis();
 +	internal IEntitySource GetItemSource_DropAsItem() => GetSource_DropAsItem();
++	internal IEntitySource GetItemSource_FromThis() => GetSource_FromThis();
 +	internal IEntitySource GetProjectileSource_OnHit(Entity victim, int projectileSourceId) => GetSource_OnHit(victim, context: ProjectileSourceID.ToContextString(projectileSourceId));
 +	internal IEntitySource GetItemSource_OnHit(Entity victim, int itemSourceId) => GetSource_OnHit(victim, ItemSourceID.ToContextString(itemSourceId));
++	internal IEntitySource GetProjectileSource_OnHit_AccessoryProc(Entity victim, int itemType) => new EntitySource_OnHit_AccessoryProc(this, victim, itemType);
++	internal IEntitySource GetProjectileSource_OnHit_TagProc(Entity victim, UniqueTagEffect tagEffect) => new EntitySource_OnHit_TagProc(this, victim, tagEffect);
 +
 +	internal static IEntitySource GetNoneSource() => GetSource_None();
 +
@@ -2146,6 +2166,19 @@
  	{
  		Vector2 spinningpoint = new Vector2(7f, 0f);
  		Vector2 vector = new Vector2(1f, 0.7f);
+@@ -60337,10 +_,12 @@
+ 		if (!active)
+ 			return;
+ 
++		int savedTimeLeft = timeLeft;
+ 		ProjectileKey projectileKey = key;
+ 		Vector2 vector = position;
+ 		OnKillOrDespawn();
+ 		Kill_Inner();
++		ProjectileLoader.OnKill(this, savedTimeLeft);
+ 		if ((int)projectileKey == (int)key) {
+ 			active = false;
+ 			if (owner == Main.myPlayer && Main.netMode != 0)
 @@ -60353,14 +_,19 @@
  		int num = timeLeft;
  		timeLeft = 0;
@@ -2197,16 +2230,6 @@
  		}
  		else if (type == 614) {
  			for (int num178 = 0; num178 < 10; num178++) {
-@@ -66771,6 +_,9 @@
- 
- 		if (flag2)
- 			Kill_ExplodeTiles();
-+
-+		// Patch note: End of Projectile.Kill().
-+		ProjectileLoader.OnKill(this, num);
- 	}
- 
- 	private void Kill_ExplodeTiles()
 @@ -66878,6 +_,16 @@
  				int num16 = (int)(position.Y + (float)(height / 2)) / 16;
  				int num17 = 0;

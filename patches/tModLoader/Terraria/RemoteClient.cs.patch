@@ -35,7 +35,15 @@
  		}
  		finally {
  			remoteClient.CheckingSections = false;
-+			// RequestTermination ("Exception in RemoteClient.TryRead");
++			// RequestTermination("Exception in RemoteClient.TryRead");
  		}
  	}
  
+@@ -197,6 +_,7 @@
+ 	public void RequestTermination(string reason)
+ 	{
+ 		Interlocked.CompareExchange(ref _status, 2, 1);
++		ModNet.Log(Id, "Terminating: " + reason);
+ 	}
+ 
+ 	public void ApproveTermination()
