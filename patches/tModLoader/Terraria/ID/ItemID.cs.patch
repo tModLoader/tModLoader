@@ -87,7 +87,7 @@
  		public static List<int> ItemsThatAreProcessedAfterNormalContentSample = new List<int> {
  			1533,
  			1534,
-@@ -49,28 +_,118 @@
+@@ -49,27 +_,117 @@
  			1536,
  			1537
  		};
@@ -99,7 +99,6 @@
  		public static bool[] ReceivesDiagonalCorrectionAsFakeFish = Factory.CreateBoolSet(true, 2342);
  		public static int[] AccessoryIncompatibilityType = Factory.CreateIntSet(-1, 6168, 6168, 6169, 6168, 6194, 6168, 6193, 6168);
  		public static bool[] ShootsOnUseRelease = Factory.CreateBoolSet(false, 198, 3764, 200, 3766, 4258, 4259, 201, 3767, 199, 3765, 203, 3769, 202, 3768, 5535, 5536, 5670, 5671, 671, 3772, 3352);
- 		public static bool[] NoMeleeSpeedBonus = Factory.CreateBoolSet(false, 3821);
 +
 +		/// <summary>
 +		/// If <see langword="true"/> for a given item type (<see cref="Item.type"/>), then that item will not burn when dropped in lava, even if it has a <see cref="Item.rare"/> of <see cref="ItemRarityID.White"/>.
@@ -206,7 +205,7 @@
  		public static int[] ItemsForStuffCannon = new int[50] {
  			2,
  			3,
-@@ -123,6 +_,18 @@
+@@ -122,6 +_,18 @@
  			192,
  			412
  		};
@@ -225,7 +224,7 @@
  		public static bool?[] CanBeQuickusedOnGamepad = Factory.CreateCustomSet<bool?>(null, new object[30] {
  			(short)50,
  			true,
-@@ -155,6 +_,18 @@
+@@ -154,6 +_,18 @@
  			(short)4819,
  			true
  		});
@@ -244,7 +243,7 @@
  		public static bool?[] ForcesBreaksSleeping = Factory.CreateCustomSet<bool?>(null, new object[6] {
  			(short)1991,
  			true,
-@@ -163,11 +_,39 @@
+@@ -162,11 +_,39 @@
  			(short)3183,
  			true
  		});
@@ -284,7 +283,7 @@
  		public static bool?[] ForceConsumption = Factory.CreateCustomSet<bool?>(null, new object[12] {
  			(short)2350,
  			false,
-@@ -182,15 +_,44 @@
+@@ -181,15 +_,44 @@
  			(short)4344,
  			true
  		});
@@ -329,7 +328,7 @@
  		public static FlowerPacketInfo[] flowerPacketInfo = Factory.CreateCustomSet<FlowerPacketInfo>(null, new object[18] {
  			(short)4041,
  			new FlowerPacketInfo {
-@@ -320,18 +_,90 @@
+@@ -319,18 +_,90 @@
  				}
  			}
  		});
@@ -406,7 +405,7 @@
 +		/// <br/> 1. Inventory sprite
 +		/// <br/> 2. Held sprite
 +		/// <br/> 3. <see cref="TileID.FoodPlatter"/> sprite
-+		/// <br/><br/> <see cref="Item.DefaultToFood(int, int, int, int, bool, int)"/> will set many common item values for food.
++		/// <br/><br/> <see cref="Item.DefaultToFood(int, int, bool, int)"/> will set many common item values for food.
 +		/// <br/><br/> See <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Content/Items/Consumables/ExampleFoodItem.cs">ExampleFoodItem.cs</see> for an example of how to set up a food item.
 +		/// </summary>
  		public static bool[] IsFood = Factory.CreateBoolSet(353, 357, 1787, 1911, 1912, 1919, 1920, 2266, 2267, 2268, 2425, 2426, 2427, 3195, 3532, 4009, 4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019, 4020, 4021, 4022, 4023, 4024, 4025, 4026, 4027, 4028, 4029, 4030, 4031, 4032, 4033, 4034, 4035, 4036, 4037, 967, 969, 4282, 4283, 4284, 4285, 4286, 4287, 4288, 4289, 4290, 4291, 4292, 4293, 4294, 4295, 4296, 4297, 4403, 4411, 4614, 4615, 4616, 4617, 4618, 4619, 4620, 4621, 4622, 4623, 4624, 4625, 5009, 5042, 5041, 5092, 5093, 5275, 5277, 5278, 5537, 5645);
@@ -422,7 +421,7 @@
  		public static Color[][] FoodParticleColors = Factory.CreateCustomSet(new Color[0], (short)357, new Color[2] {
  			new Color(253, 209, 77),
  			new Color(253, 178, 78)
-@@ -588,6 +_,15 @@
+@@ -587,6 +_,15 @@
  			new Color(233, 115, 255),
  			new Color(245, 46, 48)
  		});
@@ -438,7 +437,7 @@
  		public static Color[][] DrinkParticleColors = Factory.CreateCustomSet(new Color[0], (short)28, new Color[3] {
  			new Color(164, 16, 47),
  			new Color(246, 34, 79),
-@@ -975,31 +_,168 @@
+@@ -974,31 +_,168 @@
  			new Color(251, 126, 73)
  		});
  		private static BannerEffect DD2BannerEffect = BannerEffect.Reduced;
@@ -560,7 +559,6 @@
 +		/// </summary>
 +		/*
  		public static int[] ExtractinatorMode = Factory.CreateIntSet(-1, 424, 0, 1103, 0, 3347, 1, 2339, 2, 2338, 2, 2337, 2, 4354, 3, 4389, 3, 4377, 3, 4378, 3, 5127, 3, 5128, 3, 5395, 4, 1124, 5, 4090, 6, 173, 6);
--		public static int[] StaffMinionSlotsRequired = Factory.CreateIntSet(1);
 +		*/
 +		public static int[] ExtractinatorMode = Factory.CreateIntSet(-1, SiltBlock, 0, SlushBlock, 0, DesertFossil, DesertFossil, TinCan, OldShoe, FishingSeaweed, OldShoe, OldShoe, OldShoe, LavaMoss, LavaMoss, ArgonMoss, LavaMoss, KryptonMoss, LavaMoss, XenonMoss, LavaMoss, VioletMoss, LavaMoss, RainbowMoss, LavaMoss, PoopBlock, PoopBlock, Hive, Hive, ShellPileBlock, ShellPileBlock, Obsidian, ShellPileBlock);
 +
@@ -568,12 +566,12 @@
 +		/// How many minion slots one usage of this item will spawn.
 +		/// <br/> This is only used when <see cref="ProjectileID.Sets.MinionSacrificable"/>[<see cref="Item.shoot"/>] and <see cref="Main.projPet"/> are <see langword="true"/> and when the player tries to summon a new minion.
 +		/// <br/> The retrieved value's worth of minion slots (<see cref="Projectile.minionSlots"/>) will be killed, if necessary, to make room for the minion projectiles prior to spawning them.
-+		/// <br/> Defaults to <c>1f</c>. If the value is greater than 1f, make sure to check <see cref="Player.maxMinions"/> in <see cref="ModItem.CanUseItem(Player)"/> as well.
++		/// <br/> Defaults to <c>1</c>. If the value is greater than 1, make sure to check <see cref="Player.maxMinions"/> in <see cref="ModItem.CanUseItem(Player)"/> as well.
 +		/// </summary>
 +		/// <remarks>
 +		/// The full process for sacrificing minions can be found at <see cref="Player.FreeUpPetsAndMinions(Item)"/>.
 +		/// </remarks>
-+		public static float[] StaffMinionSlotsRequired = Factory.CreateFloatSet(1f); // TML: changed from int to float.
+ 		public static int[] StaffMinionSlotsRequired = Factory.CreateIntSet(1);
 +
 +		/// <summary>
 +		/// If <see langword="true"/> for a given item type (<see cref="Item.type"/>), then that item can be traded with the <see cref="NPCID.DyeTrader"/> in exchange for strange dyes.
@@ -608,7 +606,7 @@
  		public static bool[] gunProj = Factory.CreateBoolSet(3475, 3540, 3854, 3930);
  		public static int[] SortingPriorityMiscAcorns = Factory.CreateIntSet(-1, 5518, 1, 5438, 2, 4857, 3, 4856, 4, 4855, 5, 4854, 6, 4853, 7, 4851, 8, 4852, 9, 4907, 10, 4871, 11, 27, 12);
  		public static int[] SortingPriorityMiscGems = Factory.CreateIntSet(-1, 999, 1, 182, 2, 178, 3, 179, 4, 177, 5, 180, 6, 181, 7);
-@@ -1014,22 +_,120 @@
+@@ -1013,22 +_,120 @@
  		public static int[] SortingPriorityWeaponsRanged = Factory.CreateIntSet(-1, 905, 1);
  		public static int[] SortingPriorityPotionsBuffs = Factory.CreateIntSet(-1, 678, 1, 2350, 2, 2997, 3, 4870, 4, 2351, 5, 2756, 6, 2352, 7, 2353, 8);
  		public static int[] SortingPriorityPotionsDyeMaterial = Factory.CreateIntSet(-1, 1115, 1, 1114, 2, 1110, 3, 1112, 4, 1108, 5, 1107, 6, 1116, 7, 1109, 8, 1111, 9, 1118, 10, 1117, 11, 1113, 12, 1119, 13);
@@ -729,7 +727,7 @@
  		public static float?[] LockOnAimCompensation = Factory.CreateCustomSet<float?>(null, new object[10] {
  			(short)1336,
  			0.2f,
-@@ -1042,11 +_,47 @@
+@@ -1041,11 +_,47 @@
  			(short)160,
  			0.4f
  		});
@@ -777,7 +775,7 @@
  		public static short[] Workbenches = new short[44] {
  			36,
  			635,
-@@ -1093,7 +_,21 @@
+@@ -1092,7 +_,21 @@
  			5187,
  			5208
  		};
@@ -799,7 +797,7 @@
  		public static bool[] OpenableBag = Factory.CreateBoolSet(3318, 3319, 3320, 3321, 3322, 3323, 3324, 3325, 3326, 3327, 3328, 3329, 3330, 3331, 3332, 3860, 3861, 3862, 4782, 4957, 5111, 2334, 2335, 2336, 3203, 3204, 3205, 3206, 3207, 3208, 4405, 4407, 4877, 5002, 3979, 3980, 3981, 3982, 3983, 3984, 3985, 3986, 3987, 4406, 4408, 4878, 5003, 3093, 4345, 4410, 1774, 6142, 3085, 4879, 1869, 599, 600, 601);
  		public static bool[] HasItemSwap = Factory.CreateBoolSet(5325, 4131, 5060, 5059, 5324, 5329, 5330, 4346, 5391, 5323, 5455, 4767, 5453, 5309, 5454, 6190, 6195, 5358, 5360, 5361, 5359, 5437, 6168, 6169, 6193, 6194, 2611, 5526);
  		public static bool[] RecoverableImportantItem = Factory.CreateBoolSet(3318, 3319, 3320, 3321, 3322, 3323, 3324, 3325, 3326, 3327, 3328, 3329, 3330, 3331, 3332, 3860, 3861, 3862, 4782, 4957, 5111);
-@@ -1180,7 +_,15 @@
+@@ -1179,7 +_,15 @@
  			(short)530,
  			true
  		});
@@ -815,7 +813,7 @@
  		public static UniqueTagEffect[] UniqueTagEffects = Factory.CreateCustomSet<UniqueTagEffect>(null, new object[36] {
  			(short)5688,
  			new WhipTagEffect {
-@@ -1271,6 +_,9 @@
+@@ -1270,6 +_,9 @@
  			(short)4912,
  			new WhipTagEffect_Firecracker()
  		});
@@ -825,7 +823,7 @@
  		public static bool[] IsWireableStatue = Factory.CreateBoolSet(441, 449, 466, 471, 3651, 3652, 3653, 3654, 3655, 3656, 3657, 3658, 3659, 3660, 3661, 3662, 3708, 3709, 3710, 3711, 3712, 3713, 3714, 3715, 3716, 3717, 3718, 3719, 3720, 4397, 4360, 4342, 4466, 5317, 5318, 5319, 440, 443, 444, 445, 446, 452, 454, 459, 463, 464, 478, 473, 2672, 438, 453, 476, 477, 470, 4355, 4276);
  
  		public static void PostSetupContent()
-@@ -1292,6 +_,7 @@
+@@ -1291,6 +_,7 @@
  			}
  		}
  	}
@@ -833,7 +831,7 @@
  
  	private static Dictionary<string, short> _legacyItemLookup;
  	public const short YellowPhasesaberOld = -24;
-@@ -7539,6 +_,7 @@
+@@ -7538,6 +_,7 @@
  	public const short AmmoCyclerNoCycle = 6194;
  	public const short OldStyleParkourBookInactive = 6195;
  	public static readonly short Count = 6196;

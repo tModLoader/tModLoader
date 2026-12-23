@@ -1,0 +1,24 @@
+--- src/Terraria/Terraria/Net/Sockets/TcpSocket.cs
++++ src/TerrariaNetCore/Terraria/Net/Sockets/TcpSocket.cs
+@@ -71,10 +_,21 @@
+ 		}
+ 	}
+ 
++#if NETCORE
++	void ISocket.Connect(RemoteAddress address) => ((ISocket)this).Connect(address, CancellationToken.None);
++
++	void ISocket.Connect(RemoteAddress address, CancellationToken token)
++#else
+ 	void ISocket.Connect(RemoteAddress address)
++#endif
+ 	{
+ 		Invariant.Assert(address.Type == AddressType.Tcp, "TcpSocket can only access a TcpAddress as a remote address.");
+ 		TcpAddress tcpAddress = (TcpAddress)address;
++#if NETCORE
++		if (token.CanBeCanceled)
++			_connection.ConnectAsync(tcpAddress.Address, tcpAddress.Port, token).AsTask().GetAwaiter().GetResult();
++		else
++#endif
+ 		_connection.Connect(tcpAddress.Address, tcpAddress.Port);
+ 		_remoteAddress = address;
+ 	}

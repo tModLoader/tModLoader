@@ -1,0 +1,11 @@
+--- src/TerrariaNetCore/Terraria/GameContent/UI/States/UIMultiplayerHostOptions.cs
++++ src/tModLoader/Terraria/GameContent/UI/States/UIMultiplayerHostOptions.cs
+@@ -48,6 +_,8 @@
+ 	private const int BackButtonIndex = 3004;
+ 	private const int PlayButtonIndex = 3005;
+ 
++	public UIState PreviousUIState { get; set; }
++
+ 	private void UpdatePanelOptionsPositioning()
+ 	{
+ 		if (panelOptions.Count != refreshPanelOptions.Count) {

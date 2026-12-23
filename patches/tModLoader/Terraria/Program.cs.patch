@@ -16,10 +16,10 @@
 +using Terraria.ModLoader.Core;
 +using Terraria.ModLoader.Engine;
 +using Terraria.ModLoader.Exceptions;
+ using Terraria.Net.Sockets;
  using Terraria.Social;
  using Terraria.Utilities;
- #if FNA
-@@ -19,7 +_,7 @@
+@@ -20,7 +_,7 @@
  
  namespace Terraria;
  
@@ -28,7 +28,7 @@
  {
  #if XNA
  	public static bool IsXna = true;
-@@ -68,6 +_,7 @@
+@@ -69,6 +_,7 @@
  		LoadedEverything = true;
  	}
  
@@ -36,7 +36,7 @@
  	private static void ForceJITOnAssembly(Assembly assembly)
  	{
  		Type[] types = assembly.GetTypes();
-@@ -85,6 +_,20 @@
+@@ -86,6 +_,20 @@
  			ThingsLoaded++;
  		}
  	}
@@ -57,7 +57,7 @@
  
  	private static void ForceStaticInitializers(Assembly assembly)
  	{
-@@ -97,8 +_,14 @@
+@@ -98,8 +_,14 @@
  
  	private static void ForceLoadAssembly(Assembly assembly, bool initializeStaticMembers)
  	{
@@ -72,7 +72,7 @@
  		if (initializeStaticMembers)
  			ForceStaticInitializers(assembly);
  	}
-@@ -144,6 +_,15 @@
+@@ -145,6 +_,15 @@
  			return;
  #endif
  
@@ -88,7 +88,7 @@
  		try {
  			Console.OutputEncoding = Encoding.UTF8;
  			if (Platform.IsWindows)
-@@ -155,11 +_,15 @@
+@@ -156,11 +_,15 @@
  		}
  	}
  
@@ -104,7 +104,7 @@
  		if (monoArgs)
  			args = Utils.ConvertMonoArgsToDotNet(args);
  
-@@ -172,6 +_,28 @@
+@@ -173,6 +_,28 @@
  		// Unify server and client dll via launch param
  		Main.dedServ = LaunchParameters.ContainsKey("-server");
  #endif
@@ -133,7 +133,7 @@
  
  #if NETCORE
  		// Remove bad environment variables that might be set by other app installs
-@@ -185,7 +_,9 @@
+@@ -186,7 +_,9 @@
  
  		ThreadPool.SetMinThreads(8, 8);
  		InitializeConsoleOutput();
@@ -143,7 +143,7 @@
  		Platform.Get<IWindowService>().SetQuickEditEnabled(enabled: false);
  		RunGame();
  	}
-@@ -209,8 +_,13 @@
+@@ -210,8 +_,13 @@
  			};
  		}
  
@@ -157,8 +157,8 @@
 +
  			Lang.InitializeLegacyLocalization();
  			SocialAPI.Initialize();
- 			LaunchInitializer.LoadParameters(main);
-@@ -225,7 +_,10 @@
+ 			Main.OnTickForThirdPartySoftwareOnly += GNS_Socket.Update;
+@@ -227,7 +_,10 @@
  #endif
  		}
  		catch (Exception e) {
@@ -169,7 +169,7 @@
  		}
  	}
  
-@@ -240,6 +_,7 @@
+@@ -242,6 +_,7 @@
  #endif
  	}
  
@@ -177,7 +177,7 @@
  	private static void DisplayException(Exception e)
  	{
  		try {
-@@ -266,4 +_,5 @@
+@@ -268,4 +_,5 @@
  		catch {
  		}
  	}

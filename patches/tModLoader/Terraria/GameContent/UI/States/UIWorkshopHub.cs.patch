@@ -17,32 +17,32 @@
  {
  	private UIState _previousUIState;
  	private UIText _descriptionText;
-@@ -40,14 +_,24 @@
- 		int num = 20;
- 		int num2 = 250;
- 		int num3 = 50 + num * 2;
+@@ -41,14 +_,24 @@
+ 		int num2 = 20;
+ 		int num3 = 250;
+ 		int num4 = 50 + num2 * 2;
 +
 +		/*
- 		int num4 = 600;
+ 		int num5 = (num ? 625 : 600);
 +		*/
-+		int num4 = Main.minScreenH;
++		int num5 = Main.minScreenH;
 +
- 		int num5 = num4 - num2 - num3;
+ 		int num6 = num5 - num3 - num4;
  		UIElement uIElement = new UIElement();
  		uIElement.Width.Set(600f, 0f);
- 		uIElement.Top.Set(num2, 0f);
- 		uIElement.Height.Set(num4 - num2, 0f);
+ 		uIElement.Top.Set(num3, 0f);
+ 		uIElement.Height.Set(num5 - num3, 0f);
  		uIElement.HAlign = 0.5f;
 +
 +		/*
- 		int num6 = 154;
+ 		int num7 = 154;
 +		*/
-+		int num6 = 70 * 4 + 4;
++		int num7 = 70 * 4 + 4;
 +
  		UIPanel uIPanel = new UIPanel();
  		uIPanel.Width.Set(0f, 1f);
- 		uIPanel.Height.Set(num5, 0f);
-@@ -87,12 +_,13 @@
+ 		uIPanel.Height.Set(num6, 0f);
+@@ -88,12 +_,13 @@
  		_buttonLogs = uITextPanel3;
  		UIElement uIElement3 = MakeButton_OpenWorkshopWorldsImportMenu();
  		uIElement3.HAlign = 0f;
@@ -58,7 +58,7 @@
  		uIElement3 = MakeButton_OpenPublishWorldsMenu();
  		uIElement3.HAlign = 0f;
  		uIElement3.VAlign = 1f;
-@@ -101,6 +_,10 @@
+@@ -102,6 +_,10 @@
  		uIElement3.HAlign = 1f;
  		uIElement3.VAlign = 1f;
  		uIElement2.Append(uIElement3);
@@ -66,10 +66,10 @@
 +
 +		AppendTmlElements(uIElement2);
 +
- 		AddHorizontalSeparator(uIPanel, num6 + 6 + 6);
- 		AddDescriptionPanel(uIPanel, num6 + 8 + 6 + 6, num5 - num6 - 12 - 12 - 8, "desc");
+ 		AddHorizontalSeparator(uIPanel, num7 + 6 + 6);
+ 		AddDescriptionPanel(uIPanel, num7 + 8 + 6 + 6, num6 - num7 - 12 - 12 - 8, "desc");
  		uIPanel.Append(uIElement2);
-@@ -179,6 +_,9 @@
+@@ -180,6 +_,9 @@
  	public void ShowOptionDescription(UIMouseEvent evt, UIElement listeningElement)
  	{
  		LocalizedText localizedText = null;
@@ -79,7 +79,7 @@
  		if (listeningElement == _buttonUseResourcePacks)
  			localizedText = Language.GetText("Workshop.HubDescriptionUseResourcePacks");
  
-@@ -233,17 +_,23 @@
+@@ -234,17 +_,23 @@
  
  	private UIElement MakeFancyButton(string iconImagePath, string textKey)
  	{
@@ -105,7 +105,7 @@
  			IgnoresMouseInteraction = true,
  			VAlign = 0.5f
  		};
-@@ -276,7 +_,6 @@
+@@ -277,7 +_,6 @@
  	private void GoBackClick(UIMouseEvent evt, UIElement listeningElement)
  	{
  		HandleBackButtonUsage();
@@ -113,7 +113,7 @@
  	}
  
  	private void GoLogsClick(UIMouseEvent evt, UIElement listeningElement)
-@@ -315,13 +_,14 @@
+@@ -316,13 +_,14 @@
  
  	public void HandleBackButtonUsage()
  	{
@@ -130,7 +130,7 @@
  		SoundEngine.PlaySound(11);
  	}
  
-@@ -333,7 +_,11 @@
+@@ -334,7 +_,11 @@
  
  	private void SetupGamepadPoints(SpriteBatch spriteBatch)
  	{
@@ -142,7 +142,7 @@
  		int num = 3000;
  		int idRangeEndExclusive = num;
  		UILinkPoint linkPoint = _helper.GetLinkPoint(idRangeEndExclusive++, _buttonUseResourcePacks);
-@@ -350,6 +_,7 @@
+@@ -351,6 +_,7 @@
  		_helper.PairUpDown(linkPoint4, linkPoint5);
  		_helper.PairUpDown(linkPoint2, linkPoint6);
  		_helper.MoveToVisuallyClosestPoint(num, idRangeEndExclusive);

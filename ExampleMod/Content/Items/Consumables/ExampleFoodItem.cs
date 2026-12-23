@@ -40,7 +40,7 @@ namespace ExampleMod.Content.Items.Consumables
 			// This code matches the ApplePie code.
 
 			// DefaultToFood sets all of the food related item defaults such as the buff type, buff duration, use sound, and animation time.
-			Item.DefaultToFood(22, 22, BuffID.WellFed3, 57600); // 57600 is 16 minutes: 16 * 60 * 60
+			Item.DefaultToFood(BuffID.WellFed3, 57600); // 57600 is 16 minutes: 16 * 60 * 60
 			Item.value = Item.buyPrice(0, 3);
 			Item.rare = ItemRarityID.Blue;
 		}
