@@ -509,7 +509,7 @@
  	public bool OwnedBySomeone {
  		get {
  			if (!npcProj)
-@@ -411,6 +_,9 @@
+@@ -411,11 +_,14 @@
  
  	public Point NetSectionCoordinates => new Point(Netplay.GetSectionX((int)position.X >> 4), Netplay.GetSectionY((int)position.Y >> 4));
  
@@ -519,6 +519,12 @@
  	public static bool IsNPCIndexImmuneToProjectileType(int projectileType, int npcIndex) => perIDStaticNPCImmunity[projectileType, npcIndex] <= Main.GameUpdateCount;
  
  	public static void ResetNPCSlotData(int npcIndex)
+ 	{
+-		for (int i = 0; i < ProjectileID.Count; i++) {
++		for (int i = 0; i < perIDStaticNPCImmunity.GetLength(0); i++) {
+ 			perIDStaticNPCImmunity[i, npcIndex] = 0u;
+ 		}
+ 
 @@ -493,8 +_,46 @@
  		type = typeToChangeInto;
  	}
