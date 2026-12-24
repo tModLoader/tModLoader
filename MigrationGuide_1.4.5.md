@@ -597,6 +597,7 @@ Japanese ("ja-JP"), Korean ("ko-KR"), and Traditional Chinese ("zh-Hant") have b
 * Pylons no longer require happiness to be sold
 * `LegacyAudioSystem.SetPlayCallback` can be used to run logic when a music track starts or repeats. This can be used for dynamic music selection logic. Vanilla uses this to play `RainbowBoulderStart` once before looping `RainbowBoulderLoop`. This behavior is already supported in tModLoader using loop points in .OGG files, but this new method allows the same for other audio file formats or for even more advanced music selection logic.
 * Adjacent ModTile crafting properties are now initialized in SetupRecipes() via ModTile.AdjTiles applying Recipe.AddTileCountsAs instead of populated dynamically during game time. The TileLoader.AdjTiles hook now only runs the dynamic GlobalTile hook to make fine adjustments during game time.
+* Setting `Player.HasGardenGnomeNearby` directly (for example from `ModPlayer.PreModifyLuck`) will cause a luck update packet to be sent every tick, since vanilla keeps that field synced with `Player.SceneMetrics.HasGardenGnome`, which is reset and recalculated during every `SceneMetrics` scan. Set `Player.SceneMetrics.HasGardenGnome` from `ModSystem.TileCountsAvailable`, which runs at the end of each scan, instead. See `ExampleLuckSystem` in the Example Mod.
 
 ### Example Mod
 

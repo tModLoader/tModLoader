@@ -19,7 +19,7 @@ namespace ExampleMod.Common.Players
 
 		public override bool PreModifyLuck(ref float luck) { // PreModifyLuck is useful if you want to modify any vanilla luck values or want to prevent vanilla luck calculations from happening.
 			Terraria.GameContent.Events.LanternNight.GenuineLanterns = true; // The game now thinks its a Lantern Night all the time, giving you the luck bonus.
-			Player.HasGardenGnomeNearby = true; // The game now thinks there's a garden gnome nearby all the time, giving you the luck bonus.
+			// The garden gnome luck bonus is set in ExampleLuckSystem, setting Player.HasGardenGnomeNearby here would cause a luck update packet to be sent every tick.
 
 			if (Player.ladyBugLuckTimeLeft < 0) { // If you have bad ladybug luck...
 				Player.ladyBugLuckTimeLeft = 0; // ...completely cancel it out.
