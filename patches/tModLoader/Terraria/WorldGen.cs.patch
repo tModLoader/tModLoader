@@ -3516,6 +3516,40 @@
  				return CanKillTile(x, y);
  		}
  	}
+@@ -59135,6 +_,33 @@
+ 			downRight = myType;
+ 	}
+ 
++	public static void TileMergeAttempt(int myType, bool[] lookfor, int exclude, ref int up, ref int down, ref int left, ref int right, ref int upLeft, ref int upRight, ref int downLeft, ref int downRight)
++	{
++		if (up > -1 && up != exclude && lookfor[up])
++			up = myType;
++
++		if (down > -1 && down != exclude && lookfor[down])
++			down = myType;
++
++		if (left > -1 && left != exclude && lookfor[left])
++			left = myType;
++
++		if (right > -1 && right != exclude && lookfor[right])
++			right = myType;
++
++		if (upLeft > -1 && upLeft != exclude && lookfor[upLeft])
++			upLeft = myType;
++
++		if (upRight > -1 && upRight != exclude && lookfor[upRight])
++			upRight = myType;
++
++		if (downLeft > -1 && downLeft != exclude && lookfor[downLeft])
++			downLeft = myType;
++
++		if (downRight > -1 && downRight != exclude && lookfor[downRight])
++			downRight = myType;
++	}
++
+ 	public static void TileMergeAttemptWeird(int myType, int changeTo, bool[] exclude, ref int up, ref int down, ref int left, ref int right, ref int upLeft, ref int upRight, ref int downLeft, ref int downRight)
+ 	{
+ 		if (up > -1 && !exclude[up] && up != myType)
 @@ -59247,7 +_,10 @@
  					Liquid.AddWater(i, j);
  
@@ -3655,7 +3689,7 @@
  										TileMergeAttempt(num, Main.tileBrick, TileID.Sets.Snow, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
  										break;
  									case 162:
-@@ -60360,10 +_,13 @@
+@@ -60360,15 +_,21 @@
  									default:
  										if (Main.tileBrick[num]) {
  											switch (num) {
@@ -3669,6 +3703,14 @@
  													TileMergeAttempt(num, Main.tileBrick, TileID.Sets.Mud, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
  													break;
  												case 633:
+ 													TileMergeAttempt(num, Main.tileBrick, TileID.Sets.Ash, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 													break;
++												case int _ when TileID.Sets.NeedsGrassFraming[num]:
++													TileMergeAttempt(num, Main.tileBrick, TileID.Sets.NeedsGrassFramingDirt[num], ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
++													break;
+ 												default:
+ 													TileMergeAttempt(num, Main.tileBrick, ref up, ref down, ref left, ref right, ref upLeft, ref upRight, ref downLeft, ref downRight);
+ 													break;
 @@ -60380,14 +_,20 @@
  										break;
  								}
