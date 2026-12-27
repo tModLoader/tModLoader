@@ -30,7 +30,7 @@
  				}
  
 -				if (TileID.Sets.CountsAsWaterForCrafting[tile.type]) {
-+				if (TileID.Sets.CountsAsLiquidSourceForCrafting[tile.type][LiquidID.Water]) {
++				if (TileID.Sets.CountsAsLiquidForCrafting[tile.type][LiquidID.Water]) {
  					targets.Add(new Tuple<int, int>(i, j));
  					continue;
  				}

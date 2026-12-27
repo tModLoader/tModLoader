@@ -2064,37 +2064,37 @@ public static class ItemLoader
 		}
 	}
 
-	private static HookList HookPreDrawInInventory = AddHook<Func<Item, SpriteBatch, Vector2, Rectangle, Color, Color, Vector2, float, bool>>(g => g.PreDrawInInventory);
+	private static HookList HookPreDrawInInventory = AddHook<Func<Item, SpriteBatch, Vector2, Rectangle, Color, Color, Vector2, float, SpriteEffects, bool>>(g => g.PreDrawInInventory);
 
 	/// <summary>
 	/// Returns the "and" operator on the results of all GlobalItem.PreDrawInInventory hooks and ModItem.PreDrawInInventory.
 	/// </summary>
 	public static bool PreDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame,
-		Color drawColor, Color itemColor, Vector2 origin, float scale)
+		Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
 	{
 		bool flag = true;
 		foreach (var g in HookPreDrawInInventory.Enumerate(item)) {
-			flag &= g.PreDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale);
+			flag &= g.PreDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale, spriteEffects);
 		}
 
 		if (item.ModItem != null)
-			flag &= item.ModItem.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
+			flag &= item.ModItem.PreDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale, spriteEffects);
 
 		return flag;
 	}
 
-	private static HookList HookPostDrawInInventory = AddHook<Action<Item, SpriteBatch, Vector2, Rectangle, Color, Color, Vector2, float>>(g => g.PostDrawInInventory);
+	private static HookList HookPostDrawInInventory = AddHook<Action<Item, SpriteBatch, Vector2, Rectangle, Color, Color, Vector2, float, SpriteEffects>>(g => g.PostDrawInInventory);
 
 	/// <summary>
 	/// Calls ModItem.PostDrawInInventory, then all GlobalItem.PostDrawInInventory hooks.
 	/// </summary>
 	public static void PostDrawInInventory(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame,
-		Color drawColor, Color itemColor, Vector2 origin, float scale)
+		Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects)
 	{
-		item.ModItem?.PostDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale);
+		item.ModItem?.PostDrawInInventory(spriteBatch, position, frame, drawColor, itemColor, origin, scale, spriteEffects);
 
 		foreach (var g in HookPostDrawInInventory.Enumerate(item)) {
-			g.PostDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale);
+			g.PostDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale, spriteEffects);
 		}
 	}
 

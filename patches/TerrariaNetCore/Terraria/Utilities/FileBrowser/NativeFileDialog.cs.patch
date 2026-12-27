@@ -1,0 +1,92 @@
+--- src/Terraria/Terraria/Utilities/FileBrowser/NativeFileDialog.cs
++++ src/TerrariaNetCore/Terraria/Utilities/FileBrowser/NativeFileDialog.cs
+@@ -1,15 +_,86 @@
++#if NETCORE
++using System;
++using System.Runtime.InteropServices;
++using System.IO;
++using SDL3;
++using System.Threading;
++#else
+ using System.Linq;
++#endif
+ 
+ namespace Terraria.Utilities.FileBrowser;
+ 
+ public class NativeFileDialog : IFileBrowser
+ {
+-	public string OpenFilePanel(string title, ExtensionFilter[] extensions)
++	public unsafe string OpenFilePanel(string title, ExtensionFilter[] extensions)
+ 	{
+-		string[] value = extensions.SelectMany((ExtensionFilter x) => x.Extensions).ToArray();
+-		if (nativefiledialog.NFD_OpenDialog(string.Join(",", value), null, out var outPath) == nativefiledialog.nfdresult_t.NFD_OKAY)
++#if NETCORE
++		var fileDialogExited = false;
++		var fileDialogError = (string)null;
++		var fileDialogResult = (string)null;
++		var defaultLocation = Path.GetFullPath(".");
++		var fileFilters = new SDL.SDL_DialogFileFilter[extensions.Length];
++		for (int i = 0; i < extensions.Length; i++) {
++			fileFilters[i] = new() {
++				name = (byte*)Marshal.StringToHGlobalAnsi($"{extensions[i].Name} ({string.Join("/", extensions[i].Extensions)})"),
++				pattern = (byte*)Marshal.StringToHGlobalAnsi(string.Join(";", extensions[i].Extensions)),
++			};
++		}
++
++		void Callback(IntPtr userdata, IntPtr fileList, int filter)
++		{
++			if (fileList != 0) {
++				var filePath = Marshal.ReadIntPtr(fileList);
++				fileDialogResult = Marshal.PtrToStringUTF8(filePath) is { } str && !string.IsNullOrWhiteSpace(str) ? str : null;
++			}
++			else {
++				fileDialogError = SDL.SDL_GetError();
++			}
++
++			// Free the memory allocated for filters.
++			for (int i = 0; i < fileFilters.Length; i++) {
++				Marshal.FreeHGlobal((nint)fileFilters[i].name);
++				Marshal.FreeHGlobal((nint)fileFilters[i].pattern);
++			}
++
++			fileDialogExited = true;
++		}
++
++		SDL.SDL_ShowOpenFileDialog(
++			Callback,
++			userdata: 0,
++			window: 0,
++			fileFilters,
++			fileFilters.Length,
++			defaultLocation,
++			allow_many: false
++		);
++
++		// While nativefiledialog blocked the calling thread until the dialog is closed, the SDL equivalent does not do that,
++		// so to return a value we must wait, pumping events if we're blocking the main thread by doing so.
++		var isMainThread = Program.IsMainThread;
++		while (!fileDialogExited) {
++			if (isMainThread)
++				// PumpEvents does not pop unprocessed events the way PollEvents does.
++				SDL.SDL_PumpEvents();
++
++			Thread.Sleep(1);
++		}
++
++		if (fileDialogError != null) {
++			Console.WriteLine(
++				$"[WARN] {nameof(NativeFileDialog)}.{nameof(OpenFilePanel)} exited with error '{fileDialogError}'."
++				+ "\nIs your desktop environment fully supported by SDL3?"
++			);
++		}
++
++		return fileDialogResult;
++#else
++        var filterString = string.Join(",", extensions.SelectMany(x => x.Extensions));
++		if (nativefiledialog.NFD_OpenDialog(filterString, null, out var outPath) == nativefiledialog.nfdresult_t.NFD_OKAY)
+ 			return outPath;
+ 
+ 		return null;
++#endif
+ 	}
+ }

@@ -14,14 +14,19 @@ public partial class LiquidID
 		public static int[] FilledBucketItem = Factory.CreateIntSet(-1, Water, ItemID.WaterBucket, Lava, ItemID.LavaBucket, Honey, ItemID.HoneyBucket);
 
 		/// <summary> What items a liquid can be absorbed by. Used for defining sponges. </summary>
-		public static List<int>[] CanBeAbsorbedBy = Factory.CreateCustomSet<List<int>>(
-			new List<int>() { ItemID.UltraAbsorbantSponge }, // DEFAULT
-
+		public static List<int>[] CanBeAbsorbedBy = Factory.CreateCustomSet<List<int>>(null,
 			Water, new List<int>() { ItemID.SuperAbsorbantSponge, ItemID.UltraAbsorbantSponge },
 			Shimmer, new List<int>() { ItemID.SuperAbsorbantSponge, ItemID.UltraAbsorbantSponge },
 			Lava, new List<int>() { ItemID.LavaAbsorbantSponge, ItemID.UltraAbsorbantSponge },
 			Honey, new List<int>() { ItemID.HoneyAbsorbantSponge, ItemID.UltraAbsorbantSponge }
 		);
+
+		static Sets()
+		{
+			for (int i = 0; i < CanBeAbsorbedBy.Length; i++) {
+				CanBeAbsorbedBy[i] ??= new List<int>() { ItemID.UltraAbsorbantSponge }; // Done here instead of CreateCustomSet to not share List reference.
+			}
+		}
 	}
 #endif
 }

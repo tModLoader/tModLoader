@@ -1,10 +1,11 @@
 --- src/TerrariaNetCore/Terraria/Wiring.cs
 +++ src/tModLoader/Terraria/Wiring.cs
-@@ -9,36 +_,42 @@
+@@ -9,36 +_,43 @@
  using Terraria.ID;
  using Terraria.Localization;
  using Terraria.UI;
 +using Terraria.ModLoader;
++using Terraria.ModLoader.Default;
  
  namespace Terraria;
  
@@ -122,7 +123,7 @@
  					b2 = b;
  
 -				if (b2 == b) {
-+				if (b2 == b && LiquidLoader.CanPump(b, _inPumpX[i], _inPumpY[i], _outPumpX[j], _outPumpY[j])) {
++				if (b2 == b && LiquidLoader.GetLiquid(b) is not UnloadedLiquid) {
  					int num5 = liquid;
  					if (num5 + liquid2 > 255)
  						num5 = 255 - liquid2;

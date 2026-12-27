@@ -1,5 +1,27 @@
 --- src/Terraria/Terraria/Program.cs
 +++ src/TerrariaNetCore/Terraria/Program.cs
+@@ -37,6 +_,10 @@
+ 	public static bool LoadedEverything;
+ 	public static IntPtr JitForcedMethodCache;
+ 
++	// Added by TerrariaNetCore.
++	public static Thread MainThread { get; private set; }
++	public static bool IsMainThread => Thread.CurrentThread == MainThread;
++
+ 	public static float LoadedPercentage {
+ 		get {
+ 			if (ThingsToLoad == 0)
+@@ -153,7 +_,9 @@
+ 
+ 	public static void LaunchGame(string[] args, bool monoArgs = false)
+ 	{
++		MainThread = Thread.CurrentThread;
+-		Thread.CurrentThread.Name = "Main Thread";
++		MainThread.Name = "Main Thread";
++
+ 		if (monoArgs)
+ 			args = Utils.ConvertMonoArgsToDotNet(args);
+ 
 @@ -162,7 +_,21 @@
  		SavePath = (LaunchParameters.ContainsKey("-savedirectory") ? LaunchParameters["-savedirectory"] : Platform.Get<IPathService>().GetStoragePath("Terraria"));
  #if SERVER

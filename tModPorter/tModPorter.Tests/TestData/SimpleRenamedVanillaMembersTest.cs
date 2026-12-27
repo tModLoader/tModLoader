@@ -126,6 +126,11 @@ public class SimpleRenamedVanillaMembersTest
 		player.CanBuyItem(100000);
 		player.oldAdjTile[0] = false;
 		int nonTorch = player.nonTorch;
+		player.oldAdjWater = false;
+		TileID.Sets.CountsAsWaterSource[0] = true;
+		TileID.Sets.CountsAsHoneySource[0] = true;
+		TileID.Sets.CountsAsLavaSource[0] = true;
+		TileID.Sets.CountsAsShimmerSource[0] = true;
 
 		Main.DrawPlayer(player, Vector2.Zero, 0f, Vector2.Zero, 1f);
 

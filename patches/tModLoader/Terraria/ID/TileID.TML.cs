@@ -86,7 +86,7 @@ partial class TileID
 		/// Whether or not this tile counts as a specified liquid's source for crafting purposes.
 		/// Consists of a bool array of length Liquid Type (inner) assigned to each Tile Type (outer).
 		/// </summary>
-		public static bool[][] CountsAsLiquidSourceForCrafting;
+		public static bool[][] CountsAsLiquidForCrafting = Factory.CreateCustomSet<bool[]>(null);
 
 		/// <summary> Whether or not saplings count this tile as empty when trying to grow. </summary>
 		public static bool[] IgnoredByGrowingSaplings = Factory.CreateBoolSet(3, 24, 32, 61, 62, 69, 71, 73, 74, 82, 83, 84, 110, 113, 184, 201, 233, 352, 485, 529, 530, 637, 655);
@@ -221,24 +221,12 @@ partial class TileID
 
 		static Sets()
 		{
-			CountsAsLiquidSourceForCrafting = Factory.CreateCustomSet<bool[]>(null, Array.Empty<object>());
-			ApplyResizeTileLiquidSourceForCraftingSet();
-		}
-
-		public static void ApplyResizeTileLiquidSourceForCraftingSet()
-		{
-			for (int type = 0; type < TileLoader.TileCount; type++) {
-				// We intentionally do NOT use Factory.CreateBoolSet for two reasons.
-				// First, that the unqualified Factory instance here is associated with TileLoader and not LiquidLoader.
-				// Second is that even if we did use a LiquidID based FactorySet instance inside the CountsAs set, the inner liquid sets didn't get resized during testing.
-				// As such, due to the risk and limitations present, we instead use the classical approach of a method to resize the arrays that can be invoked in LiquidLoader.
-				CountsAsLiquidSourceForCrafting[type] = new bool[LiquidLoader.LiquidCount]; 
-
-				if (type == TileID.Sinks || type == TileID.WaterFountain) {
-					CountsAsLiquidSourceForCrafting[type][LiquidID.Water] = true; // Vanilla CountsAsWaterForCrafting
-					continue;
-				}
+			for (int type = 0; type < CountsAsLiquidForCrafting.Length; type++) {
+				// we have to use LiquidLoader.LiquidCount rather than LiquidID.Sets.Factory.CreateBoolSet because TileLoader.ResizeArrays runs before LiquidLoader.ResizeArrays
+				CountsAsLiquidForCrafting[type] = new bool[LiquidLoader.LiquidCount];
 			}
+			CountsAsLiquidForCrafting[Sinks][LiquidID.Water] = true;
+			CountsAsLiquidForCrafting[WaterFountain][LiquidID.Water] = true;
 		}
 	}
 }

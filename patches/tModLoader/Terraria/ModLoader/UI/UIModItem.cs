@@ -331,7 +331,6 @@ internal class UIModItem : UIPanel
 			if (tMLUpdateRequired != null)
 				return;
 
-			_uiModStateText.LeftClick(e);
 			if (trustRequired != null)
 				return;
 

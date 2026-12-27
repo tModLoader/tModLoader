@@ -7,9 +7,26 @@ partial class ProjectileID
 	partial class Sets
 	{
 		/// <summary>
-		/// Set of Grapple Hook Projectile IDs that determines whether or not said projectile can only have one copy of it within the world per player.
+		/// The default amount of hooks that can be launched, before subtracting attached hooks. At least one unattached hook is allowed.
+		/// <br/> Defaults to 3.
 		/// </summary>
-		public static bool[] SingleGrappleHook = Factory.CreateBoolSet(false, 13, 315, 230, 231, 232, 233, 234, 235, 331, 753, 865, 935);
+		public static int[] GrappleLaunchBudget = Factory.CreateIntSet(3, [
+			// 1
+			13, 1, 315, 1, 230, 1, 231, 1, 232, 1, 233, 1, 234, 1, 235, 1, 331, 1, 753, 1, 865, 1, 935, 1,
+			// ...
+			73, 2, 256, 2, 652, 2, 372, 3, 165, 8,
+		]);
+		/// <summary>
+		/// The default value of total hooks that must be reached for oldest hooks to start being removed when spawning a new one.
+		/// This applies even if <see cref="ProjectileLoader.CanUseGrapple"/> returns true.
+		/// <br/> Defaults to 999.
+		/// </summary>
+		public static int[] GrappleReplacementThreshold = Factory.CreateIntSet(9999, [
+			// 1
+			13, 1, 315, 1, 230, 1, 231, 1, 232, 1, 233, 1, 234, 1, 235, 1, 331, 1, 753, 1, 865, 1, 935, 1,
+			// ...
+			256, 2,
+		]);
 
 		// Values taken from Player.ItemCheck_Shoot type == 3029 check
 		/// <summary>

@@ -74,6 +74,11 @@ There should be almost no reason to send `MessageID.SyncItem` packets manually, 
 
 Armor, accessories and dyes can now be shared to other loadouts via favoriting, but the `Item` instances are not copied into `Player.[armor|dye]`. Use `Player.GetEffective[Armor|Dye](slot)` to find the equipment which is actually 'active'
 
+### Grappling Hook Limits
+
+`ProjectileID.Sets.SingleGrappleHook` has been replaced with `GrappleLaunchBudget` and `GrappleReplacementThreshold`, set both to 1 to mimic the old set's behavior.
+You can also now use `(ModProjectile|GlobalProjectile).ModifyGrappleLimits` to dynamically adjust the vanilla shared launch allowance and replacement threshold. These limits count all of the player's grappling hook types. `CanUseGrapple` keeps its existing override behavior, while `NumGrappleHooks` controls attachment limits. Keep custom counting when limits should apply only to a specific type.
+
 ### Projectile Draw Changes
 
 There have been several changes to projectile drawing in this update.
@@ -244,7 +249,6 @@ public class OpenShopOnlyAvailableDuringDay(string shopName, string customTextKe
   * 💀: Add `TileID.Sets.HasOutlines[Type] = true;` to each crafting station `ModTile`. 
   * 💀: Also add a `TileName_Highlight.png` texture as well.
   * 💀: Make sure each tile also has a map entry (`AddMapEntry`) assigned. This is what is shown on the crafting window header.
-  * 🤖: `Condition.NearWater/NearHoney/NearLava` is now `Condition.NearLiquid(LiquidID)`.
 
 
 ## New Vanilla Features
@@ -684,10 +688,10 @@ All classes are in the `Terraria` or `Terraria.ID` namespaces unless otherwise i
 * ⚙️: `ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY` removed. `AI()` should use `master.RotatedRelativePoint(master.MountedCenter + ...)` to position held projectiles.
 * 🤖: `ProjectileID.Sets.MinionTargettingFeature` -> `ProjectileID.Sets.MinionTargetingFeature`
 * 🤖: `RecipeGroupID` removed. `RecipeGroup` instances are now stored directly in `RecipeGroups`.
-* 🤖: `TileID.Sets.CountsAsWaterSource` -> `TileID.Sets.CountsAsLiquidSourceForCrafting[LiquidID.Water]`
-* 🤖: `TileID.Sets.CountsAsHoneySource` -> `TileID.Sets.CountsAsLiquidSourceForCrafting[LiquidID.Lava]`
-* 🤖: `TileID.Sets.CountsAsLavaSource` -> `TileID.Sets.CountsAsLiquidSourceForCrafting[LiquidID.Honey]`
-* 🤖: `TileID.Sets.CountsAsShimmerSource` -> `TileID.Sets.CountsAsLiquidSourceForCrafting[LiquidID.Shimmer]`
+* 🤖: `TileID.Sets.CountsAsWaterSource[Type]` -> `TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Water]`
+* 🤖: `TileID.Sets.CountsAsHoneySource[Type]` -> `TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Honey]`
+* 🤖: `TileID.Sets.CountsAsLavaSource[Type]` -> `TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Lava]`
+* 🤖: `TileID.Sets.CountsAsShimmerSource[Type]` -> `TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Shimmer]`
 * ⚙️: `TileID.Sets.IsAMechanism` -> `TileID.Sets.Wiring.IsAMechanism`
   * 💀: The meaning of `IsAMechanism` has changed, it is now used for all wireable tiles and is how the items that place the tiles automatically get the "Wireable" tooltip. Add `TileID.Sets.Wiring.IsAMechanism[Type] = true;` to all tiles that do something when wired and add `TileID.Sets.Wiring.IgnoreWhenValidatingTraps[Type] = true;` to wireable tiles that aren't traps.
 * 🤖: `TileID.Sets.IsATrigger` -> `TileID.Sets.Wiring.IsATrigger`
@@ -736,8 +740,7 @@ All classes are in the `Terraria` or `Terraria.ID` namespaces unless otherwise i
 * 🤖: `Main.HasInteractibleObjectThatIsNotATile` -> `Main.HasInteractableObjectThatIsNotATile`
 * 🤖: `Main.CurrentFrameFlags.HadAnActiveInteractibleProjectile` -> `Main.HadAnActiveInteractableProjectile`
 * ⚙️: `NPC.netSkip` removed. No longer necessary when setting `life <= 0` and was never necessary when setting `active = false`.
-* 🤖: `Player.adjWater` -> `Player.adjWaterSource`
-* 🤖: `Player.oldAdjWater` -> `Player.oldAdjWaterSource`
+* ⚙️: `Player.oldAdjWater`, `Player.oldAdjHoney`, and `Player.oldAdjLava` removed. No longer used.
 * 🤖: `Player.isPettingAnimal` -> `Terraria.GameContent.PlayerPettingInfo.isPetting`. Just change `Player.isPettingAnimal` to `Player.petting.isPetting`.
 * ⚙️: `Player.selectedItem` is now read-only. Use `Player.selectedItemState.Select(slot)` instead. For the local player the change is buffered until the next update, so code that switches to an item, uses it and switches back in the same tick needs reworking.
 * ⚙️: `Player.nonTorch` removed. Temporary selections such as smart cursor and auto-select are now tracked by `Player.selectedItemState`. See `Player.selectedItemState.HasActiveOverride` and `Player.selectedItemState.Hotbar`.
@@ -762,6 +765,7 @@ All classes are in the `Terraria.ModLoader` or `Terraria` namespaces unless othe
 
 * `BuffID.Sets.GrantImmunityWith` now includes the vanilla 1.4.5 NPC immunity rules: `Poisoned` grants immunity to `Bleeding` and `Hemorrhage`, and `Ichor` grants immunity to `BrokenArmor`. Modded NPCs inherit these defaults too. To keep an NPC vulnerable to an inherited debuff, set `NPCID.Sets.SpecificDebuffImmunity[Type][buffType] = false` in `SetStaticDefaults`.
 * ⚙️: `(ModItem|GlobalItem).OnSpawn/CanStackInWorld/Update/PostUpdate/GrabRange/GrabStyle/CanPickup/OnPickup/PreDrawInWorld/PostDrawInWorld` now has a `WorldItem` parameter. For `ModItem` code, switch from `Item` to `item` to access fields on the `WorldItem`. For `GlobalItem` code, you might need to access `item.inner` to access the underlying `Item` instance if accessing a field not exposed as a getter on `WorldItem.
+* 🤖: `(ModItem|GlobalItem).PreDrawInInventory/PostDrawInInventory` now take a final `SpriteEffects spriteEffects` parameter. Use it for custom item sprites and glowmasks so they match the vanilla item orientation on displays such as the Weapon Rack.
 * ⚙️: `(ModItem|GlobalItem).GetHealLife/GetHealMana` now have a `tooltip` parameter, indicating if the calculation is destined for the item tooltip. Additionally, the `quickHeal` parameter has been fixed, it previously erroneously was true only for the tooltip calculation and not for quickheal.
 * 🤖: `ModNPC.SpawnChance` and `GlobalNPC.EditSpawnPool` changed and renamed the parameter from `NPCSpawnInfo spawnInfo` to `NPC.Spawner spawner`.
   * `GlobalNPC.EditSpawnFlags(NPC.Spawner spawner)` can be used to adjust player-level spawn flags before spawn rate, range, and tile selection. Use this when the changed flags should affect those later spawn calculations, such as biome, safe wall, or invasion state. For example, a modded safe-zone effect could set `spawner.noWorms = true` before vanilla spawn logic uses that flag.

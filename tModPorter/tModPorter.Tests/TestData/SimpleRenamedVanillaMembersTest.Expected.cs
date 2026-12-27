@@ -156,6 +156,13 @@ public class SimpleRenamedVanillaMembersTest
 #if COMPILE_ERROR
 		int nonTorch = player.nonTorch/* tModPorter Note: Removed. Use Player.selectedItemState.Hotbar or Player.selectedItemState.HasActiveOverride instead */;
 #endif
+#if COMPILE_ERROR
+		player.oldAdjWater/* tModPorter Note: Removed. No longer used. */ = false;
+#endif
+		TileID.Sets.CountsAsLiquidForCrafting[0][LiquidID.Water] = true;
+		TileID.Sets.CountsAsLiquidForCrafting[0][LiquidID.Honey] = true;
+		TileID.Sets.CountsAsLiquidForCrafting[0][LiquidID.Lava] = true;
+		TileID.Sets.CountsAsLiquidForCrafting[0][LiquidID.Shimmer] = true;
 
 		// not-yet-implemented
 		Main.PlayerRenderer.DrawPlayer(Main.Camera, player, Vector2.Zero, 0f, Vector2.Zero, 1f);

@@ -2079,29 +2079,55 @@
  	}
  
  	public void QuickGrapple()
-@@ -4472,7 +_,10 @@
+@@ -4455,36 +_,57 @@
+ 			}
+ 		}
+ 
++		/*
+ 		int num7 = 3;
+ 		int num8 = 999;
++		*/
++		int num7 = ProjectileID.Sets.GrappleLaunchBudget[num2];
++		int num8 = ProjectileID.Sets.GrappleReplacementThreshold[num2];
++		/*
+ 		if (num2 == 73) {
+ 			num7 = 2;
+ 		}
+ 		else if (num2 == 372) {
+ 			num7 = 3;
+ 		}
++		// Patch context (GrappleLaunchBudget, GrappleReplacementThreshold)
+ 		else if (num2 == 165) {
+ 			num7 = 8;
+ 		}
+ 		else if (num2 == 652) {
+ 			num7 = 2;
+ 		}
++		// Patch context (GrappleLaunchBudget, GrappleReplacementThreshold)
  		else if (num2 == 646) {
  			num7 = 4;
  		}
-+ 		/*
++		// Patch context (GrappleLaunchBudget, GrappleReplacementThreshold)
  		else if (num2 == 13 || num2 == 315 || (num2 >= 230 && num2 <= 235) || num2 == 331 || num2 == 753 || num2 == 865 || num2 == 935) {
-+		*/
-+		else if (ProjectileID.Sets.SingleGrappleHook[num2]) {
  			num7 = 1;
  			num8 = 1;
  		}
-@@ -4481,10 +_,20 @@
++		// Patch context (GrappleLaunchBudget, GrappleReplacementThreshold)
+ 		else if (num2 == 256) {
+ 			num7 = 2;
  			num8 = 2;
  		}
- 
-+		// TODO: Pass in the above parameters
++		*/
++
++		ProjectileLoader.ModifyGrappleLimits(num2, this, ref num7, ref num8);
++
 +		if (ProjectileLoader.CanUseGrapple(num2, this) is bool modCanGrapple) {
 +			if (!modCanGrapple)
 +				return;
 +			else
 +				goto PostVanillaGrappleLimitCheck;
 +		}
-+
+ 
  		num7 = Math.Max(1, num7 - num6);
  		if (num5 >= num7)
  			return;
@@ -5337,7 +5363,7 @@
  		}
  
 -		if (TileID.Sets.CountsAsWaterForCrafting[type]) {
-+		if (TileID.Sets.CountsAsLiquidSourceForCrafting[type][LiquidID.Water]) {
++		if (TileID.Sets.CountsAsLiquidForCrafting[type][LiquidID.Water]) {
  			int baseOption2 = 0;
  			MapHelper.GetTileBaseOption(myX, myY, type, Main.tile[myX, myY], ref baseOption2);
  			return new NewCraftingUI.WaterSourceRecipeFilter(type, baseOption2);
@@ -8037,6 +8063,73 @@
  
  			Vector2 vector12 = new Vector2(num4, num5);
  			vector12.Normalize();
+@@ -40692,9 +_,11 @@
+ 			return;
+ 		}
+ 
++		// #2351 - itemAnimationMax changed to itemAnimationMax + 1 in NewProjectile calls below to ensure that slash projectile lasts the same length as the actual item animation
++		// This matches vanilla for all swords with autoReuse, and removes a 1 frame no projectile gap from swords without autoReuse
+ 		if (sItem.type == 273) {
+ 			float adjustedItemScale = GetAdjustedItemScale(sItem);
+-			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale);
++			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax + 1, adjustedItemScale);
+ 			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(num4, num5), projToShoot, Damage, KnockBack, i, (float)direction * gravDir * 0.1f, 30f, adjustedItemScale);
+ 			NetMessage.SendData(13, -1, -1, null, whoAmI);
+ 			return;
+@@ -40709,14 +_,14 @@
+ 
+ 		if (sItem.type == 368) {
+ 			float adjustedItemScale2 = GetAdjustedItemScale(sItem);
+-			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale2);
++			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax + 1, adjustedItemScale2);
+ 			NetMessage.SendData(13, -1, -1, null, whoAmI);
+ 			return;
+ 		}
+ 
+ 		if (sItem.type == 1826) {
+ 			float adjustedItemScale3 = GetAdjustedItemScale(sItem);
+-			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale3);
++			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax + 1, adjustedItemScale3);
+ 			NetMessage.SendData(13, -1, -1, null, whoAmI);
+ 			return;
+ 		}
+@@ -40729,7 +_,7 @@
+ 				KnockBack *= 1.25f;
+ 			}
+ 
+-			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, (!flag9) ? 1 : 0), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale4);
++			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, (!flag9) ? 1 : 0), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax + 1, adjustedItemScale4);
+ 			if (flag9)
+ 				chlorophyteBladeCounter += itemAnimation * 3;
+ 
+@@ -40739,7 +_,7 @@
+ 
+ 		if (sItem.type == 675) {
+ 			float adjustedItemScale5 = GetAdjustedItemScale(sItem);
+-			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), 972, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale5);
++			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), 972, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax + 1, adjustedItemScale5);
+ 			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(num4, num5), projToShoot, Damage / 2, KnockBack, i, (float)direction * gravDir, 32f, adjustedItemScale5);
+ 			NetMessage.SendData(13, -1, -1, null, whoAmI);
+ 			return;
+@@ -40747,15 +_,15 @@
+ 
+ 		if (sItem.type == 674) {
+ 			float adjustedItemScale6 = GetAdjustedItemScale(sItem);
+-			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale6);
++			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), projToShoot, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax + 1, adjustedItemScale6);
+-			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), 982, 0, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale6);
++			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), 982, 0, KnockBack, i, (float)direction * gravDir, itemAnimationMax + 1, adjustedItemScale6);
+ 			NetMessage.SendData(13, -1, -1, null, whoAmI);
+ 			return;
+ 		}
+ 
+ 		if (sItem.type == 757) {
+ 			float adjustedItemScale7 = GetAdjustedItemScale(sItem);
+-			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), 984, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax, adjustedItemScale7);
++			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(direction, 0f), 984, Damage, KnockBack, i, (float)direction * gravDir, itemAnimationMax + 1, adjustedItemScale7);
+ 			Projectile.NewProjectile(projectileSource_Item_WithPotentialAmmo, MountedCenter, new Vector2(num4, num5) * 5f, projToShoot, Damage, KnockBack, i, (float)direction * gravDir, 18f, adjustedItemScale7);
+ 			NetMessage.SendData(13, -1, -1, null, whoAmI);
+ 			return;
 @@ -41527,10 +_,14 @@
  		projType = 721;
  		Item item = inventory[selectedItem];

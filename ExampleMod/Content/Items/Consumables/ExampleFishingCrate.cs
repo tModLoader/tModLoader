@@ -16,7 +16,7 @@ namespace ExampleMod.Content.Items.Consumables
 			//ItemID.Sets.IsFishingCrateHardmode[Type] = true; // This is a crate that mimics a pre-hardmode biome crate, so this is commented out
 			ItemID.Sets.OpenableBag[Type] = true;
 
-			Item.ResearchUnlockCount = 10;
+			Item.ResearchUnlockCount = 5;
 		}
 
 		public override void SetDefaults() {

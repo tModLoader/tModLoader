@@ -9,29 +9,30 @@
  using Terraria.ObjectData;
  using Terraria.Testing;
  using Terraria.WorldBuilding;
-@@ -115,6 +_,12 @@
+@@ -115,6 +_,9 @@
  	private static void SettleWaterAt(int originX, int originY)
  	{
  		Tile tile = Main.tile[originX, originY];
-+		bool settleLiquid = LiquidLoader.SettleLiquidMovement(originX, originY, tile.LiquidType);
-+		if (!settleLiquid) {
-+			tilesIgnoreWater(ignoreSolids: false);
++		if (LiquidLoader.GetLiquid(tile.LiquidType) is UnloadedLiquid)
 +			return;
-+		}
 +
  		tilesIgnoreWater(ignoreSolids: true);
  		if (tile.liquid == 0 || (tile.active() && tile.type == 379))
  			return;
-@@ -343,6 +_,9 @@
+@@ -918,6 +_,13 @@
+ 		if (Main.tile[x, y] == null || tile.checkingLiquid() || x >= Main.maxTilesX - 5 || y >= Main.maxTilesY - 5 || x < 5 || y < 5 || tile.liquid == 0 || (tile.nactive() && Main.tileSolid[tile.type] && tile.type != 546 && !Main.tileSolidTop[tile.type]))
  			return;
- 		}
  
-+		if (!LiquidLoader.PreLiquidMovement(x, y, tile5.LiquidType, this))
-+			return;
++		if (LiquidLoader.GetLiquid(tile.LiquidType) is UnloadedLiquid) {
++			if (Main.netMode == 2)
++				NetSendLiquid(x, y);
 +
- 		byte liquid = tile5.liquid;
- 		float num = 0f;
- 		if (y > Main.UnderworldLayer && tile5.liquidType() == 0 && tile5.liquid > 0) {
++			return;
++		}
++
+ 		if (numLiquid >= curMaxLiquid - 1) {
+ 			LiquidBuffer.AddBuffer(x, y);
+ 			return;
 @@ -975,6 +_,15 @@
  		Tile tile3 = Main.tile[x, y - 1];
  		Tile tile4 = Main.tile[x, y + 1];
@@ -41,7 +42,7 @@
 +		// Unfortunately, this has a side-effect that if have 3 different liquids nearby (water + honey + unloaded) then the water+honey won't merge in that tile, but instead one over if possible.
 +		// Without a larger rewrite, this side-effect is not easily avoidable, so it will wait for official merge solution.
 +		int unloadedLiquidType = ModContent.GetInstance<UnloadedLiquid>().Type;
-+		bool unloadedLiquidNearby = tile.LiquidType == unloadedLiquidType || tile2.LiquidType == unloadedLiquidType || tile3.LiquidType == unloadedLiquidType || tile4.LiquidType == unloadedLiquidType;
++		bool unloadedLiquidNearby = tile.HasLiquid(unloadedLiquidType) || tile2.HasLiquid(unloadedLiquidType) || tile3.HasLiquid(unloadedLiquidType) || tile4.HasLiquid(unloadedLiquidType);
 +		if (unloadedLiquidNearby || thisLiquidType == unloadedLiquidType)
 +			return;
 +

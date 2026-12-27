@@ -13,10 +13,10 @@ namespace ExampleMod.Content.Tiles
 		public override void SetStaticDefaults() {
 			// Hello! As you may have noticed, this is a sink --- and as such, it ought to be a water source, right?
 			// Well, let's do it one better, shall we?
-			TileID.Sets.CountsAsLiquidSourceForCrafting[Type][LiquidID.Water] = true;
-			TileID.Sets.CountsAsLiquidSourceForCrafting[Type][LiquidID.Lava] = true;
-			TileID.Sets.CountsAsLiquidSourceForCrafting[Type][LiquidID.Honey] = true;
-			TileID.Sets.CountsAsLiquidSourceForCrafting[Type][ModContent.LiquidType<ExampleLiquid>()] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Water] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Lava] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][LiquidID.Honey] = true;
+			TileID.Sets.CountsAsLiquidForCrafting[Type][ModContent.LiquidType<ExampleLiquid>()] = true;
 			// By using these three sets, we've registered our sink as counting as a water, lava, example liquid, and honey source for crafting purposes! The future is now.
 			// Feel free to make your sink a source for whatever you'd like it to be!
 
