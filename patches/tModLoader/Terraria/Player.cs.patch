@@ -748,7 +748,7 @@
 +	/// <br/> If you increase this value, be sure to respect the cap.
 +	/// </summary>
 +	/// <remarks>
-+	/// If you want to use mana, use <see cref="Player.CheckMana(Item, int, bool, bool)"/> or its overload.
++	/// If you want to use mana, use <see cref="Player.CheckMana(Item, int, bool)"/> or its overload.
 +	/// </remarks>
  	public int statMana;
 +
