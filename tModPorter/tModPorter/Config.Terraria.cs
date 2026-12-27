@@ -421,6 +421,23 @@ public static partial class Config
 		AppendEventHandlerParameters("Terraria.UI.UIElement", "OnDraw");
 
 		RenameType("Terraria.ID.RecipeGroupID", "Terraria.ID.RecipeGroups");
+
+		// 1.4.6
+		RenameMethod("Terraria.NetMessage", from: "DoesPlayerSlotCountAsAHost", to: "DoesPlayerSlotCountAsAHost", newType: "Terraria.Netplay");
+
+		RefactorStaticMethodCall("Terraria.Utils", "CoinsCount", RemoveCoinOverflow);
+		RefactorStaticMethodCall("Terraria.Utils", "CoinsCombineStacks", RemoveCoinOverflow);
+		RefactorInstanceMethodCall("Terraria.Player", "CheckMana", RemoveBlockQuickMana);
+		RefactorInstanceMember("Terraria.Player", "slotsMinions", Removed("Manually add owned projectiles' minionSlots"));
+		RefactorMemberAssignment("Terraria.Projectile", "minionSlots", RewriteMinionSlotAssignment);
+		RefactorMemberAssignment("Terraria.ID.ItemID.Sets", "StaffMinionSlotsRequired", RewriteMinionSlotAssignment);
+
+		foreach (string method in (Span<string>)[
+			"DefaultToAccessory", "DefaultToInfoAccessory", "DefaultToGuitar", "DefaultToGolfClub", "DefaultToLawnMower",
+			"DefaultToHeadgear", "DefaultToBody", "DefaultToLegs", "DefaultToFood", "DefaultToHealingPotion"
+		]) {
+			RefactorInstanceMethodCall("Terraria.Item", method, RemoveItemWidthAndHeight);
+		}
 	}
 
 	private static void AddTextureRenames() {

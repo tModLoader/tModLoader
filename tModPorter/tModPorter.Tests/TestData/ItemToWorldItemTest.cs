@@ -37,6 +37,7 @@ public class ItemToWorldItemTest
 
 			int width = item.width;
 			int height = item.height;
+			Vector2 size = item.Size;
 		}
 	}
 }

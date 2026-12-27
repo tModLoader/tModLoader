@@ -328,6 +328,73 @@ public partial class InvokeRewriter : BaseRewriter
 		return assign;
 	}
 
+	public static SyntaxNode RemoveItemWidthAndHeight(InvokeRewriter rw, InvocationExpressionSyntax invoke, NameSyntax methodName) {
+		var args = invoke.ArgumentList.Arguments;
+		for (int i = args.Count - 1; i >= 0; i--) {
+			var arg = invoke.ArgumentList.Arguments[i];
+			if (arg.NameColon is null ? i >= 2 : arg.NameColon.Name.Identifier.ValueText is not ("newwidth" or "newheight"))
+				continue;
+
+			if (!rw.model.GetConstantValue(arg.Expression).HasValue && rw.model.GetOperation(arg.Expression) is not (ILocalReferenceOperation or IParameterReferenceOperation))
+				return invoke.WithBlockComment("Suggestion: Remove newwidth and newheight.");
+
+			args = args.RemoveAt(i);
+		}
+
+		var updatedArgs = invoke.WithArgumentList(invoke.ArgumentList.WithArguments(args));
+		if (invoke.Expression is MemberAccessExpressionSyntax && rw.model.GetSpeculativeSymbolInfo(invoke.SpanStart, updatedArgs, SpeculativeBindingOption.BindAsExpression).Symbol is not IMethodSymbol)
+			return invoke;
+
+		return updatedArgs;
+	}
+
+	public static SyntaxNode RemoveBlockQuickMana(InvokeRewriter rw, InvocationExpressionSyntax invoke, NameSyntax methodName) {
+		var args = invoke.ArgumentList.Arguments;
+		var blockQuickManaArg = args.FirstOrDefault(x => x.NameColon?.Name.Identifier.ValueText == "blockQuickMana");
+		if (blockQuickManaArg is null && args.Count is 3 or 4 && args[^1].NameColon is null) {
+			var intType = rw.model.Compilation.GetSpecialType(SpecialType.System_Int32);
+			if (args.Count == 4 || rw.model.ClassifyConversion(args[0].Expression, intType).IsImplicit)
+				blockQuickManaArg = args[^1];
+		}
+
+		if (blockQuickManaArg is null)
+			return invoke;
+
+		if (!blockQuickManaArg.Expression.IsKind(SyntaxKind.DefaultLiteralExpression) && rw.model.GetConstantValue(blockQuickManaArg.Expression) is not { HasValue: true, Value: false })
+			return invoke.WithBlockComment("Note: blockQuickMana was removed, CheckMana may use quick mana.");
+
+		return invoke.WithArgumentList(invoke.ArgumentList.WithArguments(args.Remove(blockQuickManaArg)));
+	}
+
+	public static SyntaxNode RemoveCoinOverflow(InvokeRewriter rw, InvocationExpressionSyntax invoke, NameSyntax methodName) {
+		var args = invoke.ArgumentList.Arguments;
+		var overflowingArg = args.FirstOrDefault(x => x.RefKindKeyword.IsKind(SyntaxKind.OutKeyword));
+		if (overflowingArg is null)
+			return invoke;
+
+		if (!rw.CanDiscardOutput(overflowingArg.Expression))
+			return invoke.WithBlockComment("Note: overFlowing was removed as it generally went unused, please check your own caps.");
+
+		return invoke.WithArgumentList(invoke.ArgumentList.WithArguments(args.Remove(overflowingArg)));
+	}
+
+	private bool CanDiscardOutput(ExpressionSyntax expression) {
+		if (expression is IdentifierNameSyntax { Identifier.Text: "_" })
+			return model.GetSymbolInfo(expression).Symbol is null or IDiscardSymbol;
+
+		if (expression is not DeclarationExpressionSyntax declaration)
+			return false;
+
+		if (declaration.Designation is DiscardDesignationSyntax)
+			return true;
+
+		if (declaration.Designation is not SingleVariableDesignationSyntax variable)
+			return false;
+
+		var scope = expression.FirstAncestorOrSelf<BlockSyntax>() ?? expression.SyntaxTree.GetRoot();
+		return !scope.DescendantNodes().OfType<IdentifierNameSyntax>().Any(x => x.Identifier.ValueText == variable.Identifier.ValueText);
+	}
+
 	public static RewriteInvoke RemoveParameter(int parameterIndex, string parameterName, string parameterType) => (rw, invoke, methodName) => {
 		if (invoke.ArgumentList == null)
 			return invoke;

@@ -99,6 +99,17 @@ Finally, `ProjectileID.Sets.HeldProjDoesNotUsePlayerGfxOffY` has been removed. `
   * Not held in hand (flail): Set `Projectile.drawLayer = ProjectileDrawLayerID.HeldProj;`
 * Projectile that shouldn't be drawn at all: No adjustments necessary.
 
+### Minion slots are tracked as integers
+
+*See the [discussion](https://github.com/tModLoader/tModLoader/issues/5675).*
+
+⚙️ `Projectile.minionSlots` and entries in `ItemID.Sets.StaffMinionSlotsRequired` now use `int`.
+In most instances, this won't matter, but it introduces friction when dealing with minions that use fractional slots. tModPorter will automatically convert whole-number floats to integers, but you must manually review fractional values. For paired or multi-segmented minions, it is advised to make one minion hold the slot value while the others are 0, and to make them despawn when the main minion despawns. For individual minions that occupy values less than 1, it's advised to summon multiple and make one hold the cost.
+
+⚙️ `Player.slotsMinion` is removed; developers should manually count minion slots by iterating over active projectiles owned by the player and summing their `minionSlots`. `Player.numMinions` still only counts the number of active minions, rather than the consumed slots.
+
+💀 Be sure to review calculations that divide slot cost. tModPorter will flag attempts to mutate slot costs with a float, but divisions by integers will now use integer division rather than float division logic, which changes behavior.
+
 ### Town NPC Chat Buttons
 
 Chat buttons for Town NPCs have changed significantly in 1.4.5. The new system uses an `NPCInteraction` to define what the button says, when it should be shown, and what happens when it is clicked. Town NPCs can now support up to 32 buttons visible at one time (no longer limited to firstButton and secondButton).

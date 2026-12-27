@@ -126,4 +126,9 @@ public class ModItemTest : ModItem
 
 		ItemLoader.PostDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale);
 	}
+
+	void DrawIconWithEffects(Item item, SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects) {
+		_ = ItemLoader.PreDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale, spriteEffects);
+		ItemLoader.PostDrawInInventory(item, spriteBatch, position, frame, drawColor, itemColor, origin, scale, spriteEffects: spriteEffects);
+	}
 }
