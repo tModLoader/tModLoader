@@ -74,6 +74,11 @@ There should be almost no reason to send `MessageID.SyncItem` packets manually, 
 
 Armor, accessories and dyes can now be shared to other loadouts via favoriting, but the `Item` instances are not copied into `Player.[armor|dye]`. Use `Player.GetEffective[Armor|Dye](slot)` to find the equipment which is actually 'active'
 
+### Grappling Hook Limits
+
+`ProjectileID.Sets.SingleGrappleHook` has been replaced with `GrappleLaunchBudget` and `GrappleReplacementThreshold`, set both to 1 to mimic the old set's behavior.
+You can also now use `(ModProjectile|GlobalProjectile).ModifyGrappleLimits` to dynamically adjust the vanilla shared launch allowance and replacement threshold. These limits count all of the player's grappling hook types. `CanUseGrapple` keeps its existing override behavior, while `NumGrappleHooks` controls attachment limits. Keep custom counting when limits should apply only to a specific type.
+
 ### Projectile Draw Changes
 
 There have been several changes to projectile drawing in this update.
@@ -760,6 +765,7 @@ All classes are in the `Terraria.ModLoader` or `Terraria` namespaces unless othe
 
 * `BuffID.Sets.GrantImmunityWith` now includes the vanilla 1.4.5 NPC immunity rules: `Poisoned` grants immunity to `Bleeding` and `Hemorrhage`, and `Ichor` grants immunity to `BrokenArmor`. Modded NPCs inherit these defaults too. To keep an NPC vulnerable to an inherited debuff, set `NPCID.Sets.SpecificDebuffImmunity[Type][buffType] = false` in `SetStaticDefaults`.
 * ⚙️: `(ModItem|GlobalItem).OnSpawn/CanStackInWorld/Update/PostUpdate/GrabRange/GrabStyle/CanPickup/OnPickup/PreDrawInWorld/PostDrawInWorld` now has a `WorldItem` parameter. For `ModItem` code, switch from `Item` to `item` to access fields on the `WorldItem`. For `GlobalItem` code, you might need to access `item.inner` to access the underlying `Item` instance if accessing a field not exposed as a getter on `WorldItem.
+* 🤖: `(ModItem|GlobalItem).PreDrawInInventory/PostDrawInInventory` now take a final `SpriteEffects spriteEffects` parameter. Use it for custom item sprites and glowmasks so they match the vanilla item orientation on displays such as the Weapon Rack.
 * ⚙️: `(ModItem|GlobalItem).GetHealLife/GetHealMana` now have a `tooltip` parameter, indicating if the calculation is destined for the item tooltip. Additionally, the `quickHeal` parameter has been fixed, it previously erroneously was true only for the tooltip calculation and not for quickheal.
 * 🤖: `ModNPC.SpawnChance` and `GlobalNPC.EditSpawnPool` changed and renamed the parameter from `NPCSpawnInfo spawnInfo` to `NPC.Spawner spawner`.
   * `GlobalNPC.EditSpawnFlags(NPC.Spawner spawner)` can be used to adjust player-level spawn flags before spawn rate, range, and tile selection. Use this when the changed flags should affect those later spawn calculations, such as biome, safe wall, or invasion state. For example, a modded safe-zone effect could set `spawner.noWorms = true` before vanilla spawn logic uses that flag.

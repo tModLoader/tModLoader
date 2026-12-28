@@ -79,11 +79,11 @@ namespace ExampleMod.Content.Items
 			tooltips.Add(new TooltipLine(Mod, "DrawModeDetails", $"drawMode #{drawMode}: {GetMessageForDrawMode()}"));
 		}
 
-		public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) {
+		public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects) {
 			if (drawMode == DrawModePulse) {
 				scale *= Main.essScale;
 				drawColor *= Main.essScale;
-				spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale, SpriteEffects.None, 0);
+				spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, 0, origin, scale, spriteEffects, 0);
 				return false; // Since we drew the texture, return false so the item isn't drawn twice.
 			}
 			else if (drawMode == DrawModeBehindTexture) {
@@ -93,22 +93,22 @@ namespace ExampleMod.Content.Items
 				var backSourceRectangle = backTexture.Frame(verticalFrames: 2, frameY: backFrameNumber);
 				var backOrigin = backSourceRectangle.Size() / 2;
 
-				spriteBatch.Draw(backTexture.Value, position, backSourceRectangle, drawColor, 0, backOrigin, scale, SpriteEffects.None, 0);
+				spriteBatch.Draw(backTexture.Value, position, backSourceRectangle, drawColor, 0, backOrigin, scale, spriteEffects, 0);
 			}
 			else if (drawMode == DrawModeRockingRotation) {
 				float rotation = MathF.Cos(Main.GameUpdateCount * 0.03f) * MathHelper.ToRadians(30); // Rotate left and right at most 30 degrees. 0.03 slows down the rotation speed.
 
-				spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, rotation, origin, scale, SpriteEffects.None, 0);
+				spriteBatch.Draw(TextureAssets.Item[Type].Value, position, frame, drawColor, rotation, origin, scale, spriteEffects, 0);
 				return false; // Since we drew the texture, return false so the item isn't drawn twice.
 			}
 
 			return true;
 		}
 
-		public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) {
+		public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects) {
 			if (drawMode == DrawModeGlowmask) {
 				// For a glowmask that is the same dimensions as the item sprite, we can use all the provided parameters as is to draw the glowmask texture.
-				spriteBatch.Draw(frontTexture.Value, position, frame, drawColor, 0, origin, scale, SpriteEffects.None, 0);
+				spriteBatch.Draw(frontTexture.Value, position, frame, drawColor, 0, origin, scale, spriteEffects, 0);
 			}
 		}
 

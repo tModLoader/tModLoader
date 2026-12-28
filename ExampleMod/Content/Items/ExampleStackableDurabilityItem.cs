@@ -39,7 +39,7 @@ namespace ExampleMod.Content.Items
 			durability = reader.ReadSingle();
 		}
 
-		public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale) {
+		public override void PostDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale, SpriteEffects spriteEffects) {
 			if (durability == 1) {
 				return;
 			}
