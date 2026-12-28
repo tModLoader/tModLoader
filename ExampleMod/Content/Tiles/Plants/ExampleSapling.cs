@@ -31,7 +31,7 @@ namespace ExampleMod.Content.Tiles.Plants
 				ModContent.TileType<ExampleBlock>(),
 				ModContent.TileType<ExampleGrass_Dirt>(),
 				ModContent.TileType<ExampleGrass_ExampleBlock>(),
-				TileID.Gold
+				ModContent.TileType<ExampleSand>()
 			];
 			TileObjectData.newTile.StyleHorizontal = true;
 			TileObjectData.newTile.DrawFlipHorizontal = true;
