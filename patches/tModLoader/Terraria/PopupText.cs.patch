@@ -1,6 +1,6 @@
 --- src/TerrariaNetCore/Terraria/PopupText.cs
 +++ src/tModLoader/Terraria/PopupText.cs
-@@ -3,39 +_,145 @@
+@@ -3,39 +_,140 @@
  using Microsoft.Xna.Framework.Graphics;
  using ReLogic.Graphics;
  using Terraria.GameContent;
@@ -10,11 +10,12 @@
  
  namespace Terraria;
  
+-public class PopupText
 +/// <summary>
 +/// Represents an in-world floating text object. <br/>
 +/// <include file = 'CommonDocs.xml' path='Common/VariousTextOptionsSummary' />
 +/// </summary>
- public class PopupText
++public partial class PopupText
  {
  	public const int maxItemText = 20;
  	public static PopupText[] popupText = new PopupText[20];
@@ -138,11 +139,6 @@
 +	/// </summary>
  	public bool freeAdvanced;
 +
-+	// Added by TML.
-+	/// <summary>
-+	/// The <see cref="ItemRarityID"/> this <see cref="PopupText"/> uses for its main color.
-+	/// </summary>
-+	public int rarity;
  	public Vector2[] charOffsets;
  	public Color[] charColors;
  	public PopupEffectStyle effectStyle;
@@ -179,11 +175,12 @@
  	public static void ResetText(PopupText text)
  	{
  		text.NoStack = false;
-@@ -79,8 +_,20 @@
+@@ -79,8 +_,21 @@
  		text.framesSinceSpawn = 0;
  		text.effectStyle = PopupEffectStyle.None;
  		text.effectIntensity = 0;
 +		text.rarity = 0;
++		text.ModifyPopupText = null;
  	}
  
 +	/// <summary>
@@ -328,3 +325,19 @@
  	public static void ClearAll()
  	{
  		for (int i = 0; i < 20; i++) {
+@@ -682,12 +_,15 @@
+ 						color = Color.Red * 0.4f;
+ 					num6 = 1f;
+ 					break;
++				// TML: ModifyPopupText context
+ 				case PopupTextContext.ItemReforge_Best:
+ 					color = Main.hslToRgb(Main.GlobalTimeWrappedHourly * 0.6f % 1f, 1f, 0.6f) * 0.6f;
+ 					num *= 0.5f;
+ 					num6 = 0.8f;
+ 					break;
+ 			}
++
++			popupText.ModifyPopupText?.Invoke(ref popupText, ref color, ref num, ref num6);
+ 
+ 			int num7 = 40;
+ 			float num8 = Utils.Remap(popupText.framesSinceSpawn, 0f, num7, 0f, 1f);

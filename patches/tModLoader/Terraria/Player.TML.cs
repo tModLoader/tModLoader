@@ -6,10 +6,12 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.Audio;
 using Terraria.DataStructures;
+using Terraria.GameContent.Achievements;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.UI;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.ModLoader.Core;
 using Terraria.Testing;
 
 namespace Terraria;
@@ -894,6 +896,89 @@ public partial class Player : IEntityWithInstances<ModPlayer>
 		if (Main.netMode == 1)
 			NetMessage.sendWater(tileTargetX, tileTargetY);
 	}
+	#endregion
 
+	#region Player.GetItem_CustomInventory
+	// Mostly copied from the GetItem_X_VoidBag methods, extra parameters to support customizing sound and PopupText
+	/// <summary>
+	/// A version of <see cref="Player.GetItem"/> for custom inventories, including additional parameters for customization. See that method for usage instructions.
+	/// </summary>
+	/// <param name="inventory">The custom inventory to place items into.</param>
+	/// <param name="newItem">The item being inventory into the player's inventory.</param>
+	/// <param name="settings">The customization settings for pickup behavior.</param>
+	/// <param name="sound">The pickup sound override. If null .it will play the default item pickup sound.</param>
+	/// <param name="modifyText">The delegate to adjust draw parameters of the pickup text.</param>
+	/// <returns>The (leftover) item that did not fit the custom inventory. Has to be handled separately depending on the context.</returns>
+	public Item GetItem_CustomInventory(Item[] inventory, Item newItem, GetItemSettings settings, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
+	{
+		Item item = newItem;
+
+		for (int i = 0; i < inventory.Length; i++) {
+			if (GetItem_FillIntoOccupiedSlot_CustomInventory(inventory, newItem, settings, item, i, sound, modifyText))
+				return new Item();
+		}
+
+		for (int j = 0; j < inventory.Length; j++) {
+			if (GetItem_FillEmptyInventorySlot_CustomInventory(inventory, newItem, settings, item, j, sound, modifyText))
+				return new Item();
+		}
+
+		return item;
+	}
+
+	private bool GetItem_FillEmptyInventorySlot_CustomInventory(Item[] inv, Item newItem, GetItemSettings settings, Item returnItem, int i, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
+	{
+		if (inv[i].type != 0)
+			return false;
+
+		inv[i] = returnItem;
+		GetItem_Common_CustomInventory(inv, newItem, settings, returnItem, i, newItem.stack, sound, modifyText);
+		return true;
+	}
+
+	private bool GetItem_FillIntoOccupiedSlot_CustomInventory(Item[] inv, Item newItem, GetItemSettings settings, Item returnItem, int i, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
+	{
+		if (inv[i].type > 0 && inv[i].stack < inv[i].maxStack && Item.CanStack(returnItem, inv[i])) {
+			ItemLoader.StackItems(inv[i], returnItem, out int numTransfered);
+			GetItem_Common_CustomInventory(inv, newItem, settings, returnItem, i, numTransfered, sound, modifyText);
+
+			if (returnItem.stack <= 0)
+				return true;
+		}
+
+		return false;
+	}
+
+	// Split off common code that only differs by textStack
+	private void GetItem_Common_CustomInventory(Item[] inv, Item newItem, GetItemSettings settings, Item returnItem, int i, int textStack, SoundStyle? sound = null, PopupText.DelegateModifyPopupText modifyText = null)
+	{
+		GetItemLogger.Add(inv, i, 32, returnItem.stack);
+
+		if (!settings.NoSound) {
+			if (sound != null)
+				SoundEngine.PlaySound(sound);
+			else
+				SoundEngine.PlaySound(newItem.IsACoin ? 38 : 7);
+		}
+
+		if (!settings.NoText) {
+			int textWhoAmI = PopupText.NewText(PopupTextContext.RegularItemPickup, newItem, base.Center, textStack, noStack: false, settings.LongText);
+			if (textWhoAmI >= 0 && modifyText != null)
+				PopupText.popupText[textWhoAmI].ModifyPopupText = modifyText;
+		}
+
+		//TODO add OnPickup call here after PR #5622 merged
+
+		AchievementsHelper.NotifyItemPickup(this, returnItem);
+		settings.HandlePostAction(inv[i]);
+	}
+
+	// public version of the private vanilla method, better name and should be used by modders
+	/// <summary>
+	/// Checks for items that shouldn't enter secondary (or custom) inventories like Void Bag. Currently checks for quest items and <see cref="ItemID.DD2EnergyCrystal"/>.
+	/// </summary>
+	/// <param name="item">The item being checked for inventory placement.</param>
+	/// <returns>True if item is allowed to enter the secondary inventory.</returns>
+	public bool CanCustomInventoryAccept(Item item) => CanVoidVaultAccept(item);
 	#endregion
 }
