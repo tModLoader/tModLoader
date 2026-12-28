@@ -22,6 +22,11 @@ jobs:
     runs-on: windows-latest
     # Run only if tomorrow is the first of the month
     if: endsWith(github.ref, '1.4.5')
+    
+     # 'unzip' used to be available within Git Bash, but an update has silently removed it.
+      - name: Install CI dependencies
+        shell: bash
+        run: choco install unzip -y --no-progress
 
     # Steps represent a sequence of tasks that will be executed as part of the job
     steps:
