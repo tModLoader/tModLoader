@@ -2453,4 +2453,26 @@ public static class ItemLoader
 			g.ModifyArmorSets();
 		}
 	}
+
+	public static bool VoiceItemHurtSoundOverride(Entity entity, Vector2 soundPosition, int voiceSlot)
+	{
+		// voiceSlot could be non-modded value if invoked from a slime
+		if (!EquipLoader.slotToId[EquipType.Voice].TryGetValue(voiceSlot, out int itemType)) {
+			return true;
+		}
+
+		ModItem item = GetItem(itemType);
+		return item.VoiceItemHurtSoundOverride(entity, soundPosition);
+	}
+
+	public static bool VoiceItemDeathSoundOverride(Entity entity, int voiceSlot)
+	{
+		// voiceSlot could be non-modded value if invoked from a slime
+		if (!EquipLoader.slotToId[EquipType.Voice].TryGetValue(voiceSlot, out int itemType)) {
+			return true;
+		}
+
+		ModItem item = GetItem(itemType);
+		return item.VoiceItemDeathSoundOverride(entity);
+	}
 }
