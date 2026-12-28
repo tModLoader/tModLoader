@@ -23,6 +23,7 @@ namespace ExampleMod.Content.Items.Accessories
 			// This lets this item be randomly generated in chest loot and lets slimes in Skyblock spawn carrying with this item.
 			ItemID.Sets.VoiceChangeItemForChestLootAndSlimes.Add(Type);
 		}
+
 		public override void SetDefaults() {
 			// DefaultToVoiceOverrideAccessory sets a number of things for us such as the use style, use time, vanity, and accessory.
 			// Don't forget the [AutoloadEquip(EquipType.Voice)] attribute to assign the voiceSlot.

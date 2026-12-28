@@ -1322,13 +1322,25 @@
  				break;
  			case 6153:
  				SetShopValues(ItemRarityColor.Blue1, sellPrice(0, 0, 40));
-@@ -47258,7 +_,10 @@
+@@ -47258,7 +_,22 @@
  		noMelee = true;
  	}
  
 -	public void DefaultToVoiceOverrideAccessory(sbyte voiceOverrideID)
 +	/// <summary>
++	/// <para>
 +	/// Add the attribute <c>[AutoloadEquip(EquipType.Voice)]</c> to automatically assign <see cref="Item.voiceSlot"/>.
++	/// </para>
++	/// This method sets a variety of Item values common to voice accessory items.<br/>
++	/// Specifically:<code>
++	/// useStyle = ItemUseStyleID.HoldUp;
++	/// UseSound = null;
++	/// useTurn = false;
++	/// useAnimation = 17;
++	///	useTime = 17;
++	///	accessory = true;
++	///	vanity = true;
++	/// </code>
 +	/// </summary>
 +	public void DefaultToVoiceOverrideAccessory(int voiceOverrideID = -1) // TML: sbyte -> int. Added default parameter.
  	{

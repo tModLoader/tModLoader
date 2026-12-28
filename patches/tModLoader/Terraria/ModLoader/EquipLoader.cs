@@ -127,9 +127,10 @@ public static class EquipLoader
 		}
 
 		idToSlot.Clear();
-		slotToId[EquipType.Head].Clear();
-		slotToId[EquipType.Body].Clear();
-		slotToId[EquipType.Legs].Clear();
+
+		foreach (var dict in slotToId.Values) {
+			dict.Clear();
+		}
 	}
 
 	internal static int GetNumVanilla(EquipType type)

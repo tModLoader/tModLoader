@@ -849,6 +849,7 @@ In addition to changes to existing features and adapting to vanilla changes, 1.4
   * `ModMount.BreathBubblePosition(Player player, ref Vector2 mouthPos)` to adjust where air bubbles spawn while underwater.
 * `ModPlayer.ModifyEyelid(PlayerDrawSet drawInfo, ref Vector2 position, ref Color color, ref int shader, ref PlayerEyeHelper.EyeFrame eyeFrame)` to allow for modifying the player's eyelid.
 * `ModPlayer.PlayerHurtSound(Vector2 soundPosition)` and `ModPlayer.PlayerDeathSound()` to customize the sound that is played when the player takes damage and dies.
+  * If you were using `ModPlayer.ModifyHurt` to disable the hurt sound and then using `ModPlayer.OnHurt` to replace a hurt sound, use `ModPlayer.PlayerHurtSound` instead for improved mod compatibility.
 
 ## New ExampleMod examples
 

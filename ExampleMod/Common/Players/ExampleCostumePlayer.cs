@@ -71,21 +71,5 @@ namespace ExampleMod.Common.Players
 			return true;
 		}
 		*/
-
-		// Here is another way to change the hurt sound.
-		/*
-		public override void ModifyHurt(ref Player.HurtModifiers modifiers) {
-			if (BlockyVanityEffects) {
-				modifiers.DisableSound();
-			}
-		}
-
-		public override void OnHurt(Player.HurtInfo info) {
-			if (BlockyVanityEffects) {
-				// SoundID.Frog is actually SoundType.Ambient, so we need to change it to play at the correct SoundType.Sound master volume.
-				SoundEngine.PlaySound(SoundID.Frog with { Type = SoundType.Sound }, Player.position);
-			}
-		}
-		*/
 	}
 }
