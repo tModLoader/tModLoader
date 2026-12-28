@@ -1,3 +1,4 @@
+using ExampleMod.Common;
 using ExampleMod.Content.Biomes;
 using Terraria;
 using Terraria.GameContent.FishDropRules;
@@ -43,10 +44,8 @@ namespace ExampleMod.Content.Items
 				tier: AFishDropRulePopulator.Rarity.Uncommon,
 				chanceDenominator: 1,
 				itemType: Type,
-				PlayerUpsidedown
+				ExampleFishingConditions.PlayerUpsidedown
 			);
 		}
-
-		public AFishingCondition PlayerUpsidedown = new AFishDropRulePopulator.DelegateFishingCondition((FishingContext context) => context.Player.gravDir == -1);
 	}
 }

@@ -1633,6 +1633,10 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 	{
 	}
 
+	/// <summary>
+	/// Allows registering an item for fishing drops.
+	/// </summary>
+	/// <param name="populator"></param>
 	public virtual void FishDrops(GameContentFishDropPopulator populator)
 	{
 	}

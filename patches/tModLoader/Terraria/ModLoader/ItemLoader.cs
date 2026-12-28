@@ -2455,10 +2455,16 @@ public static class ItemLoader
 		}
 	}
 
+	private static HookList HookFishDrops = AddHook<Action<GameContentFishDropPopulator>>(g => g.FishDrops);
+
 	public static void FishDrops(GameContentFishDropPopulator populator)
 	{
 		foreach (ModItem item in items) {
 			item.FishDrops(populator);
+		}
+
+		foreach (var g in HookFishDrops.Enumerate()) {
+			g.FishDrops(populator);
 		}
 	}
 }

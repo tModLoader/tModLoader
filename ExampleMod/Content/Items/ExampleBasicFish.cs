@@ -1,3 +1,4 @@
+using ExampleMod.Common;
 using ExampleMod.Content.Biomes;
 using Terraria;
 using Terraria.GameContent.FishDropRules;
@@ -35,18 +36,14 @@ namespace ExampleMod.Content.Items
 		}
 
 		public override void FishDrops(GameContentFishDropPopulator populator) {
-			populator.Add(
+			populator.AddFish(
 				tier: AFishDropRulePopulator.Rarity.Common,
-				chanceNominator: 1,
+				chanceNumerator: 1,
 				chanceDenominator: 2,
-				itemTypes: [Type],
+				itemType: Type,
 
-				populator.Height1, ExampleSurfaceBiome
+				populator.Height1, ExampleFishingConditions.ExampleSurfaceBiome
 			);
 		}
-
-		public AFishingCondition ExampleSurfaceBiome = new AFishDropRulePopulator.DelegateFishingCondition((FishingContext context) => context.Player.InModBiome<ExampleSurfaceBiome>());
-		public AFishingCondition ExampleUndergroundBiome = new AFishDropRulePopulator.DelegateFishingCondition((FishingContext context) => context.Player.InModBiome<ExampleUndergroundBiome>());
-		public AFishingCondition ExampleBiomeAny = new AFishDropRulePopulator.DelegateFishingCondition((FishingContext context) => context.Player.InModBiome<ExampleSurfaceBiome>() || context.Player.InModBiome<ExampleUndergroundBiome>());
 	}
 }

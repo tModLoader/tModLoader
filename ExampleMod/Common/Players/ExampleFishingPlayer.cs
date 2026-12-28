@@ -61,6 +61,7 @@ namespace ExampleMod.Common.Players
 				}
 			}
 
+			/*
 			if (inWater && inExampleSurfaceBiome && attempt.crate) {
 				// If the game rolls a crate, we want to give ours to the player if he is in Example Surface Biome
 
@@ -73,6 +74,7 @@ namespace ExampleMod.Common.Players
 					return; // This is important so your code after this that rolls items will not run
 				}
 			}
+			*/
 
 			/*
 			if (inWater && inExampleSurfaceBiome && attempt.common && Main.rand.NextBool()) {
