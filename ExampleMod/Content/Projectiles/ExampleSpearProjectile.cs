@@ -47,7 +47,7 @@ namespace ExampleMod.Content.Projectiles
 			}
 
 			// Move the projectile from the HoldoutRangeMin to the HoldoutRangeMax and back, using SmoothStep for easing the movement
-			Projectile.Center = player.MountedCenter + Vector2.SmoothStep(Projectile.velocity * HoldoutRangeMin, Projectile.velocity * HoldoutRangeMax, progress);
+			Projectile.Center = player.RotatedRelativePoint(player.MountedCenter) + Vector2.SmoothStep(Projectile.velocity * HoldoutRangeMin, Projectile.velocity * HoldoutRangeMax, progress);
 
 			// Apply proper rotation to the sprite.
 			if (Projectile.spriteDirection == -1) {
