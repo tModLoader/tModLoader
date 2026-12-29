@@ -573,7 +573,6 @@ public static class ModContent
 		BiomeConversionLoader.Unload();
 		AchievementManager.Unload();
 
-		ResourceOverlayLoader.Unload();
 		ResourceDisplaySetLoader.Unload();
 
 		LoaderManager.Unload();
