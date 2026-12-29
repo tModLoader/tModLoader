@@ -1,4 +1,7 @@
+using ExampleMod.Common;
+using ExampleMod.Content.Biomes;
 using Terraria;
+using Terraria.GameContent.FishDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -30,6 +33,17 @@ namespace ExampleMod.Content.Items
 				.AddIngredient(Type)
 				.AddTile(TileID.CookingPots)
 				.Register();
+		}
+
+		public override void FishDrops(GameContentFishDropPopulator populator) {
+			populator.AddFish(
+				tier: AFishDropRulePopulator.Rarity.Common,
+				chanceNumerator: 1,
+				chanceDenominator: 2,
+				itemType: Type,
+
+				populator.Height1, ExampleFishingConditions.ExampleSurfaceBiome
+			);
 		}
 	}
 }

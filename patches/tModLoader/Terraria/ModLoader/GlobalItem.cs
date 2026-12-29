@@ -4,10 +4,11 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using Terraria.DataStructures;
-using Terraria.ModLoader.IO;
-using Terraria.Utilities;
+using Terraria.GameContent.FishDropRules;
 using Terraria.ID;
 using Terraria.ModLoader.Core;
+using Terraria.ModLoader.IO;
+using Terraria.Utilities;
 
 namespace Terraria.ModLoader;
 
@@ -1288,6 +1289,11 @@ ref float maxCanAscendMultiplier, ref float maxAscentMultiplier, ref float const
 
 	/// <inheritdoc cref="ModItem.ModifyArmorSets"/>
 	public virtual void ModifyArmorSets()
+	{
+	}
+
+	/// <inheritdoc cref="ModItem.FishDrops(GameContentFishDropPopulator)"/>
+	public virtual void FishDrops(GameContentFishDropPopulator populator)
 	{
 	}
 }

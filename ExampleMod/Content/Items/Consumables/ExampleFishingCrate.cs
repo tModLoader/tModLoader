@@ -1,4 +1,6 @@
-﻿using Terraria;
+﻿using ExampleMod.Common;
+using Terraria;
+using Terraria.GameContent.FishDropRules;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -31,6 +33,15 @@ namespace ExampleMod.Content.Items.Consumables
 
 		public override bool CanRightClick() {
 			return true;
+		}
+
+		public override void FishDrops(GameContentFishDropPopulator populator) {
+			populator.AddCrate(
+				tier: AFishDropRulePopulator.Rarity.Rare,
+				chanceNumerator: 1,
+				chanceDenominator: 2,
+				itemType: Type,
+				ExampleFishingConditions.NotHoneyNorLava, ExampleFishingConditions.ExampleSurfaceBiome);
 		}
 
 		public override void ModifyItemLoot(ItemLoot itemLoot) {

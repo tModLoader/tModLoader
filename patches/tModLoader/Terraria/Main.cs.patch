@@ -1986,6 +1986,18 @@
  		ClientInitialize();
  		base.Initialize();
  	}
+@@ -5798,9 +_,11 @@
+ 		ItemDropsDB = itemDropDatabase;
+ 		bestiaryDatabase.Merge(ItemDropsDB);
+ 		bestiaryDatabaseNPCsPopulator.AddDropOverrides(bestiaryDatabase);
++		/*
+ 		FishDropRuleList fishDropRuleList = new FishDropRuleList();
+ 		new GameContentFishDropPopulator(fishDropRuleList).Populate();
+ 		FishDropsDB = fishDropRuleList;
++		*/
+ 		PylonSystem = new TeleportPylonsSystem();
+ 		ItemDropSolver = new ItemDropResolver(itemDropDatabase);
+ 		ShopHelper = new ShopHelper();
 @@ -5835,6 +_,7 @@
  		Initialize_TileAndNPCData1();
  		Initialize_TileAndNPCData2();

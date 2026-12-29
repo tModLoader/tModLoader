@@ -1,0 +1,80 @@
+--- src/TerrariaNetCore/Terraria/GameContent/FishDropRules/AFishDropRulePopulator.cs
++++ src/tModLoader/Terraria/GameContent/FishDropRules/AFishDropRulePopulator.cs
+@@ -2,9 +_,9 @@
+ 
+ namespace Terraria.GameContent.FishDropRules;
+ 
+-public abstract class AFishDropRulePopulator
++public abstract partial class AFishDropRulePopulator
+ {
+-	private class DelegateFishingCondition : AFishingCondition
++	public class DelegateFishingCondition : AFishingCondition // TML: Made public
+ 	{
+ 		public delegate bool MatchCondition(FishingContext context);
+ 
+@@ -18,7 +_,7 @@
+ 		public override bool Matches(FishingContext context) => _condition(context);
+ 	}
+ 
+-	private class DelegateFishingRarityCondition : FishRarityCondition
++	public class DelegateFishingRarityCondition : FishRarityCondition // TML: Made public
+ 	{
+ 		public delegate bool MatchCondition(FishingContext context);
+ 
+@@ -32,7 +_,7 @@
+ 		public override bool Matches(FishingContext context) => _condition(context);
+ 	}
+ 
+-	protected class Rarity
++	public class Rarity // TML: Made public
+ 	{
+ 		public static FishRarityCondition Any = new DelegateFishingRarityCondition((FishingContext context) => true) {
+ 			HackedIsAny = true,
+@@ -62,6 +_,7 @@
+ 	}
+ 
+ 	private FishDropRuleList _list;
++	/* TML: Made public in TML.cs file
+ 	protected AFishingCondition HardMode = new DelegateFishingCondition((FishingContext context) => IsHardmode(state: true));
+ 	protected AFishingCondition EarlyMode = new DelegateFishingCondition((FishingContext context) => IsHardmode(state: false));
+ 	protected AFishingCondition InLava = new DelegateFishingCondition((FishingContext context) => context.Fisher.inLava);
+@@ -99,6 +_,7 @@
+ 	protected AFishingCondition Water1000 = new DelegateFishingCondition((FishingContext context) => context.Fisher.waterTilesCount > 1000);
+ 	protected AFishingCondition BloodMoon = new DelegateFishingCondition((FishingContext context) => Main.bloodMoon);
+ 	protected AFishingCondition DidNotUseCombatBook = new DelegateFishingCondition((FishingContext context) => !NPC.combatBookWasUsed);
++	*/
+ 
+ 	public AFishDropRulePopulator(FishDropRuleList list)
+ 	{
+@@ -133,7 +_,14 @@
+ 		Add(tier, 1, chanceDenominator, Group(itemType), conditions);
+ 	}
+ 
+-	protected void AddQuestFish(FishRarityCondition tier, int chanceDenominator, int itemType, params AFishingCondition[] conditions)
++	/// <summary>
++	/// Registers a quest fish.
++	/// </summary>
++	/// <param name="tier"></param>
++	/// <param name="chanceDenominator"></param>
++	/// <param name="itemType"></param>
++	/// <param name="conditions"></param>
++	public void AddQuestFish(FishRarityCondition tier, int chanceDenominator, int itemType, params AFishingCondition[] conditions) // TML: Made public
+ 	{
+ 		FishingConditions.QuestFishCondition questFishCondition = new FishingConditions.QuestFishCondition {
+ 			CheckedType = itemType
+@@ -142,7 +_,14 @@
+ 		Add(tier, 1, chanceDenominator, Group(itemType), Join(conditions, questFishCondition));
+ 	}
+ 
+-	protected void AddQuestFishForRemix(FishRarityCondition tier, int chanceDenominator, int itemType, params AFishingCondition[] conditions)
++	/// <summary>
++	/// Registers a quest fish in Don't Dig Up worlds.
++	/// </summary>
++	/// <param name="tier"></param>
++	/// <param name="chanceDenominator"></param>
++	/// <param name="itemType"></param>
++	/// <param name="conditions"></param>
++	public void AddQuestFishForRemix(FishRarityCondition tier, int chanceDenominator, int itemType, params AFishingCondition[] conditions) // TML: Made public
+ 	{
+ 		FishingConditions.QuestFishConditionRemix questFishConditionRemix = new FishingConditions.QuestFishConditionRemix {
+ 			CheckedType = itemType

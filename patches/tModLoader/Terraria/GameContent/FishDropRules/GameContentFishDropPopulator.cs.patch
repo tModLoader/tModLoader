@@ -1,0 +1,10 @@
+--- src/TerrariaNetCore/Terraria/GameContent/FishDropRules/GameContentFishDropPopulator.cs
++++ src/tModLoader/Terraria/GameContent/FishDropRules/GameContentFishDropPopulator.cs
+@@ -10,6 +_,7 @@
+ 	public void Populate()
+ 	{
+ 		AddStopper(AnyEnemies);
++		ModLoader.ItemLoader.FishDrops(this);
+ 		LavaDrops();
+ 		HoneyDrops();
+ 		JunkDrops();

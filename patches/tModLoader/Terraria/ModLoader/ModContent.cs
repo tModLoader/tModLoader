@@ -30,6 +30,7 @@ using System.Runtime.CompilerServices;
 using Terraria.GameContent.Prefixes;
 using Terraria.Achievements;
 using Terraria.Testing;
+using Terraria.GameContent.FishDropRules;
 
 namespace Terraria.ModLoader;
 
@@ -391,6 +392,10 @@ public static class ModContent
 		LocalizationLoader.FinishSetup();
 		Main.NPCInteractionDB = new NPCInteractionDatabase();
 		Main.NPCInteractionDB.Populate();
+
+		FishDropRuleList fishDropRuleList = new FishDropRuleList();
+		new GameContentFishDropPopulator(fishDropRuleList).Populate();
+		Main.FishDropsDB = fishDropRuleList;
 
 		ArmorSetBonuses.BuildLookup();
 		ItemID.Sets.PostSetupContent();
