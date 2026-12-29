@@ -1,24 +1,3 @@
-@@ -2518,12 +_,20 @@
- 	public static void SaveAndQuitCallBack(object threadContext)
- 	{
- 		int netMode = Main.netMode;
-+
-+		/*
- 		try {
- 			SoundEngine.PlaySound(34, -1, -1, 0);
- 			SoundEngine.PlaySound(35, -1, -1, 0);
- 		}
- 		catch {
- 		}
-+		*/
-+
-+		// Properly stop waterfall/lavafall sounds.
-+		// The above wouldn't do anything in the new sound system.
-+		Main.ambientWaterfallStrength = 0f;
-+		Main.ambientLavafallStrength = 0f;
- 
- 		if (netMode == 0)
- 			WorldFile.CacheSaveTime();
 @@ -2535,6 +_,14 @@
  		Main.menuMode = 10;
  		Main.gameMenu = true;
