@@ -16,6 +16,33 @@ namespace Terraria;
 
 public partial class Projectile : IEntityWithGlobals<GlobalProjectile>
 {
+	private static readonly Dictionary<Point, (float Age, int Powder)> powderConversions = new();
+	private static uint powderConversionTick;
+
+	private void ConvertPowderArea(int i, int j, int conversion)
+	{
+		if (powderConversionTick != Main.GameUpdateCount) {
+			powderConversions.Clear();
+			powderConversionTick = Main.GameUpdateCount;
+		}
+
+		for (int x = i - 1; x <= i + 1; x++) {
+			for (int y = j - 1; y <= j + 1; y++) {
+				var cell = new Point(x, y);
+				// Slot reuse can make an older cloud update after the newer cloud.
+				if (powderConversions.TryGetValue(cell, out var previous) && previous.Age < ai[0]) {
+					if (previous.Powder != type)
+						continue;
+				}
+				else {
+					powderConversions[cell] = (ai[0], type);
+				}
+
+				WorldGen.Convert(x, y, conversion);
+			}
+		}
+	}
+
 	/// <summary>
 	/// The ModProjectile instance that controls the behavior of this projectile. This property is null if this is not a modded projectile.
 	/// </summary>
