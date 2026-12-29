@@ -9,8 +9,8 @@ namespace Terraria.ModLoader.Setup.Core;
 
 public sealed class TerrariaDecompileExecutableProvider
 {
-	private static readonly Version ClientVersion = new("1.4.5.8");
-	private static readonly Version ServerVersion = new("1.4.5.8");
+	private static readonly Version ClientVersion = new("1.4.6.2");
+	private static readonly Version ServerVersion = new("1.4.6.2");
 
 	private readonly WorkspaceInfo workspaceInfo;
 	private readonly HttpClient httpClient;

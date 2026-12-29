@@ -32,7 +32,7 @@ namespace ExampleMod.Content.Items.Tools
 			// - shoot: projectile type (722 = GolfClubHelper)
 			// - useAnimation/useTime: animation timing
 			// - noMelee: disables melee damage
-			Item.DefaultToGolfClub(20, 20);
+			Item.DefaultToGolfClub();
 
 			// Set rarity and shop value
 			Item.SetShopValues(ItemRarityColor.Green2, Item.buyPrice(0, 10));

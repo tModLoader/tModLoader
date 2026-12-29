@@ -1,0 +1,11 @@
+--- src/TerrariaNetCore/Terraria/GameContent/UI/States/UIMultiplayerConnectOptions.cs
++++ src/tModLoader/Terraria/GameContent/UI/States/UIMultiplayerConnectOptions.cs
+@@ -39,6 +_,8 @@
+ 	private const int BackButtonIndex = 3003;
+ 	private const int AddButtonIndex = 3004;
+ 
++	public UIState PreviousUIState { get; set; }
++
+ 	public override void OnInitialize()
+ 	{
+ 		UIElement uIElement = new UIElement();

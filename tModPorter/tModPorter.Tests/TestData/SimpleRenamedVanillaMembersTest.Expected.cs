@@ -185,11 +185,6 @@ public class SimpleRenamedVanillaMembersTest
 #endif
 		var vanity = item.hasVanityEffects;
 		item.DefaultToPlaceableWall(0);
-#if COMPILE_ERROR
-		item.width/* tModPorter Note: Removed. No longer used. */ = 20;
-		item.height/* tModPorter Note: Removed. No longer used. */ = 30;
-		item.Size/* tModPorter Note: Removed. No longer used. */ = new Vector2(20, 30);
-#endif
 
 		var item2 = new Item();
 		// not-yet-implemented
@@ -247,5 +242,21 @@ public class SimpleRenamedVanillaMembersTest
 		_ = ContentSamples.CreativeHelper.ItemGroup.PlaceableObjects;
 
 		Item ammo = player.PickAmmo_PickAmmoItem(player.HeldItem);
+	}
+
+	void ItemDimensions(Item item, int width, int height) {
+#if COMPILE_ERROR
+		item.width/* tModPorter Note: Removed. No longer used. */ = width;
+		item.height/* tModPorter Note: Removed. No longer used. */ = height;
+		item.Size/* tModPorter Note: Removed. No longer used. */ = new Vector2(width, height);
+		_ = item.width/* tModPorter Note: Removed. No longer used. */;
+		_ = item.height/* tModPorter Note: Removed. No longer used. */;
+		_ = item.Size/* tModPorter Note: Removed. No longer used. */;
+#endif
+	}
+
+	void HostChecks(int playerIndex) {
+		_ = Netplay.DoesPlayerSlotCountAsAHost(playerIndex);
+		_ = Netplay.DoesPlayerSlotCountAsAHost(plr: playerIndex);
 	}
 }

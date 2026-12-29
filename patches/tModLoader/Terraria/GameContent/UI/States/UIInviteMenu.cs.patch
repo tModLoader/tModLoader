@@ -1,0 +1,11 @@
+--- src/TerrariaNetCore/Terraria/GameContent/UI/States/UIInviteMenu.cs
++++ src/tModLoader/Terraria/GameContent/UI/States/UIInviteMenu.cs
+@@ -72,6 +_,8 @@
+ 		}
+ 	}
+ 
++	public UIState PreviousUIState { get; set; }
++
+ 	private void UpdateGlitchAnimation(UIElement affectedElement)
+ 	{
+ 		_ = _glitchFrame;

@@ -1,4 +1,4 @@
-﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Operations;
@@ -12,14 +12,34 @@ namespace tModPorter.Rewriters;
 public class MemberUseRewriter : BaseRewriter {
 
 	public delegate SyntaxNode RewriteMemberUse(MemberUseRewriter rw, IOperation op, IdentifierNameSyntax memberName);
+	public delegate SyntaxNode RewriteMemberAssignment(MemberUseRewriter rw, AssignmentExpressionSyntax assignment);
 
 	private static List<(string type, string name, RewriteMemberUse handler)> handlers = new();
+	private static readonly List<(string type, string name, RewriteMemberAssignment handler)> assignmentHandlers = [];
 
 	public static void RefactorInstanceMember(string type, string name, RewriteMemberUse handler) => handlers.Add((type, name, handler));
 	public static void RefactorInstanceMember(string type, string name, AddComment comment) => RefactorInstanceMember(type, name, (_, _, n) => comment.Apply(n));
 
 	public static void RefactorStaticMember(string type, string name, RewriteMemberUse handler) => handlers.Add((type, name, handler));
 	public static void RefactorStaticMember(string type, string name, AddComment comment) => RefactorStaticMember(type, name, (_, _, n) => comment.Apply(n));
+
+	public static void RefactorMemberAssignment(string type, string name, RewriteMemberAssignment handler) => assignmentHandlers.Add((type, name, handler));
+
+	public override SyntaxNode VisitAssignmentExpression(AssignmentExpressionSyntax node) {
+		if (base.VisitAssignmentExpression(node) is SyntaxNode result && result != node)
+			return result;
+
+		var member = node.Left is ElementAccessExpressionSyntax elementAccess ? elementAccess.Expression : node.Left;
+		var memberName = member.GetLastToken().ValueText;
+		if (!assignmentHandlers.Any(x => x.name == memberName) || model.GetSymbolInfo(member).Symbol?.ContainingType is not { } type)
+			return node;
+
+		var handler = assignmentHandlers.SingleOrDefault(x => x.name == memberName && type.InheritsFrom(x.type));
+		if (handler == default)
+			return node;
+
+		return handler.handler.Invoke(this, node);
+	}
 
 	public override SyntaxNode VisitIdentifierName(IdentifierNameSyntax node) {
 		if (!IdentifierNameInvalid(node, out var op, out var targetType, out bool isInvoke) || isInvoke)
@@ -130,6 +150,17 @@ public class MemberUseRewriter : BaseRewriter {
 
 		return memberName;
 	};
+
+	public static SyntaxNode RewriteMinionSlotAssignment(MemberUseRewriter rw, AssignmentExpressionSyntax node)
+	{
+		if (rw.model.GetTypeInfo(node.Left).Type?.SpecialType != SpecialType.System_Int32 || rw.model.GetTypeInfo(node.Right).Type?.SpecialType != SpecialType.System_Single)
+			return node;
+
+		if (node.IsKind(SyntaxKind.SimpleAssignmentExpression) && node.Right is LiteralExpressionSyntax { Token.Value: float slots } && float.IsInteger(slots) && slots >= int.MinValue && slots < int.MaxValue)
+			return node.WithRight(LiteralExpression(SyntaxKind.NumericLiteralExpression, Literal((int)slots)).WithTriviaFrom(node.Right));
+
+		return node.WithBlockComment("Suggestion: If this minion is paired or multi-segmented, assign an integer minion cost to one and leave the rest as 0");
+	}
 
 	public static SyntaxNode RewriteSelectedItemAssignment(MemberUseRewriter rw, IOperation op, IdentifierNameSyntax memberName)
 	{

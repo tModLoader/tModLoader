@@ -1,0 +1,34 @@
+--- src/Terraria/Terraria/Net/Sockets/GNS_Socket.cs
++++ src/TerrariaNetCore/Terraria/Net/Sockets/GNS_Socket.cs
+@@ -74,8 +_,17 @@
+ 
+ 	bool ISocket.IsConnected() => Connected;
+ 
++#if NETCORE
++	void ISocket.Connect(RemoteAddress address) => ((ISocket)this).Connect(address, CancellationToken.None);
++
++	void ISocket.Connect(RemoteAddress remote, CancellationToken token)
++#else
+ 	void ISocket.Connect(RemoteAddress remote)
++#endif
+ 	{
++#if NETCORE
++		token.ThrowIfCancellationRequested();
++#endif
+ 		ConnectionFinished.Reset();
+ 		IPAddress iPAddress = IPAddress.None;
+ 		int num = 7777;
+@@ -94,6 +_,13 @@
+ 			Connections[ConnectionHandle] = this;
+ 		}
+ 
++#if NETCORE
++		if (token.CanBeCanceled) {
++			WaitHandle.WaitAny(new[] { token.WaitHandle, ConnectionFinished });
++			token.ThrowIfCancellationRequested();
++		}
++		else
++#endif
+ 		ConnectionFinished.WaitOne();
+ 		if (!Connected)
+ 			throw new SocketException();

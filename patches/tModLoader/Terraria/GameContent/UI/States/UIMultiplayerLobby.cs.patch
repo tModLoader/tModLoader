@@ -1,0 +1,11 @@
+--- src/TerrariaNetCore/Terraria/GameContent/UI/States/UIMultiplayerLobby.cs
++++ src/tModLoader/Terraria/GameContent/UI/States/UIMultiplayerLobby.cs
+@@ -954,6 +_,8 @@
+ 	private const int HostButtonIndex = 3001;
+ 	private const int ListStartIndex = 3004;
+ 
++	public UIState PreviousUIState { get; set; }
++
+ 	private ServerInformation NewServerInformation(string worldName, string hostName, string serverIPText, int port, int players, int maxPlayers, int worldWidth, bool corruption, short gameMode, bool hardMode, bool active, bool favorite, int realID, bool isCrossplay, bool isSkyWorld, string password, ulong existingSession, ServerInformation.EntryType typeId)
+ 	{
+ 		ServerInformation serverInformation = null;

@@ -1,0 +1,10 @@
+--- src/TerrariaNetCore/Terraria/DataStructures/EntitySource_OnHit_AccessoryProc.cs
++++ src/tModLoader/Terraria/DataStructures/EntitySource_OnHit_AccessoryProc.cs
+@@ -1,6 +_,6 @@
+ namespace Terraria.DataStructures;
+ 
+-public class EntitySource_OnHit_AccessoryProc : AEntitySource_OnHit
++public class EntitySource_OnHit_AccessoryProc : EntitySource_OnHit
+ {
+ 	public readonly int ItemType;
+ 

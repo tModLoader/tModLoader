@@ -1,0 +1,11 @@
+--- src/TerrariaNetCore/Terraria/DataStructures/EntitySource_OnHit_TagProc.cs
++++ src/tModLoader/Terraria/DataStructures/EntitySource_OnHit_TagProc.cs
+@@ -2,7 +_,7 @@
+ 
+ namespace Terraria.DataStructures;
+ 
+-public class EntitySource_OnHit_TagProc : AEntitySource_OnHit
++public class EntitySource_OnHit_TagProc : EntitySource_OnHit
+ {
+ 	public readonly UniqueTagEffect TagEffect;
+ 

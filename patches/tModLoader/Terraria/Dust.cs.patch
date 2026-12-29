@@ -1,12 +1,13 @@
 --- src/TerrariaNetCore/Terraria/Dust.cs
 +++ src/tModLoader/Terraria/Dust.cs
-@@ -1,36 +_,108 @@
+@@ -1,37 +_,109 @@
  using System;
  using Microsoft.Xna.Framework;
 +using Terraria.DataStructures;
  using Terraria.GameContent;
  using Terraria.GameContent.Events;
  using Terraria.Graphics.Shaders;
+ using Terraria.ID;
  using Terraria.Utilities;
 +using Terraria.ID;
 +using Terraria.ModLoader;
@@ -109,7 +110,7 @@
  	public static Dust NewDustPerfect(Vector2 Position, int Type, Vector2? Velocity = null, int Alpha = 0, Color newColor = default(Color), float Scale = 1f)
  	{
  		Dust dust = Main.dust[NewDust(Position, 0, 0, Type, 0f, 0f, Alpha, newColor, Scale)];
-@@ -41,6 +_,20 @@
+@@ -42,6 +_,20 @@
  		return dust;
  	}
  
@@ -130,7 +131,7 @@
  	public static Dust NewDustDirect(Vector2 Position, int Width, int Height, int Type, float SpeedX = 0f, float SpeedY = 0f, int Alpha = 0, Color newColor = default(Color), float Scale = 1f)
  	{
  		Dust dust = Main.dust[NewDust(Position, Width, Height, Type, SpeedX, SpeedY, Alpha, newColor, Scale)];
-@@ -50,6 +_,19 @@
+@@ -51,6 +_,19 @@
  		return dust;
  	}
  
@@ -150,7 +151,7 @@
  	public static int NewDust(Vector2 Position, int Width, int Height, int Type, float SpeedX = 0f, float SpeedY = 0f, int Alpha = 0, Color newColor = default(Color), float Scale = 1f)
  	{
  		if (Main.gameMenu)
-@@ -193,6 +_,8 @@
+@@ -197,6 +_,8 @@
  			if (dust.type == 80)
  				dust.alpha = 50;
  
@@ -159,7 +160,7 @@
  			if (dust.type == 34 || dust.type == 35 || dust.type == 152) {
  				dust.velocity *= 0.1f;
  				dust.velocity.Y = -0.5f;
-@@ -232,9 +_,16 @@
+@@ -236,9 +_,16 @@
  		return obj;
  	}
  
@@ -176,7 +177,7 @@
  	public void HackFrame(int Type)
  	{
  		frame.X = 10 * Type;
-@@ -298,6 +_,12 @@
+@@ -302,6 +_,12 @@
  		}
  	}
  
@@ -189,7 +190,7 @@
  	public static Dust QuickDust(Vector2 pos, Color color)
  	{
  		Dust obj = Main.dust[NewDust(pos, 0, 0, 267)];
-@@ -333,6 +_,9 @@
+@@ -337,6 +_,9 @@
  
  	public static int dustWater()
  	{
@@ -199,7 +200,7 @@
  		switch (Main.waterStyle) {
  			case 2:
  				return 98;
-@@ -376,6 +_,16 @@
+@@ -380,6 +_,16 @@
  					continue;
  
  				dCount += 1f;
@@ -216,7 +217,7 @@
  				if (dust.scale > 10f)
  					dust.active = false;
  
-@@ -1748,7 +_,7 @@
+@@ -1752,7 +_,7 @@
  
  					Lighting.AddLight((int)(dust.position.X / 16f), (int)(dust.position.Y / 16f), num108 * 0.7f, num108, num108 * 0.8f);
  				}
@@ -225,7 +226,7 @@
  					dust.velocity.X *= 0.99f;
  				}
  
-@@ -1997,6 +_,8 @@
+@@ -2001,6 +_,8 @@
  
  				if (dust.scale < num118)
  					dust.active = false;
@@ -234,7 +235,7 @@
  			}
  			else {
  				dust.active = false;
-@@ -2022,6 +_,14 @@
+@@ -2026,6 +_,14 @@
  	{
  		if (fullBright)
  			return Color.White;

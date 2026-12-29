@@ -144,9 +144,6 @@ public class SimpleRenamedVanillaMembersTest
 		var owner = item.owner;
 		var vanity = item.canBePlacedInVanityRegardlessOfConditions;
 		item.DefaultToPlacableWall(0);
-		item.width = 20;
-		item.height = 30;
-		item.Size = new Vector2(20, 30);
 
 		var item2 = new Item();
 		var isTheSameAs = item.IsTheSameAs(item2);
@@ -180,5 +177,19 @@ public class SimpleRenamedVanillaMembersTest
 		_ = ContentSamples.CreativeHelper.ItemGroup.PlacableObjects;
 
 		Item ammo = player.ChooseAmmo(player.HeldItem);
+	}
+
+	void ItemDimensions(Item item, int width, int height) {
+		item.width = width;
+		item.height = height;
+		item.Size = new Vector2(width, height);
+		_ = item.width;
+		_ = item.height;
+		_ = item.Size;
+	}
+
+	void HostChecks(int playerIndex) {
+		_ = NetMessage.DoesPlayerSlotCountAsAHost(playerIndex);
+		_ = Terraria.NetMessage.DoesPlayerSlotCountAsAHost(plr: playerIndex);
 	}
 }

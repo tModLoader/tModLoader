@@ -185,7 +185,7 @@ public class RenameRewriter : BaseRewriter {
 	}
 
 	public static AdditionalRenameAction OnType(string newType) => (rw, token) => {
-		if (token.Parent.Parent is MemberAccessExpressionSyntax { Expression: SimpleNameSyntax } memberAccess) {
+		if (token.Parent.Parent is MemberAccessExpressionSyntax memberAccess) {
 			rw.RegisterAction<MemberAccessExpressionSyntax>(memberAccess, n =>
 				n.WithExpression(rw.UseType(newType).WithTriviaFrom(n.Expression)));
 		}
