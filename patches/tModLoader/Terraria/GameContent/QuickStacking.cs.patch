@@ -16,3 +16,42 @@
  			Array.Clear(firstEntryForType, 0, firstEntryForType.Length);
  			Array.Clear(entries, 0, entries.Length);
  			numEntries = 1;
+@@ -426,7 +_,7 @@
+ 					continue;
+ 				}
+ 
+-				if (Item.CanStack(item2, item) && item.stack < item.maxStack) {
++				if (Item.CanStack(item, item2) && item.stack < item.maxStack) {
+ 					FillStack(item2, dest, i, source.position);
+ 					if (item2.IsAir)
+ 						continue;
+@@ -455,10 +_,13 @@
+ 	{
+ 		Item item2 = dest.items[slotIndex];
+ 		int num = Math.Min(item2.maxStack - item2.stack, item.stack);
+-		Invariant.Assert(Item.CanStack(item, item2) && num > 0 && item2.stack + num <= item2.maxStack && num <= item.stack, "FillStack allowed");
++		Invariant.Assert(Item.CanStack(item2, item) && num > 0 && item2.stack + num <= item2.maxStack && num <= item.stack, "FillStack allowed");
+ 		Chest.VisualizeChestTransfer(srcPosition, dest.position, item.type, Chest.ItemTransferVisualizationSettings.PlayerToChest);
++		/* TML: Use StackItems so OnStack hook fires.
+ 		item2.stack += num;
+ 		item.stack -= num;
++		*/
++		ItemLoader.StackItems(item2, item, out _, numToTransfer: num);
+ 		if (item.stack == 0)
+ 			item.TurnToAir();
+ 
+@@ -470,10 +_,13 @@
+ 		Item item = source.items[i++];
+ 		while (i < source.numItems) {
+ 			Item item2 = source.items[i++];
+-			if (Item.CanStack(item, item2)) {
++			if (item.stack < item.maxStack && Item.CanStack(item, item2)) {
+ 				int num = Math.Min(item.maxStack - item.stack, item2.stack);
++				/* TML: Use StackItems so OnStack hook fires.
+ 				item.stack += num;
+ 				item2.stack -= num;
++				*/
++				ItemLoader.StackItems(item, item2, out _, numToTransfer: num);
+ 				if (item2.stack == 0)
+ 					item2.TurnToAir();
+ 			}
