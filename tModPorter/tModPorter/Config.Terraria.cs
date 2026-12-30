@@ -395,6 +395,8 @@ public static partial class Config
 		RefactorInstanceMember("Terraria.Player", "selectedItem", RewriteSelectedItemAssignment);
 
 		RefactorStaticMethodCall("Terraria.Item", "NewItem", RewriteNewItem);
+		RefactorStaticMethodCall("Terraria.Utilities.FileUtilities", "Copy", RewriteFileCopy);
+		RefactorStaticMethodCall("Terraria.Utilities.FileUtilities", "Move", ReviewFileMove);
 		RefactorStaticMethodCall("Terraria.Chest", "FindChestByGuessing", Removed("Use Chest.FindChest with the top left tile coordinate"));
 		RefactorStaticMethodCall("Terraria.RecipeGroup", "RegisterGroup", Removed("Replace this and \"new RecipeGroup()\" with RecipeGroup.Register"));
 
