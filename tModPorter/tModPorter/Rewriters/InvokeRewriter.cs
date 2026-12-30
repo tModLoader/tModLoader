@@ -282,6 +282,37 @@ public partial class InvokeRewriter : BaseRewriter
 	}
 	#endregion
 
+	public static SyntaxNode RewriteFileCopy(InvokeRewriter rw, InvocationExpressionSyntax invoke, NameSyntax methodName) {
+		var args = invoke.ArgumentList.Arguments;
+		if (args.Count != 4)
+			return invoke;
+
+		var overwrite = args.FirstOrDefault(arg => arg.NameColon?.Name.Identifier.ValueText == "overwrite");
+		if (overwrite == null && args[3].NameColon != null)
+			return invoke;
+
+		var updated = invoke.ReplaceNode(methodName, IdentifierName("CopyExtended").WithTriviaFrom(methodName));
+		if (overwrite?.NameColon is { } nameColon) {
+			var renamed = nameColon.WithName(IdentifierName("overwriteAlways").WithTriviaFrom(nameColon.Name));
+			args = args.Replace(overwrite, overwrite.WithNameColon(renamed));
+			updated = updated.WithArgumentList(invoke.ArgumentList.WithArguments(args));
+		}
+
+		var symbol = rw.model.GetSpeculativeSymbolInfo(invoke.SpanStart, updated, SpeculativeBindingOption.BindAsExpression).Symbol;
+		return symbol is IMethodSymbol method && method.ContainingType.ToString() == "Terraria.Utilities.FileUtilities" ? updated : invoke;
+	}
+
+	public static SyntaxNode ReviewFileMove(InvokeRewriter rw, InvocationExpressionSyntax invoke, NameSyntax methodName) {
+		var args = invoke.ArgumentList.Arguments;
+		if (args.Count is not (4 or 5))
+			return invoke;
+
+		bool hasRemovedOption = args.Skip(3).Any(arg => arg.NameColon == null)
+			|| args.Any(arg => arg.NameColon?.Name.Identifier.ValueText is "overwrite" or "forceDeleteSourceFile");
+
+		return hasRemovedOption ? invoke.WithBlockComment("Note: Move now overwrites the destination and bypasses the recycle bin. Review the removed options.") : invoke;
+	}
+
 	public static SyntaxNode RewriteAddToArrayForRoomNeeds(InvokeRewriter rw, InvocationExpressionSyntax invoke, NameSyntax methodName)
 	{
 		// Should convert AddToArray(ref TileID.Sets.RoomNeeds.CountsAsTable); to TileID.Sets.RoomNeeds.CountsAsTable[Type] = true; if AddToArray is called with an array in TileID.Sets.RoomNeeds.
