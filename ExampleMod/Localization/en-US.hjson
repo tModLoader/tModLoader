@@ -1122,6 +1122,11 @@ Mods: {
 					'''
 			}
 
+			ExampleCatalystBand: {
+				DisplayName: Example Catalyst Band
+				Tooltip: Increases damage of green afflictions on enemies
+			}
+
 			ExampleArrow: {
 				DisplayName: Example Arrow
 				Tooltip: ""
@@ -1456,6 +1461,11 @@ Mods: {
 			ExampleLifeRegenDebuff: {
 				DisplayName: Fire debuff
 				Description: Losing life
+			}
+
+			ExampleCatalystBandBuff: {
+				DisplayName: Example Accelerated Affliction
+				Description: Makes green afflictions more potent
 			}
 
 			ExampleMountBuff: {

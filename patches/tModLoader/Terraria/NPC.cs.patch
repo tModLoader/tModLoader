@@ -351,24 +351,16 @@
  	public bool canDisplayBuffs = true;
  	public bool midas;
  	public bool ichor;
-@@ -4576,13 +_,33 @@
+@@ -4576,13 +_,23 @@
  	public bool shadowFlame;
  	public bool soulDrain;
  	public bool shimmering;
-+	/// <summary>
-+	/// The rate of this NPC's life regeneration or loss in health per tick, divided by <c>120</c>. To put it another way, it is health regeneration every 2 seconds. Used to implement the damage over time of debuffs.
-+	/// <br/> For example, subtracting <c>12</c> from this value loses <c>12 / 120</c> = <c>1/10</c> health per tick, or 6 health per second.
-+	/// <br/> Life regeneration is accumulated every tick in <see cref="lifeRegenCount"/>.
-+	/// <br/> This value should be subtracted from in <see cref="ModNPC.UpdateLifeRegen(ref int)"/> or <see cref="GlobalNPC.UpdateLifeRegen(NPC, ref int)"/>. See <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/GlobalNPCs/DamageOverTimeGlobalNPC.cs#L16">DamageOverTimeGlobalNPC.cs</see> for an example. The game does not actually use positive life regen for NPC, so positive values might not work as expected.
-+	/// </summary>
- 	public int lifeRegen;
-+	/// <summary>
-+	/// This NPC's accumulated life regeneration.
-+	/// <br/> If this value reaches or exceeds <c>120</c>, the NPC gains <c><see cref="lifeRegenCount"/> / 120</c> health and this value decreases until it no longer exceeds <c>120</c>.
-+	/// <br/> If this value reaches or exceeds <c>-120</c>, the NPC loses health in the same way.
-+	/// <br/> In either case, text will appear above the NPC indicating the life regeneration or life loss.
-+	/// </summary>
- 	public int lifeRegenCount;
+-	public int lifeRegen;
+-	public int lifeRegenCount;
++	// TML: Made internal with public getter
++	internal int lifeRegen;
++	// TML: Made internal with public getter
++	internal int lifeRegenCount;
  	public bool confused;
  	public bool loveStruck;
  	public bool stinky;
@@ -1073,7 +1065,7 @@
  	}
  
  	public static void ClearAll()
-@@ -6499,6 +_,15 @@
+@@ -6499,6 +_,16 @@
  			return;
  		}
  
@@ -1081,6 +1073,7 @@
 +		ShowNameOnHover = true;
 +		HideStrikeDamage = false;
 +		BossBar = null;
++		LifeRegenDamageNumber = 0;
 +		_globals = null;
 +		GravityIgnoresLiquid = false;
 +		GravityIgnoresSpace = false;
@@ -2743,7 +2736,7 @@
  			return;
  
  		int num = FindBuffIndex(buffTypeToRemove);
-@@ -75643,6 +_,11 @@
+@@ -75643,8 +_,17 @@
  		}
  	}
  
@@ -2754,7 +2747,13 @@
 +	/// <param name="quiet">If true, the network sync message is skipped.</param>
  	public void DelBuff(int buffIndex, bool quiet = false)
  	{
++		// TML: re-enable them for the tick they are deleted, as the flags controlling damage over time stay active
++		// This is incredibly minor and only causes extra damage in extreme edge cases or during unit tests --direwolf420
++		SetLifeRegenBuff(buffType[buffIndex]);
++
  		buffTime[buffIndex] = 0;
+ 		buffType[buffIndex] = 0;
+ 		for (int i = 0; i < maxBuffs - 1; i++) {
 @@ -75664,6 +_,13 @@
  
  	public Rectangle getRect() => new Rectangle((int)position.X, (int)position.Y, width, height);
@@ -2929,16 +2928,56 @@
  		if (wet) {
  			if (shimmerWet) {
  				gravity = 0.15f;
-@@ -77017,6 +_,8 @@
- 					none.AddSuperNaturalRegeneration(24);
- 			}
- 
-+			NPCLoader.UpdateLifeRegen(this, ref num);
+@@ -76939,6 +_,20 @@
+ 	private void UpdateNPC_BuffApplyDOTs()
+ 	{
+ 		if (!dontTakeDamage) {
++			DOTTally_TML(out int num, out LifeRegenStats stats);
++			LifeRegenDamageNumber = num;
++			UpdateNPC_BuffApplyDOTs_Apply(num);
++			NPCLoader.PostLifeRegen(this, stats);
++		}
 +
- 			if (none.BlockNaturalRegeneration && lifeRegen > 0)
- 				lifeRegen = 0;
++		UpdateNPC_BuffApplyDOTs_Spored();
++	}
++
++	// Split to preserve vanilla code, not called in-game, only serving as a reference for regression tests. Not pure, as it sets NPC.lifeRegen
++	// DOTTally_TML serves as its replacement. If the code below changes, update it in the replacement method aswell
++	internal void DOTTally_Vanilla(out int damage)
++	{
++		{
+ 			DOTTally none = DOTTally.None;
+ 			none.npc = this;
+ 			int num = -1;
+@@ -77033,6 +_,15 @@
+ 			if (none.ExpectedDamagePerSecond != 0)
+ 				num = none.ExpectedDamagePerSecond;
  
-@@ -77349,12 +_,16 @@
++			// Patch context for DOTTally_Vanilla(out int damage)
++			damage = num;
++		}
++	}
++
++	// Common DOTTally code
++	private void UpdateNPC_BuffApplyDOTs_Apply(int num)
++	{
++		{
+ 			lifeRegenCount += lifeRegen;
+ 			if (num == -1) {
+ 				int num5 = lifeRegenCount / -120;
+@@ -77064,7 +_,11 @@
+ 				}
+ 			}
+ 		}
++	}
+ 
++	// Bonus code that is included inside the method
++	private void UpdateNPC_BuffApplyDOTs_Spored()
++	{
+ 		if (chlorophyteSpore && Main.rand.Next(60) == 0) {
+ 			Rectangle rect = getRect();
+ 			rect.Inflate(-2, -2);
+@@ -77349,20 +_,26 @@
  			if (buffType[i] == 324)
  				onFrostBurn2 = true;
  
@@ -2955,6 +2994,17 @@
  		}
  
  		if (dripping)
+ 			TryRemovingWaterPerishableEffects(isInLava: false);
+ 	}
+ 
++	// TML: Made internal for regression test
+-	private void UpdateNPC_BuffFlagsReset()
++	internal void UpdateNPC_BuffFlagsReset()
+ 	{
++		ClearLifeRegenBuffs();
+ 		lifeRegen = 0;
+ 		soulDrain = false;
+ 		poisoned = false;
 @@ -77620,6 +_,9 @@
  			if (acceptableNPCIDs[nPC.type] && nPC.active && !nPC.friendly && nPC.damage > 0 && !NPCID.Sets.CritterThatCanTurnOnPlayers[nPC.type]) {
  				Rectangle npcRect = nPC.Hitbox;

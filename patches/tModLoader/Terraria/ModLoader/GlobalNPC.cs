@@ -214,15 +214,38 @@ public abstract class GlobalNPC : GlobalType<NPC, GlobalNPC>
 	}
 
 	/// <summary>
-	/// Allows you to make the NPC either regenerate health or take damage over time by setting <see cref="NPC.lifeRegen"/>. This is useful for implementing damage over time debuffs such as <see cref="BuffID.Poisoned"/> or <see cref="BuffID.OnFire"/>. Regeneration or damage will occur at a rate of half of <see cref="NPC.lifeRegen"/> per second.
-	/// <para/> Essentially, modders implementing damage over time debuffs should subtract from <see cref="NPC.lifeRegen"/> a number that is twice as large as the intended damage per second. See <see href="https://github.com/tModLoader/tModLoader/blob/stable/ExampleMod/Common/GlobalNPCs/DamageOverTimeGlobalNPC.cs#L16">DamageOverTimeGlobalNPC.cs</see> for an example of this.
-	/// <para/> The damage parameter is the number that appears above the NPC's head if it takes damage over time.
-	/// <para/> Multiple debuffs work together by following some conventions: <see cref="NPC.lifeRegen"/> should not be assigned a number, rather it should be subtracted from. <paramref name="damage"/> should only be assigned if the intended popup text is larger then its current value.
+	/// Allows you to make a buff modify life regeneration of an NPC. This is most commonly used for "damage over time" debuffs and adjusting their damage.
+	/// <br/> Inside this hook, you should use <see cref="NPC.HasLifeRegenBuff(int)"/> and <see cref="NPC.HasLifeRegenBuff(bool[])"/> to check for other buffs, including those that affect life regeneration.
+	/// Use this rather than <see cref="NPC.HasBuff"/>, <see cref="NPC.FindBuffIndex"/>, or the buff flags like <see cref="NPC.poisoned"/>.
+	/// <para/> Example:
+	/// <br/> Oiled buff checking presence of other buffs: <c>if (buffType == BuffID.Oiled &amp;&amp; HasLifeRegenBuff(BuffID.Sets.TriggersOiled))</c>
 	/// <para/> Called on the server and clients.
 	/// </summary>
-	/// <param name="npc"></param>
-	/// <param name="damage"></param>
-	public virtual void UpdateLifeRegen(NPC npc, ref int damage)
+	/// <param name="npc">The NPC.</param>
+	/// <param name="buffType">The buff type.</param>
+	/// <param name="modifiers">The life regeneration modification interface of <paramref name="buffType"/>.</param>
+	public virtual void ModifyLifeRegenBuff(NPC npc, int buffType, ref NPC.LifeRegenBuffModifiers modifiers)
+	{
+	}
+
+	/// <summary>
+	/// Allows you to adjust life regeneration properties <b>after</b> buffs, such as setting a damage cap or additional life regeneration after damage.
+	/// <para/> Called on the server and clients.
+	/// </summary>
+	/// <param name="npc">The NPC.</param>
+	/// <param name="modifiers">The life regeneration modification interface of <paramref name="npc"/>.</param>
+	public virtual void ModifyLifeRegenNPC(NPC npc, ref NPC.LifeRegenNPCModifiers modifiers)
+	{
+	}
+
+	/// <summary>
+	/// Called after all modifications to life regeneration have been applied. Can be used to access advanced statistics such as per-buff contributions to the final <see cref="NPC.LifeRegen"/> value.
+	/// <br/>Modifications take place in hooks such as <see cref="ModBuff.ModifyLifeRegen"/> or <see cref="ModNPC.ModifyLifeRegenNPC"/>.
+	/// <para/> Called on the server and clients.
+	/// </summary>
+	/// <param name="npc">The NPC.</param>
+	/// <param name="stats">The statistics and final values for life regeneration application.</param>
+	public virtual void PostLifeRegen(NPC npc, NPC.LifeRegenStats stats)
 	{
 	}
 

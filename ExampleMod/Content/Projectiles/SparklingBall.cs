@@ -1,4 +1,5 @@
-﻿using ExampleMod.Content.Dusts;
+﻿using ExampleMod.Content.Buffs;
+using ExampleMod.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -54,6 +55,12 @@ namespace ExampleMod.Content.Projectiles
 		public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone) {
 			Projectile.ai[0] += 0.1f;
 			Projectile.velocity *= 0.75f;
+
+			// Showcases ExampleLifeRegenDebuff
+			int buffType = ModContent.BuffType<ExampleLifeRegenDebuff>();
+			int buffTime = 240;
+			target.AddBuff(buffType, buffTime);
+			Main.player[Projectile.owner].AddBuff(buffType, buffTime);
 		}
 	}
 }

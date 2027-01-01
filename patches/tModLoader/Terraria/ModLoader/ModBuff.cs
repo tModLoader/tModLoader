@@ -57,15 +57,38 @@ public abstract class ModBuff : ModTexturedType, ILocalizedModType
 	/// Allows you to make this buff give certain effects to the given player. If you remove the buff from the player, make sure the decrement the buffIndex parameter by 1.
 	/// </summary>
 	/// <param name="player">The player to update this buff on.</param>
-	/// <param name="buffIndex">The index in <see cref="Player.buffType"/> and <see cref="Player.buffType"/> of this buff. For use with <see cref="Player.DelBuff(int)"/>.</param>
+	/// <param name="buffIndex">The index in <see cref="Player.buffType"/> and <see cref="Player.buffTime"/> of this buff. For use with <see cref="Player.DelBuff(int)"/>.</param>
 	public virtual void Update(Player player, ref int buffIndex)
 	{
 	}
 
 	/// <summary>
 	/// Allows you to make this buff give certain effects to the given NPC. If you remove the buff from the NPC, make sure to decrement the buffIndex parameter by 1.
+	///	<br/> For "damage over time" debuffs, use the <see cref="ModifyLifeRegen"/> hook. If you use this buff to enable other "damage over time" buff flags like <see cref="NPC.poisoned"/>,
+	/// additionally call <see cref="NPC.SetLifeRegenBuff"/> with its corresponding BuffID, otherwise its damage will not be applied.
+	/// <para/> Example:
+	/// <br/> Custom buff setting <see cref="NPC.poisoned"/>:
+	/// <code>
+	///		NPC.poisoned = true;
+	///		NPC.SetLifeRegenBuff(BuffID.Poisoned);
+	/// </code>
 	/// </summary>
+	/// <param name="npc">The NPC this buff is applied on.</param>
+	/// <param name="buffIndex">The index in <see cref="NPC.buffType"/> and <see cref="NPC.buffTime"/> of this buff. For use with <see cref="NPC.DelBuff(int, bool)"/>.</param>
 	public virtual void Update(NPC npc, ref int buffIndex)
+	{
+	}
+
+	/// <summary>
+	/// Allows you to make the buff modify life regeneration of an NPC. This is most commonly used for "damage over time" debuffs and adjusting their damage.
+	/// <br/> Inside this hook, you should use <see cref="NPC.HasLifeRegenBuff(int)"/> and <see cref="NPC.HasLifeRegenBuff(bool[])"/> to check for other buffs, including those that affect life regeneration.
+	/// Use this rather than <see cref="NPC.HasBuff"/>, <see cref="NPC.FindBuffIndex"/>, or the buff flags like <see cref="NPC.poisoned"/>.
+	/// <para/> Example:
+	/// <br/> Oiled buff checking presence of other buffs: <c>if (HasLifeRegenBuff(BuffID.Sets.TriggersOiled))</c>
+	/// </summary>
+	/// <param name="npc">The NPC the buff is applied on.</param>
+	/// <param name="modifiers">The life regeneration modification interface of this buff.</param>
+	public virtual void ModifyLifeRegen(NPC npc, ref NPC.LifeRegenBuffModifiers modifiers)
 	{
 	}
 

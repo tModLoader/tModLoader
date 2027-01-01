@@ -463,15 +463,35 @@ public static class NPCLoader
 		}
 	}
 
-	private delegate void DelegateUpdateLifeRegen(NPC npc, ref int damage);
-	private static HookList HookUpdateLifeRegen = AddHook<DelegateUpdateLifeRegen>(g => g.UpdateLifeRegen);
+	private delegate void DelegateModifyLifeRegenBuff(NPC npc, int buffType, ref NPC.LifeRegenBuffModifiers modifiers);
+	private static HookList HookModifyLifeRegenBuff = AddHook<DelegateModifyLifeRegenBuff>(g => g.ModifyLifeRegenBuff);
 
-	public static void UpdateLifeRegen(NPC npc, ref int damage)
+	public static void ModifyLifeRegenBuff(int buffType, NPC npc, ref NPC.LifeRegenBuffModifiers modifiers)
 	{
-		npc.ModNPC?.UpdateLifeRegen(ref damage);
+		foreach (var g in HookModifyLifeRegenBuff.Enumerate(npc)) {
+			g.ModifyLifeRegenBuff(npc, buffType, ref modifiers);
+		}
+	}
 
-		foreach (var g in HookUpdateLifeRegen.Enumerate(npc)) {
-			g.UpdateLifeRegen(npc, ref damage);
+	private delegate void DelegateModifyLifeRegenNPC(NPC npc, ref NPC.LifeRegenNPCModifiers modifiers);
+	private static HookList HookModifyLifeRegenNPC = AddHook<DelegateModifyLifeRegenNPC>(g => g.ModifyLifeRegenNPC);
+
+	public static void ModifyLifeRegenNPC(NPC npc, ref NPC.LifeRegenNPCModifiers modifiers)
+	{
+		npc.ModNPC?.ModifyLifeRegenNPC(ref modifiers);
+
+		foreach (var g in HookModifyLifeRegenNPC.Enumerate(npc)) {
+			g.ModifyLifeRegenNPC(npc, ref modifiers);
+		}
+	}
+
+	private delegate void DelegatePostLifeRegen(NPC npc, NPC.LifeRegenStats stats);
+	private static HookList HookPostLifeRegen = AddHook<DelegatePostLifeRegen>(g => g.PostLifeRegen);
+
+	public static void PostLifeRegen(NPC npc, NPC.LifeRegenStats stats)
+	{
+		foreach (var g in HookPostLifeRegen.Enumerate(npc)) {
+			g.PostLifeRegen(npc, stats);
 		}
 	}
 
