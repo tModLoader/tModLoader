@@ -646,7 +646,7 @@
 		"MSSetupContent": "配置内容：{0}",
 		"MSPostSetupContent": "完成最后步骤：{0}",
 		"MSUnloading": "卸载中：{0}",
-		"MSFinishingResourceLoading": "完成资源加载",
+		"MSFinishingResourceLoading": "完成资源加载……",
 		"MSAddingRecipes": "添加合成配方……",
 		"CancellingLoading": "取消加载……",
 		"LoadingCancelled": "加载已取消",
