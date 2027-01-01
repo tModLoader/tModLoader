@@ -230,7 +230,7 @@
 		"PublishNewButton": "发布新模组",
 		"DownloadProgress": "已下载{0}%",
 		"DescriptionLengthExceedLimit": "该模组的（创意工坊）描述超出Steam限制，上限{0}字节，已超出{1}个字节",
-		"CommandLinePublishNeedsSteam": "命令行发布需要先加载Steam（-steam 命令行选项）",
+		"CommandLinePublishNeedsSteam": "命令行发布需要先加载Steam（-steam命令行选项）",
 		"TitleLengthExceedLimit": "模组名称已超过Steam创意工坊的128字节限制",
 		"CommandLinePublishOnlyUsableWithServerSideMods": "命令行发布暂时仅可用于发布服务端的模组。",
 		"WorkshopTagNotFound": "你所提供的标签“{0}”不是 -publishtags 的有效选项",
@@ -1028,7 +1028,7 @@
 		"NotIsNpcHomeless": "NPC有家可归",
 		"BiomeSpreadingItems": "不在颠倒世界，或者在十年庆典世界但不在荣耀世界",
 		"BiomeSpreadingItemsWithInfectedSeed": "不在颠倒世界，或者在“世界被感染”世界，或者在十年庆典世界但不在荣耀世界",
-		"JungleORCelebrationMk10ANDNotTheBeesANDNotRemix": "在丛林群系，或者在十年庆典世界但不在蜜蜂世界、颠倒世界",
+		"JungleORCelebrationMk10ANDNotTheBeesANDNotRemix": "在丛林群系，或者在十年庆典世界和蜜蜂世界，但不在颠倒世界",
 		"DownedKingSlimeOrEoC": "击败史莱姆王或克苏鲁之眼后",
 		"NpcIsPresentOrDownedPlantera": "{0}存在时或击败世纪之花后",
 
