@@ -30,6 +30,9 @@ namespace ExampleMod.Common.GlobalNPCs
 			// Paladin will never receive more than 50 negative life regeneration, which translates to 25 "damage over time" per second
 			modifiers.SetLifeRegenLossCap(50);
 			// You can also set it to 0, that will disable all "damage over time"
+
+			// If Paladin has any natural life regeneration, this cancels it
+			modifiers.PreventNaturalRegen();
 		}
 
 		public override void PostLifeRegen(NPC npc, NPC.LifeRegenStats stats) {
@@ -57,10 +60,22 @@ namespace ExampleMod.Common.GlobalNPCs
 				// That is because it has set SetLifeRegenLossCap(50), while both buffs add 30 each, which is 60 in total.
 				// Same thing will happen if you apply only one of these buffs while having Catalyst Band equipped, as it's a x2 multiplier.
 				// If you need to account for that, multiply the value by stats.GetLifeRegenCapPercent()
-				// Alternatively, you can access the pre-cap and cap values directly
 				float percent = stats.GetCapPercent();
 				if (percent < 1) {
 					Main.NewText($"Damage cap is reached! Currently only {percent} of the total damage is applied.");
+				}
+
+				// Alternatively, you can access the pre-cap and cap values directly
+				int pre_cap = stats.FromBuffs;
+				int cap = stats.LossCap;
+
+				if (stats.IsCapped()) {
+					Main.NewText($"Damage cap is reached! Total damage: {pre_cap}, actual damage applied: {cap}");
+				}
+
+				// Or values from buffs directly, use at your own discretion
+				if (stats.Buffs.TryGetValue(BuffID.ShadowFlame, out NPC.LifeRegenBuffModifiers buffModifiers)) {
+					int lossBase = buffModifiers.LossBase;
 				}
 			}
 		}
