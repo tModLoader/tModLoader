@@ -321,4 +321,10 @@ public static class CombinedHooks
 	{
 		return PlayerLoader.CanBeTeleportedTo(player, teleportPosition, context) && WallLoader.CanBeTeleportedTo(i, j, Main.tile[i, j].WallType, player, context);
 	}
+
+	public static void ModifyLifeRegenBuff(int buffType, NPC npc, ref NPC.LifeRegenBuffModifiers modifiers)
+	{
+		BuffLoader.ModifyLifeRegen(buffType, npc, ref modifiers);
+		NPCLoader.ModifyLifeRegenBuff(buffType, npc, ref modifiers);
+	}
 }

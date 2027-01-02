@@ -25,6 +25,8 @@ public static class BuffLoader
 	private static DelegateUpdatePlayer[] HookUpdatePlayer;
 	private delegate void DelegateUpdateNPC(int type, NPC npc, ref int buffIndex);
 	private static DelegateUpdateNPC[] HookUpdateNPC;
+	private delegate void DelegateModifyLifeRegen(int type, NPC npc, ref NPC.LifeRegenBuffModifiers modifiers);
+	private static DelegateModifyLifeRegen[] HookModifyLifeRegen;
 	private static Func<int, Player, int, int, bool>[] HookReApplyPlayer;
 	private static Func<int, NPC, int, int, bool>[] HookReApplyNPC;
 	private delegate void DelegateModifyBuffText(int type, ref string buffName, ref string tip, ref int rare);
@@ -87,6 +89,7 @@ public static class BuffLoader
 		// Remove generic arguments once fixed.
 		ModLoader.BuildGlobalHook(ref HookUpdatePlayer, globalBuffs, g => g.Update);
 		ModLoader.BuildGlobalHook(ref HookUpdateNPC, globalBuffs, g => g.Update);
+		ModLoader.BuildGlobalHook(ref HookModifyLifeRegen, globalBuffs, g => g.ModifyLifeRegen);
 		ModLoader.BuildGlobalHook(ref HookReApplyPlayer, globalBuffs, g => g.ReApply);
 		ModLoader.BuildGlobalHook(ref HookReApplyNPC, globalBuffs, g => g.ReApply);
 		ModLoader.BuildGlobalHook<GlobalBuff, DelegateModifyBuffText>(ref HookModifyBuffText, globalBuffs, g => g.ModifyBuffText);
@@ -144,6 +147,17 @@ public static class BuffLoader
 				break;
 
 			hook(buff, npc, ref buffIndex);
+		}
+	}
+
+	public static void ModifyLifeRegen(int buff, NPC npc, ref NPC.LifeRegenBuffModifiers modifiers)
+	{
+		if (IsModBuff(buff)) {
+			GetBuff(buff).ModifyLifeRegen(npc, ref modifiers);
+		}
+
+		foreach (var hook in HookModifyLifeRegen) {
+			hook(buff, npc, ref modifiers);
 		}
 	}
 

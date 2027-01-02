@@ -1,4 +1,4 @@
-﻿using ExampleMod.Common.GlobalNPCs;
+﻿using ExampleMod.Content.Projectiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -12,8 +12,10 @@ namespace ExampleMod.Content.Buffs
 			BuffID.Sets.GrantImmunityWith[Type].Add(BuffID.BoneJavelin);
 		}
 
-		public override void Update(NPC npc, ref int buffIndex) {
-			npc.GetGlobalNPC<DamageOverTimeGlobalNPC>().exampleJavelinDebuff = true;
+		public override void ModifyLifeRegen(NPC npc, ref NPC.LifeRegenBuffModifiers modifiers) {
+			// Apply 3 damage per second for each javelin sticking inside the NPC
+			// It only works if ai[0] is 1 when sticking and ai[1] is the target npc index, which is what IsStickingToTarget and TargetWhoAmI correspond to.
+			modifiers.AddStackedProjectile(ModContent.ProjectileType<ExampleJavelinProjectile>(), 3);
 		}
 	}
 }

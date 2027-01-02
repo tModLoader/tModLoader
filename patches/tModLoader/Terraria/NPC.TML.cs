@@ -73,6 +73,31 @@ public partial class NPC : IEntityWithGlobals<GlobalNPC>
 	[field: CloneByReference]
 	public IBigProgressBar BossBar { get; set; }
 
+	/// <summary>
+	/// The rate of this NPC's life regeneration or loss in health per tick, divided by <c>120</c>. To put it another way, it is health regeneration every 2 seconds.
+	/// <br/> Used to implement "damage over time" debuffs, which causes <see cref="LifeRegenDamageNumber"/> numbers to appear above the NPC.
+	/// <br/> If the value is positive, the NPC will be healed instead.
+	/// <br/> This is modified through various hooks like <see cref="ModBuff.ModifyLifeRegen"/>, and cannot be set directly.
+	/// </summary>
+	public int LifeRegen => lifeRegen;
+
+	/// <summary>
+	/// This NPC's accumulated life regeneration.
+	/// <br/> If this value reaches or exceeds <c>120</c>, the NPC gains <c><see cref="LifeRegenCount"/> / 120</c> health and this value decreases until it no longer exceeds <c>120</c>.
+	/// <br/> If this value reaches or exceeds <c>-120</c>, the NPC loses health in the same way.
+	/// <br/> In either case, text will appear above the NPC indicating the life regeneration or life loss.
+	/// <br/> This is calculated from <see cref="LifeRegen"/>, and cannot be set directly.
+	/// <br/> May have an outdated value if <see cref="dontTakeDamage"/> is true.
+	/// </summary>
+	public int LifeRegenCount => lifeRegenCount;
+
+	/// <summary>
+	/// The number that appears above the NPC as it takes damage due to negative <see cref="LifeRegen"/>.
+	/// <br/> This is modified through various hooks like <see cref="ModBuff.ModifyLifeRegen"/>, and cannot be set directly.
+	/// <br/> May have an outdated value if <see cref="dontTakeDamage"/> is true.
+	/// </summary>
+	public int LifeRegenDamageNumber { get; internal set; }
+
 	private bool catchableNPCOriginallyFriendly; // TML: Fix #3299, Allow npcCatchable to work with friendly npc.
 
 	/// <summary> Returns whether or not this NPC currently has a (de)buff of the provided type. </summary>

@@ -28,8 +28,30 @@ public abstract class GlobalBuff : ModType
 
 	/// <summary>
 	/// Allows you to make the buff with the given ID give certain effects to an NPC. If you remove the buff from the NPC, make sure to decrement the buffIndex parameter by 1.
+	///	<br/> For "damage over time" debuffs, use the <see cref="ModifyLifeRegen"/> hook. If you use this buff to enable other "damage over time" buff flags like <see cref="NPC.poisoned"/>,
+	/// additionally call <see cref="NPC.SetLifeRegenBuff"/> with its corresponding BuffID, otherwise its damage will not be applied.
+	/// <para/> Example:
+	/// <br/> Custom buff setting <see cref="NPC.poisoned"/>:
+	/// <code>
+	///		NPC.poisoned = true;
+	///		NPC.SetLifeRegenBuff(BuffID.Poisoned);
+	/// </code>
 	/// </summary>
 	public virtual void Update(int type, NPC npc, ref int buffIndex)
+	{
+	}
+
+	/// <summary>
+	/// Allows you to make the buff modify life regeneration of an NPC. This is most commonly used for "damage over time" debuffs and adjusting their damage.
+	/// <br/> Inside this hook, you should use <see cref="NPC.HasLifeRegenBuff(int)"/> and <see cref="NPC.HasLifeRegenBuff(bool[])"/> to check for other buffs, including those that affect life regeneration.
+	/// Use this rather than <see cref="NPC.HasBuff"/>, <see cref="NPC.FindBuffIndex"/>, or the buff flags like <see cref="NPC.poisoned"/>.
+	/// <para/> Example:
+	/// <br/> Oiled buff checking presence of other buffs: <c>if (type == BuffID.Oiled &amp;&amp; HasLifeRegenBuff(BuffID.Sets.TriggersOiled))</c>
+	/// </summary>
+	/// <param name="type">The buff type.</param>
+	/// <param name="npc">The NPC the buff is applied on.</param>
+	/// <param name="modifiers">The life regeneration modification interface of <paramref name="type"/>.</param>
+	public virtual void ModifyLifeRegen(int type, NPC npc, ref NPC.LifeRegenBuffModifiers modifiers)
 	{
 	}
 
