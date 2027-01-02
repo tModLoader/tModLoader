@@ -25,18 +25,21 @@ public partial class BuffID
 			BrokenArmor, new List<int>() { Ichor } // 5
 		);
 
+		// Values taken from matching flags in NPC.DOTTally_Vanilla turned to BuffIDs in NPC.DOTTally_TML
 		/// <summary>
 		/// If <see langword="true"/> for a given <see cref="BuffID"/>, then this buff's "damage over time" will be amplified, such as by <see cref="BuffID.Slimed"/> or when a slime is carrying wood.
 		/// <br/> Contains buffs that involve fire or fire-like visuals.
 		/// </summary>
 		public static bool[] Flammable = Factory.CreateBoolSet(OnFire, OnFire3, Frostburn, Frostburn2, CursedInferno, ShadowFlame);
 
+		// Values taken from matching flags in NPC.DOTTally_Vanilla turned to BuffIDs in NPC.DOTTally_TML
 		/// <summary>
 		/// If <see langword="true"/> for a given <see cref="BuffID"/>, then this buff's presence will trigger <see cref="BuffID.Oiled"/>'s "damage over time" effect.
 		/// <br/> Contains buffs that involve fire or fire-like visuals.
 		/// </summary>
 		public static bool[] TriggersOiled = Factory.CreateBoolSet(OnFire, OnFire3, Frostburn, Frostburn2, CursedInferno, ShadowFlame);
 
+		// Values taken from matching flags in NPC.DOTTally_Vanilla turned to BuffIDs in NPC.DOTTally_TML
 		/// <summary>
 		/// If <see langword="true"/> for a given <see cref="BuffID"/>, then this buff's "damage over time" will be amplified by <see cref="ItemID.CatalystBand"/>.
 		/// <br/> Contains most generic "damage over time" buffs, excludes certain weapon-specific buffs.

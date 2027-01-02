@@ -87,12 +87,14 @@ public partial class NPC : IEntityWithGlobals<GlobalNPC>
 	/// <br/> If this value reaches or exceeds <c>-120</c>, the NPC loses health in the same way.
 	/// <br/> In either case, text will appear above the NPC indicating the life regeneration or life loss.
 	/// <br/> This is calculated from <see cref="LifeRegen"/>, and cannot be set directly.
+	/// <br/> May have an outdated value if <see cref="dontTakeDamage"/> is true.
 	/// </summary>
 	public int LifeRegenCount => lifeRegenCount;
 
 	/// <summary>
 	/// The number that appears above the NPC as it takes damage due to negative <see cref="LifeRegen"/>.
 	/// <br/> This is modified through various hooks like <see cref="ModBuff.ModifyLifeRegen"/>, and cannot be set directly.
+	/// <br/> May have an outdated value if <see cref="dontTakeDamage"/> is true.
 	/// </summary>
 	public int LifeRegenDamageNumber { get; internal set; }
 

@@ -90,6 +90,10 @@ public partial class NPC
 	public readonly struct LifeRegenStats
 	{
 		// From buffs
+		/// <summary>
+		/// Final values for all modifications affecting this NPC. Use at your own discretion, indexed by the buff type, is not included if buff is not applied to the NPC.
+		/// <br/> Use <see cref="GetContributionFromBuff"/> instead if you just need a single buff's contribution towards <see cref="NPC.LifeRegen"/>.
+		/// </summary>
 		public Dictionary<int, LifeRegenBuffModifiers> Buffs { get; init; }
 		/// <summary>
 		/// The number displayed above the NPC as it takes damage.
@@ -139,11 +143,6 @@ public partial class NPC
 			return IsCapped() ? (float)LossCap / FromBuffs : 1f;
 		}
 
-		public LifeRegenStats()
-		{
-			Buffs = new();
-		}
-
 		/// <summary>
 		/// Gets the contribution towards <see cref="FromBuffs"/> from this buff.
 		/// <br/> To account for the damage cap, multiply by <see cref="GetCapPercent"/>.
@@ -157,6 +156,11 @@ public partial class NPC
 
 			int natural = NoNatural ? 0 : modifiers.Natural;
 			return natural - modifiers.LossFinal;
+		}
+
+		public LifeRegenStats()
+		{
+			Buffs = new();
 		}
 
 		internal LifeRegenStats(DOTTallyBuffAggregation buffAggregation, bool noNatural, int fromBuffs, int bonus, int lossCap, int beforeBonus, int final, int damage)
@@ -195,15 +199,15 @@ public partial class NPC
 	internal void DOTTally_TML_Buff(ref DOTTallyBuffAggregation aggregation, int buffType)
 	{
 		LifeRegenBuffModifiers buffModifiers = new LifeRegenBuffModifiers(this);
-        if (buffType == BuffID.Poisoned) //poisoned
+		if (buffType == BuffID.Poisoned) //poisoned
 			buffModifiers.AddDamage(12);
-        else if (buffType == BuffID.Bleeding) //bleeding
+		else if (buffType == BuffID.Bleeding) //bleeding
 			buffModifiers.AddDamage(24, 4);
-		else if (buffType == BuffID.Hemorrhage)  //hemorrhage
+		else if (buffType == BuffID.Hemorrhage) //hemorrhage
 			buffModifiers.AddDamage(200, 40);
 		else if (buffType == BuffID.OnFire && (type != 1 || ai[1] != 8f || !Main.getGoodWorld)) //onFire
 			buffModifiers.AddDamage(8);
-		else if (buffType == BuffID.OnFire3)  //onFire3
+		else if (buffType == BuffID.OnFire3) //onFire3
 			buffModifiers.AddDamage(30, 5);
 		else if (buffType == BuffID.Frostburn) //onFrostBurn
 			buffModifiers.AddDamage(16, 2);
@@ -234,9 +238,9 @@ public partial class NPC
 		else if (buffType == BuffID.StardustMinionBleed) //celled
 			buffModifiers.AddStackedProjectile(614, 20, 1);
 		else if (buffType == BuffID.DryadsWardDebuff) { //dryadBane
-            int dryadsBaneDamagePerSecond = GetDryadsBaneDamagePerSecond();
+			int dryadsBaneDamagePerSecond = GetDryadsBaneDamagePerSecond();
 			buffModifiers.AddDamage(dryadsBaneDamagePerSecond * 2, dryadsBaneDamagePerSecond / 3);
-        }
+		}
 		else if (buffType == BuffID.SoulDrain && realLife == -1) //soulDrain
 			buffModifiers.AddDamage(50, 5);
 
@@ -308,8 +312,12 @@ public partial class NPC
 		/// Unconditional life regeneration applied after damage over time.
 		/// <br/> Used by slimes that contain certain items like <see cref="ItemID.LifeCrystal"/>.
 		/// </summary>
-		/// <param name="amount">Additional bonus regeneration.</param>
-		public void AddBonusRegen(int amount) => Bonus += amount;
+		/// <param name="amount">Additional bonus regeneration. Has to be positive.</param>
+		public void AddBonusRegen(int amount)
+		{
+			if (amount > 0)
+				Bonus += amount;
+		}
 
 		internal void Export(DOTTallyBuffAggregation buffAggregation, out int lifeRegen, out int damage, out LifeRegenStats stats)
 		{
@@ -392,8 +400,12 @@ public partial class NPC
 		/// <summary>
 		/// Adds (positive) life regeneration, which will be blocked by any damage, unless explicitly allowed via <see cref="AllowNaturalRegen"/>.
 		/// </summary>
-		/// <param name="regen">Additional natural life regeneration.</param>
-		public void AddNaturalRegen(int regen) => Natural += regen;
+		/// <param name="regen">Additional natural life regeneration. Has to be positive.</param>
+		public void AddNaturalRegen(int regen)
+		{
+			if (regen > 0)
+				Natural += regen;
+		}
 
 		/// <summary>
 		/// Applies damage over time. Values will be accumulated if called multiple times on the same buff.
@@ -415,32 +427,47 @@ public partial class NPC
 		/// Flat increase to the damage after <see cref="ScaleBaseDamage"/>.
 		/// <br/> Used by slimes that contain <see cref="ItemID.Wood"/> and are affected by <see cref="BuffID.Sets.Flammable"/> buffs.
 		/// </summary>
-		/// <param name="flat">Additional damage.</param>
-		public void AddFlatDamage(int flat) => LossFlat += flat;
+		/// <param name="flat">Additional damage. Has to be positive.</param>
+		public void AddFlatDamage(int flat)
+		{
+			if (flat > 0)
+				LossFlat += flat;
+		}
 
 		/// <summary>
 		/// Affects base damage before <see cref="AddFlatDamage"/>.
 		/// <br/> Used by <see cref="BuffID.Slimed"/> to increase damage of <see cref="BuffID.Sets.Flammable"/> buffs.
 		/// </summary>
-		/// <param name="mult">Damage multiplier.</param>
-		public void ScaleBaseDamage(float mult) => LossBaseMultiplier *= mult;
+		/// <param name="mult">Damage multiplier. Has to be non-negative.</param>
+		public void ScaleBaseDamage(float mult)
+		{
+			if (mult >= 0)
+				LossBaseMultiplier *= mult;
+		}
 
 		/// <summary>
 		/// Affects all damage including after <see cref="AddFlatDamage"/>.
 		/// <br/> Used by <see cref="ItemID.CatalystBand"/>.
 		/// </summary>
-		/// <param name="mult">Damage multiplier.</param>
-		public void ScaleFinalDamage(float mult) => LossFinalMultiplier *= mult;
+		/// <param name="mult">Damage multiplier. Has to be non-negative.</param>
+		public void ScaleFinalDamage(float mult)
+		{
+			if (mult >= 0)
+				LossFinalMultiplier *= mult;
+		}
 
 		/// <summary>
-		/// Adds damage whenever the given projectile is sticking inside the NPC. Vanilla examples are <see cref="BuffID.BoneJavelin"/> and <see cref="BuffID.Daybreak"/>.
+		/// Adds damage whenever the given projectile is sticking inside the NPC, similar to <see cref="AddDamage"/>. Vanilla examples are <see cref="BuffID.BoneJavelin"/> and <see cref="BuffID.Daybreak"/>.
 		/// <br/> <b>It only works if Projectile.ai[0] is 1 when sticking and Projectile.ai[1] is the target npc index.</b>
 		/// </summary>
 		/// <param name="projTypeToLookFor">The projectile type.</param>
-		/// <param name="damagePerSecond">How much damage per second one stuck projectile inflicts.</param>
+		/// <param name="damagePerSecond">How much damage per second one stuck projectile inflicts. Has to be positive.</param>
 		/// <param name="expectedDamagePerSecondDivider">Additional divider to lower the displayed damage popup. Usually set to 1 unless <paramref name="damagePerSecond"/> is high.</param>
 		public void AddStackedProjectile(int projTypeToLookFor, int damagePerSecond, int expectedDamagePerSecondDivider = 1)
 		{
+			if (damagePerSecond <= 0)
+				return;
+
 			int whoAmI = NPC.whoAmI;
 			int num = 0;
 			for (int i = 0; i < 1000; i++) {
@@ -455,7 +482,7 @@ public partial class NPC
 			AddDamage(num * 2 * damagePerSecond, expectedAmountPerSecond);
 		}
 
-		// Applies final modifications to stats before aggregating
+		// Also applies final modifications to stats before aggregating
 		internal void Export(int buffType, ref DOTTallyBuffAggregation buffAggregation)
 		{
 			// No lifeRegenLoss if AddDamage was never called. Prevents flat increases to buffs without baseline damage

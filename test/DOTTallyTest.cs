@@ -144,6 +144,18 @@ public class DOTTallyTest
 				Type = NPCID.DemonEye,
 				Buffs = new() { BuffID.OnFire, BuffID.Slimed }
 			},
+			new RegressionTestData("Slimed buff with invalid buff") {
+				Type = NPCID.DemonEye,
+				Buffs = new() { BuffID.Slow, BuffID.Slimed }
+			},
+			new RegressionTestData("Oiled buff with valid buff") {
+				Type = NPCID.DemonEye,
+				Buffs = new() { BuffID.OnFire, BuffID.Oiled }
+			},
+			new RegressionTestData("Oiled buff with invalid buff") {
+				Type = NPCID.DemonEye,
+				Buffs = new() { BuffID.Slow, BuffID.Oiled }
+			},
 			new RegressionTestData("Catalyst Band with valid buff") {
 				Type = NPCID.DemonEye,
 				Buffs = new() { BuffID.OnFire, BuffID.AcceleratePoisons },
@@ -235,7 +247,6 @@ public class DOTTallyTest
 			WriteLine($"Running {data.Name}...");
 
 			data.Apply(npc);
-
 			npc.DOTTally_Vanilla(out int damage);
 			TestResult van = new TestResult(npc.lifeRegen, damage);
 
