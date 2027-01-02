@@ -155,7 +155,7 @@
 		"DedConfigReadOnly": "“{0}”仅能被读取，而无法被直接修改。",
 		"DedConfigArrayLengthCantChange": "“{0}”是一个数组，配置中数组的长度无法改变。",
 		"DedConfigEditConfig": "修改配置",
-		"DedConfigEditConfigNote": "注意：数据校验（如最小值和最大值）不会强制执行。尽量使用客户端允许的值。",
+		"DedConfigEditConfigNote": "注意：数据校验（如最小值和最大值）不会强制执行。 尽量使用客户端允许的值。",
 		"DedConfigRestoreConfig": "恢复默认配置",
 		"DedConfigErrorOutOfOptionStrings": "只能填入{0}当中的值。",
 		"DedConfigErrorOutOfRange": "只能填入{0}到{1}之间的值。",
